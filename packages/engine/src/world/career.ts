@@ -426,6 +426,14 @@ export interface Offer {
   price: number;
 }
 
+/** Janelas de transferência (simplificado, estilo Brasil): 1º jan–31 mar e 1º jul–31 ago. */
+export function isTransferWindowOpen(date: string): boolean {
+  const m = Number(date.slice(5, 7));
+  const d = Number(date.slice(8, 10));
+  const between = (m1: number, d1: number, m2: number, d2: number) => (m > m1 || (m === m1 && d >= d1)) && (m < m2 || (m === m2 && d <= d2));
+  return between(1, 1, 3, 31) || between(7, 1, 8, 31);
+}
+
 export function marketList(world: WorldData, c: WorldCareer, filter: { maxPrice?: number; position?: string; search?: string } = {}): Offer[] {
   const out: Offer[] = [];
   // Clubes de técnicos humanos não entram no mercado: negociação entre humanos
@@ -447,6 +455,7 @@ export function marketList(world: WorldData, c: WorldCareer, filter: { maxPrice?
 
 export function buy(world: WorldData, c: WorldCareer, offer: Offer): string | null {
   if ((c.humanClubIds ?? []).includes(offer.clubId)) return "Clube de outro técnico não negocia jogadores";
+  if (!isTransferWindowOpen(c.date)) return "A janela de transferências está fechada";
   const mine = squadOf(world, c, c.userClubId);
   if (offer.price > c.budget) return "Orçamento insuficiente";
   if (mine.players.length >= 32) return "Elenco cheio (máximo 32)";
@@ -467,6 +476,7 @@ export function buy(world: WorldData, c: WorldCareer, offer: Offer): string | nu
 }
 
 export function sell(world: WorldData, c: WorldCareer, playerId: string): string | null {
+  if (!isTransferWindowOpen(c.date)) return "A janela de transferências está fechada";
   const mine = squadOf(world, c, c.userClubId);
   const p = mine.players.find((x) => x.id === playerId);
   if (!p) return "Jogador não encontrado";

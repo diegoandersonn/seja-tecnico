@@ -5,7 +5,7 @@ import { POSITION_LABEL, overall, type MatchResult, type Player, type TeamData }
 import { playerValue } from "@seja/engine/career";
 import { YELLOW_LIMIT, cardsOf, unavailable, type SquadStatus } from "@seja/engine/season";
 import { squadOf } from "@seja/engine/world/clubs";
-import { START_TODAY, avgStrength, compName, marketList, nextUserFixture, type Offer } from "@seja/engine/world/career";
+import { START_TODAY, avgStrength, compName, isTransferWindowOpen, marketList, nextUserFixture, type Offer } from "@seja/engine/world/career";
 import { fmtDate } from "@seja/engine/world/dates";
 import { sortRows } from "@seja/engine/world/competition";
 import type { CompState, Fixture, WorldCareer } from "@seja/engine/world/types";
@@ -274,10 +274,6 @@ function Dashboard({
   };
 
   const preFixture = preMatch ? career.fixtures.find((x) => x.id === preMatch && !x.s) : undefined;
-  const isHumanVsHuman = (fixture: Fixture) => {
-    const humans = career.humanClubIds ?? [career.userClubId];
-    return humans.includes(fixture.home) && humans.includes(fixture.away);
-  };
   useEffect(() => {
     const ownNext = nextUserFixture(career);
     if (career.multiplayer?.started && ownNext?.date === career.date && !ownNext.s) setPreMatch(ownNext.id);
@@ -292,7 +288,7 @@ function Dashboard({
         onPlay={() => watch(preFixture)}
         onSimulate={() => quickSim(preFixture, "statistical")}
         onBack={() => setPreMatch(null)}
-        onReady={isHumanVsHuman(preFixture) ? () => void onReady(preFixture.id).then(() => { setMsg("Você está pronto. Aguarde os demais técnicos e o administrador."); setPreMatch(null); }) : undefined}
+        onReady={career.multiplayer?.started ? () => void onReady(preFixture.id).then(() => { setMsg("Você está pronto. Aguarde os demais técnicos e o administrador."); setPreMatch(null); }) : undefined}
       />
     );
   }
@@ -394,9 +390,16 @@ function Dashboard({
                           <button className="btn-secondary" onClick={() => quickSim(next, "statistical")} title="Simula direto, com a escalação atual">⚡ Simular direto</button>
                         </>
                       ) : (
-                        <button className="btn-primary" disabled={busy} onClick={goToNextMatch}>
-                          {busy ? "Simulando os outros jogos…" : `⏩ Avançar até o jogo · ${fmtDate(next.date, false)}`}
-                        </button>
+                        <>
+                          <button className="btn-primary" disabled={busy} onClick={goToNextMatch}>
+                            {busy ? "Simulando os outros jogos…" : `⏩ Avançar até o jogo · ${fmtDate(next.date, false)}`}
+                          </button>
+                          {career.multiplayer?.started && (
+                            <button className="btn-secondary" onClick={() => void onReady(next.id).then(() => setMsg("Você está pronto para o próximo jogo."))}>
+                              ✓ Estou pronto
+                            </button>
+                          )}
+                        </>
                       )}
                       {opp(next).coach && <span className="muted small" style={{ alignSelf: "center" }}>Técnico adversário: {opp(next).coach}</span>}
                     </div>
@@ -835,6 +838,7 @@ function Market({ career, onBuy }: { career: WorldCareer; onBuy: (offer: Offer) 
   const [preset, setPreset] = useState("");
   const [limit, setLimit] = useState(100);
   const [detail, setDetail] = useState<Offer | null>(null);
+  const windowOpen = isTransferWindowOpen(career.date);
   const serieA = useMemo(() => new Set(serieAClubs(career.startYear)), [career.startYear]);
   const all = useMemo(() => {
     const list = marketList(WORLD, career, { maxPrice: onlyAffordable ? career.budget : undefined });
@@ -873,6 +877,7 @@ function Market({ career, onBuy }: { career: WorldCareer; onBuy: (offer: Offer) 
     <div className="card">
       <div className="card-title">
         <h3>Mercado de transferências</h3>
+        <span className={`tag ${windowOpen ? "green" : ""}`}>Janela de transferências {windowOpen ? "aberta" : "fechada"}</span>
         <span className="tag gold">Orçamento: {career.budget.toFixed(1)} mi</span>
       </div>
       <div className="chips">
@@ -936,7 +941,7 @@ function Market({ career, onBuy }: { career: WorldCareer; onBuy: (offer: Offer) 
                   <td><span className="club-cell"><Crest id={o.clubId} size="xs" />{WORLD.clubs[o.clubId]?.name}</span></td>
                   <td><b>{o.price.toFixed(1)} mi</b></td>
                   <td>{"●".repeat(Math.max(1, Math.min(5, Math.round(bargain / 2))))}</td>
-                  <td><button className="btn-secondary" disabled={o.price > career.budget} onClick={() => doBuy(o)}>Contratar</button></td>
+                  <td><button className="btn-secondary" disabled={!windowOpen || o.price > career.budget} title={windowOpen ? undefined : "Janela de transferências fechada"} onClick={() => doBuy(o)}>Contratar</button></td>
                 </tr>
               );
             })}
@@ -951,8 +956,8 @@ function Market({ career, onBuy }: { career: WorldCareer; onBuy: (offer: Offer) 
           career={career}
           onClose={() => setDetail(null)}
           actions={
-            <button className="btn-primary" disabled={detail.price > career.budget} onClick={() => doBuy(detail)}>
-              Contratar por {detail.price.toFixed(1)} mi
+            <button className="btn-primary" disabled={!windowOpen || detail.price > career.budget} onClick={() => doBuy(detail)}>
+              {windowOpen ? `Contratar por ${detail.price.toFixed(1)} mi` : "Janela fechada"}
             </button>
           }
         />

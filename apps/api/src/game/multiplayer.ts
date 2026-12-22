@@ -152,16 +152,18 @@ export async function assertAdminCanAdvance(userId: string, row: CareerRow) {
   if (waiting.length) {
     throw new GameError(`Aguarde a finalização da partida de ${waiting.map((member) => member.name).join(", ")} antes de avançar.`);
   }
-  // Todos os técnicos com próximo jogo entre humanos precisam estar prontos
-  // para o seu próprio jogo antes de o administrador avançar o calendário.
+  // No multiplayer, todos os técnicos precisam estar prontos para o seu
+  // próprio próximo jogo (contra humano OU contra a IA) antes de avançar.
+  // Na carreira solo, o jogo contra a IA dispensa a confirmação.
   const pending = row.state.fixtures.filter((fixture) => !fixture.s).sort((a, b) => a.date.localeCompare(b.date));
   const humanClubs = new Set(membersWithNames.map((member) => member.clubId));
+  const multiplayer = !!row.state.multiplayer?.started;
   const notReady: string[] = [];
   for (const member of membersWithNames) {
     const mine = pending.find((fixture) => fixture.home === member.clubId || fixture.away === member.clubId);
     if (!mine) continue;
     const bothHuman = humanClubs.has(mine.home) && humanClubs.has(mine.away);
-    if (bothHuman && member.readyFixtureId !== mine.id) notReady.push(member.name);
+    if ((multiplayer || bothHuman) && member.readyFixtureId !== mine.id) notReady.push(member.name);
   }
   if (notReady.length) {
     throw new GameError(`Aguarde ${notReady.join(", ")} confirmar que está pronto para a próxima partida.`);
