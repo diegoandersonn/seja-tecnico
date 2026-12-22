@@ -680,7 +680,7 @@ function SquadTable({
       {onNumber && <p className="muted small">Clique no número para trocar. Se outro jogador já usa o número, os dois trocam entre si.</p>}
       <PlayerFilterBar f={filter} set={setFilter} total={squad.players.length} shown={list.length} />
       <div className="table-wrap">
-        <table className="data">
+        <table className="data squad-table">
           <thead>
             <tr>
               <SortTh label="Nº" k="number" f={filter} sortBy={sortBy} />
@@ -910,7 +910,7 @@ function Market({ career, onBuy }: { career: WorldCareer; onBuy: (offer: Offer) 
         }
       />
       <div className="table-wrap">
-        <table className="data">
+        <table className="data market-table">
           <thead>
             <tr>
               <SortTh label="Jogador" k="name" f={filter} sortBy={sortBy} />

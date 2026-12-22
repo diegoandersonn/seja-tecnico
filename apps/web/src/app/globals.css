@@ -733,3 +733,51 @@ details summary { cursor: pointer; color: var(--text-2); font-weight: 600; margi
 .fr-options b { color: var(--text); }
 .fr-checks { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; color: var(--text-2); }
 .fr-pick-actions { position: static; }
+
+/* celular */
+@media (max-width: 640px) {
+  .main { padding: 10px; }
+  .card { padding: 12px; min-width: 0; }
+  .card-title { flex-wrap: wrap; }
+  .sidebar-multiplayer { width: 100%; margin-top: 0; }
+  .two-cols, .dash, .groups-grid { grid-template-columns: minmax(0, 1fr); }
+  .dash > div { min-width: 0; }
+
+  .data { font-size: 12px; }
+  .data th, .data td { padding: 7px 4px; }
+  .data th { letter-spacing: 0; }
+  .data .club-cell { gap: 5px; }
+
+  .league-table th:nth-child(8), .league-table td:nth-child(8),
+  .league-table th:nth-child(9), .league-table td:nth-child(9),
+  .league-table th:nth-child(11), .league-table td:nth-child(11),
+  .squad-table th:nth-child(4), .squad-table td:nth-child(4),
+  .squad-table th:nth-child(6), .squad-table td:nth-child(6),
+  .squad-table th:nth-child(7), .squad-table td:nth-child(7),
+  .squad-table th:nth-child(8), .squad-table td:nth-child(8),
+  .squad-table th:nth-child(11), .squad-table td:nth-child(11),
+  .market-table th:nth-child(3), .market-table td:nth-child(3),
+  .market-table th:nth-child(5), .market-table td:nth-child(5),
+  .market-table th:nth-child(6), .market-table td:nth-child(6),
+  .market-table th:nth-child(8), .market-table td:nth-child(8) { display: none; }
+  .league-table td:nth-child(2), .squad-table td:nth-child(2), .market-table td:nth-child(1) { white-space: normal; }
+  .squad-table .editor-num { width: 40px; padding: 4px; }
+  .squad-table .energy.wide { width: 34px; }
+  .market-table .btn-secondary { padding: 5px 7px; font-size: 11px; }
+
+  .pm-seg, .tb-seg { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)) !important; }
+
+  .pm-actions { flex-wrap: wrap; gap: 8px; padding: 10px; bottom: 6px; }
+  .pm-actions > div { display: none; }
+  .pm-actions button { flex: 1 1 40%; min-width: 0; }
+  .pm-actions .pm-play { flex-basis: 100%; }
+
+  .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .cal-day { min-width: 0; min-height: 68px; padding: 3px; }
+  .cal-chip { flex-direction: column; gap: 1px; padding: 2px 0; font-size: 9px; line-height: 1.2; }
+  .cal-chip .crest { width: 22px; height: 22px; font-size: 7px; }
+  .cal-match { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .cal-team { white-space: normal; }
+
+  .tie { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; padding: 8px; }
+}
