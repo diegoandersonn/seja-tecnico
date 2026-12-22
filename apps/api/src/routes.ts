@@ -112,17 +112,17 @@ gameRoutes.post("/live/:id/heartbeat", async (c) => c.json(await heartbeatLive(c
 
 gameRoutes.post("/live/:id/poll", async (c) => {
   const body = z.object({ from: z.number().int().min(0), minutes: z.number().int().min(1).max(30).default(1) }).parse(await c.req.json());
-  return c.json(pollLive(c.get("user").id, idSchema.parse(c.req.param("id")), body.from, body.minutes));
+  return c.json(await pollLive(c.get("user").id, idSchema.parse(c.req.param("id")), body.from, body.minutes));
 });
 
 gameRoutes.post("/live/:id/substitute", async (c) => {
   const body = z.object({ outId: z.string().min(1), inId: z.string().min(1) }).parse(await c.req.json());
-  return c.json({ manager: liveSubstitute(c.get("user").id, idSchema.parse(c.req.param("id")), body.outId, body.inId) });
+  return c.json(await liveSubstitute(c.get("user").id, idSchema.parse(c.req.param("id")), body.outId, body.inId));
 });
 
 gameRoutes.post("/live/:id/tactics", async (c) => {
   const body = z.object({ tactics: z.record(z.string(), z.unknown()) }).parse(await c.req.json());
-  return c.json({ manager: liveTactics(c.get("user").id, idSchema.parse(c.req.param("id")), body.tactics as never) });
+  return c.json(await liveTactics(c.get("user").id, idSchema.parse(c.req.param("id")), body.tactics as never));
 });
 
 gameRoutes.post("/live/:id/pause", async (c) => {
