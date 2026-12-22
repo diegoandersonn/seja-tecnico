@@ -277,7 +277,7 @@ export default function App() {
             {careerError && <p className="error">{careerError}</p>}
             {routeCareerId && !career ? (
               <p className="muted">Carregando carreira…</p>
-            ) : showCareerPicker || pathname === "/carreiras" ? (
+            ) : showCareerPicker ? (
               <CareerPicker
                 careers={careers}
                 onOpen={(id) => window.location.assign(`/carreiras/${id}`)}

@@ -1,15 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { DetailedMatch, simulateMatch, type MatchOptions, type MatchResult, type MatchSetup, type SimulationMode } from "@seja/engine";
+import { DetailedMatch, simulateMatch, type MatchOptions, type MatchResult, type SimulationMode } from "@seja/engine";
+import type { PreparedMatch } from "@/lib/career-api";
 import MatchReport from "./MatchReport";
 
-export interface PreparedMatch {
-  home: MatchSetup;
-  away: MatchSetup;
-  options: MatchOptions;
-  seed: number;
-}
+export type { PreparedMatch };
 
 /** Joga uma partida já preparada: ao vivo (lance a lance) ou direto (estatístico). */
 export function playNow(p: PreparedMatch, mode: SimulationMode): MatchResult {

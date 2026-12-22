@@ -42,6 +42,8 @@ interface Seg {
   sound?: SoundName;
   onStart?: () => void;
   onEnd?: () => void;
+  /** pausa a animação ao fim deste trecho (troca de tempo), até o usuário retomar */
+  pauseAfter?: boolean;
 }
 
 const BASE_X: Record<Position, number> = { GK: 4, CB: 19, LB: 24, RB: 24, CDM: 34, CM: 42, LM: 48, RM: 48, CAM: 54, LW: 64, RW: 64, ST: 70 };
@@ -83,6 +85,8 @@ export class PitchSim {
   flashLeft = 0;
   playIdx = 0;
   done = false;
+  /** avisa (uma vez) que a animação deve pausar porque o tempo mudou (intervalo, prorrogação, pênaltis) */
+  pauseRequested = false;
   time = 0;
   energy: Record<string, number> = {};
   subs: { minute: number; side: Side; out: string; in: string }[] = [];
@@ -260,12 +264,12 @@ export class PitchSim {
           if (p.kind === "shootout") {
             this.shootoutMode = true;
             this.pens = [0, 0];
-            yield { dur: 2.5, owner: null, flash: "Disputa de pênaltis!", sound: "whistleLong" };
+            yield { dur: 2.5, owner: null, flash: "Disputa de pênaltis!", sound: "whistleLong", pauseAfter: true };
             break;
           }
           this.pendingSwap = true;
           const label = p.kind === "extratime" ? "Prorrogação!" : p.kind === "et-half" ? "Intervalo da prorrogação" : "Intervalo";
-          yield { dur: 2.5, owner: null, flash: label, caption: this.say("halftime"), sound: "whistleLong" };
+          yield { dur: 2.5, owner: null, flash: label, caption: this.say("halftime"), sound: "whistleLong", pauseAfter: true };
           break;
         }
         case "fulltime":
@@ -527,6 +531,12 @@ export class PitchSim {
     }
 
     if (!this.seg || this.segT >= this.seg.dur) {
+      if (this.seg?.pauseAfter) {
+        // já mostrou o aviso de troca de tempo; fica parado aqui até o usuário retomar
+        this.seg.pauseAfter = false;
+        this.pauseRequested = true;
+        return;
+      }
       this.seg?.onEnd?.();
       const n = this.gen.next();
       if (n.done) {

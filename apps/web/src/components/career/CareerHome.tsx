@@ -19,13 +19,14 @@ import CalendarView from "./CalendarView";
 import Crest from "./Crest";
 import { EMPTY_FILTER, PlayerFilterBar, SortTh, usePlayerFilter, type PlayerFilterState } from "../PlayerFilter";
 import PlayerDetail from "./PlayerDetail";
-import type { CareerAction } from "@/lib/career-api";
+import type { CareerAction, PreparedMatch } from "@/lib/career-api";
 import MultiplayerLiveMatch from "./MultiplayerLiveMatch";
+import { LiveMatch } from "../LiveMatch";
 
 interface Props {
   career: WorldCareer | null;
   onCreate: (year: 2026 | 2027, clubId: string) => Promise<void>;
-  onAction: (action: CareerAction) => Promise<{ state: WorldCareer; version: number; result?: MatchResult; userFixtureId?: string }>;
+  onAction: (action: CareerAction) => Promise<{ state: WorldCareer; version: number; result?: MatchResult; userFixtureId?: string; prepared?: PreparedMatch }>;
   onReady: (fixtureId: string) => Promise<void>;
   onStartLive?: (fixtureId: string) => Promise<{ liveId: string }>;
   creationMode?: "solo" | "multiplayer";
@@ -129,6 +130,8 @@ function Dashboard({
   /** Tela do jogo: aberta ao jogar/simular/abrir um resultado a partir do Início. */
   const [matchScreen, setMatchScreen] = useState<{ fixtureId: string } | null>(null);
   const [liveId, setLiveId] = useState<string | null>(null);
+  /** Carreira solo (ou humano x IA): a partida roda no navegador, como no Amistoso. */
+  const [liveSolo, setLiveSolo] = useState<{ fixtureId: string; prepared: PreparedMatch } | null>(null);
   /** Pré-jogo: escalação e tática antes de jogar ou simular. */
   const [preMatch, setPreMatch] = useState<string | null>(null);
   const world = WORLD;
@@ -175,18 +178,27 @@ function Dashboard({
   const watch = (f: Fixture) => {
     setPreMatch(null);
     const humans = career.humanClubIds ?? [career.userClubId];
-    if (!onStartLive || !humans.includes(f.home) || !humans.includes(f.away)) return quickSim(f, "detailed");
-    void onStartLive(f.id)
-      .then(({ liveId: id }) => {
-        setLiveId(id);
-        setMatchScreen({ fixtureId: f.id });
-      })
+    if (onStartLive && humans.includes(f.home) && humans.includes(f.away)) {
+      void onStartLive(f.id)
+        .then(({ liveId: id }) => {
+          setLiveId(id);
+          setMatchScreen({ fixtureId: f.id });
+        })
+        .catch((error: unknown) => setMsg(error instanceof Error ? error.message : "Não foi possível iniciar a partida"));
+      return;
+    }
+    // Contra a IA: a partida roda animada no próprio navegador (como no Amistoso).
+    setViewing(null);
+    setMatchScreen({ fixtureId: f.id });
+    void act({ type: "prepareLive", fixtureId: f.id })
+      .then((result) => result?.prepared && setLiveSolo({ fixtureId: f.id, prepared: result.prepared }))
       .catch((error: unknown) => setMsg(error instanceof Error ? error.message : "Não foi possível iniciar a partida"));
   };
 
   const exitMatch = () => {
     setMatchScreen(null);
     setLiveId(null);
+    setLiveSolo(null);
     setViewing(null);
     setTab("home");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -312,6 +324,17 @@ function Dashboard({
         </div>
         {liveId ? (
           <MultiplayerLiveMatch liveId={liveId} onFinished={(result) => { setViewing(result); setLiveId(null); }} />
+        ) : liveSolo ? (
+          <LiveMatch
+            key={liveSolo.fixtureId}
+            prepared={liveSolo.prepared}
+            onFinished={(result) => {
+              void act({ type: "recordDetailedResult", fixtureId: liveSolo.fixtureId, result });
+              setViewing(result);
+              setLiveSolo(null);
+            }}
+            onExit={exitMatch}
+          />
         ) : viewing ? (
           <MatchReport key={`${viewing.seed}-${viewing.home.teamId}`} result={viewing} summary />
         ) : (

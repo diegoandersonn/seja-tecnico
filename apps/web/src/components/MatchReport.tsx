@@ -70,7 +70,7 @@ export default function MatchReport({
   const [closed, setClosed] = useState(!!summary && !engine);
   const hasLive = (!!initial.plays?.length || !!engine) && !closed;
   const [tab, setTab] = useState<"live" | "stats" | "events" | "players" | "maps">(hasLive ? "live" : "stats");
-  const [live, setLive] = useState<LiveState>({ score: [0, 0], pens: null, minute: 0, done: !hasLive });
+  const [live, setLive] = useState<LiveState>({ score: [0, 0], pens: null, minute: 0, done: !hasLive, idx: 0 });
   const [forceReveal, setForceReveal] = useState(false);
   const [final, setFinal] = useState<MatchResult | null>(engine ? null : initial);
   const [source] = useState(() => (engine ? { plays: engine.plays, advance: () => engine.advance() } : undefined));

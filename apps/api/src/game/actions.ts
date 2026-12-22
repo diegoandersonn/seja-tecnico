@@ -1,6 +1,6 @@
-import type { MatchResult, SetPieceTakers, SimulationMode, Tactics } from "@seja/engine";
+import type { MatchResult, MatchOptions, MatchSetup, SetPieceTakers, SimulationMode, Side, Tactics } from "@seja/engine";
 import { squadOf } from "@seja/engine/world/clubs";
-import { advance, buy, endSeason, marketList, sell, simulateUserFixture, isUserFixture, withManager } from "@seja/engine/world/career";
+import { advance, buy, endSeason, marketList, prepareMatch, recordResult, sell, simulateUserFixture, withManager } from "@seja/engine/world/career";
 import type { WorldCareer } from "@seja/engine/world/types";
 import { WORLD } from "@seja/data";
 import { GameError, sanitizeSetPieces, sanitizeTeamChoice } from "./validate";
@@ -15,7 +15,16 @@ export type Action =
   | { type: "buy"; playerId: string; clubId: string }
   | { type: "sell"; playerId: string }
   | { type: "setTacticSets"; sets: { name: string; tactics: Tactics; lineup: string[] }[]; activeSet: number; apply?: boolean }
-  | { type: "setMatchPlan"; plan: { fixtureId: string; tactics: Tactics; lineup: string[] } | null };
+  | { type: "setMatchPlan"; plan: { fixtureId: string; tactics: Tactics; lineup: string[] } | null }
+  | { type: "prepareLive"; fixtureId: string }
+  | { type: "recordDetailedResult"; fixtureId: string; result: MatchResult };
+
+export interface PreparedMatch {
+  home: MatchSetup;
+  away: MatchSetup;
+  options: MatchOptions;
+  seed: number;
+}
 
 export interface ActionOutcome {
   /** resultado de uma partida simulada (com os lances, para a animação) */
@@ -23,6 +32,8 @@ export interface ActionOutcome {
   /** jogo do usuário que ficou pendente depois de avançar */
   userFixtureId?: string;
   seasonOver?: boolean;
+  /** setup para a animação ao vivo rodar no navegador (carreira solo contra a IA) */
+  prepared?: PreparedMatch;
 }
 
 /** Jogo do usuário marcado para hoje e ainda não disputado. */
@@ -106,6 +117,18 @@ function applyManagerAction(c: WorldCareer, a: Action, me: string): ActionOutcom
       if (!f || f.s || (f.home !== me && f.away !== me)) throw new GameError("Jogo não encontrado");
       c.matchPlan = { fixtureId: f.id, ...sanitizeTeamChoice(squadOf(WORLD, c, me), a.plan.tactics, a.plan.lineup) };
       return {};
+    }
+    case "prepareLive": {
+      // Só para jogo contra a IA: a animação roda inteira no navegador, como no Amistoso.
+      // Partida entre dois humanos usa o motor persistido em game/live.ts.
+      const f = pendingTodayFixture(c, a.fixtureId, me);
+      const side: Side = f.home === me ? "home" : "away";
+      return { prepared: prepareMatch(WORLD, c, f, { manual: { [side]: true } }) };
+    }
+    case "recordDetailedResult": {
+      const f = pendingTodayFixture(c, a.fixtureId, me);
+      recordResult(WORLD, c, f, a.result);
+      return { result: a.result };
     }
     default:
       throw new GameError("Ação desconhecida");

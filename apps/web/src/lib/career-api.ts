@@ -1,5 +1,12 @@
-import type { MatchResult, Position, SetPieceTakers, SimulationMode, Tactics } from "@seja/engine";
+import type { MatchOptions, MatchResult, MatchSetup, Position, SetPieceTakers, SimulationMode, Tactics } from "@seja/engine";
 import type { WorldCareer } from "@seja/engine/world/types";
+
+export interface PreparedMatch {
+  home: MatchSetup;
+  away: MatchSetup;
+  options: MatchOptions;
+  seed: number;
+}
 
 export interface ServerCareer {
   id: string;
@@ -46,7 +53,9 @@ export type CareerAction =
   | { type: "buy"; playerId: string; clubId: string }
   | { type: "sell"; playerId: string }
   | { type: "setTacticSets"; sets: { name: string; tactics: Tactics; lineup: string[] }[]; activeSet: number; apply?: boolean }
-  | { type: "setMatchPlan"; plan: { fixtureId: string; tactics: Tactics; lineup: string[] } | null };
+  | { type: "setMatchPlan"; plan: { fixtureId: string; tactics: Tactics; lineup: string[] } | null }
+  | { type: "prepareLive"; fixtureId: string }
+  | { type: "recordDetailedResult"; fixtureId: string; result: MatchResult };
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`/api${path}`, { ...init, headers: { "content-type": "application/json", ...init?.headers }, credentials: "include" });
@@ -90,7 +99,7 @@ export const careerApi = {
   liveTactics: (id: string, tactics: Partial<Tactics>) => request<void>(`/live/${id}/tactics`, { method: "POST", body: JSON.stringify({ tactics }) }),
   liveSubstitute: (id: string, outId: string, inId: string) => request<void>(`/live/${id}/substitute`, { method: "POST", body: JSON.stringify({ outId, inId }) }),
   action: (career: ServerCareer, action: CareerAction) =>
-    request<{ state: WorldCareer; version: number; result?: MatchResult; userFixtureId?: string; seasonOver?: boolean }>(`/careers/${career.id}/actions`, {
+    request<{ state: WorldCareer; version: number; result?: MatchResult; userFixtureId?: string; seasonOver?: boolean; prepared?: PreparedMatch }>(`/careers/${career.id}/actions`, {
       method: "POST",
       body: JSON.stringify({ type: action.type, action, version: career.version }),
     }),

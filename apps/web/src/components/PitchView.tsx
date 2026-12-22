@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import type { MatchResult, Side } from "@seja/engine";
 import { fmtMinute } from "./format";
 import { L, W, PitchSim, type PlaySource, type SoundName } from "./pitchSim";
@@ -183,6 +183,13 @@ export interface LiveState {
   pens: [number, number] | null;
   minute: number;
   done: boolean;
+  /** jogada atual (para retomar de onde parou após um travamento por falta de jogadas no buffer) */
+  idx: number;
+}
+
+export interface PitchViewHandle {
+  /** Recria a simulação e avança rapidamente até a jogada `idx` (recuperação de partida ao vivo multiplayer). */
+  resumeFrom: (idx: number) => void;
 }
 
 interface RosterRow {
@@ -224,18 +231,15 @@ function markers(source: PlaySource): Marker[] {
   return out;
 }
 
-export default function PitchView({
-  result,
-  source,
-  onUpdate,
-  onClose,
-}: {
+const PitchView = forwardRef<PitchViewHandle, {
   result: MatchResult;
   source?: PlaySource;
   onUpdate?: (s: LiveState) => void;
   /** "Encerrar": fecha a animação e deixa só o resultado. */
   onClose?: () => void;
-}) {
+  /** Partida ao vivo multiplayer: o buffer de jogadas pode ficar temporariamente para trás sem a partida ter terminado de verdade. @default true */
+  liveFinished?: boolean;
+}>(function PitchView({ result, source, onUpdate, onClose, liveFinished = true }, ref) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const simRef = useRef<PitchSim | null>(null);
   const audioRef = useRef<MatchAudio | null>(null);
@@ -254,12 +258,14 @@ export default function PitchView({
   const speedRef = useRef(speed);
   const followRef = useRef(follow);
   const onUpdateRef = useRef(onUpdate);
+  const liveFinishedRef = useRef(liveFinished);
   useEffect(() => {
     playingRef.current = playing;
     speedRef.current = speed;
     followRef.current = follow;
     onUpdateRef.current = onUpdate;
-  }, [playing, speed, follow, onUpdate]);
+    liveFinishedRef.current = liveFinished;
+  }, [playing, speed, follow, onUpdate, liveFinished]);
 
   useEffect(() => {
     const audio = new MatchAudio();
@@ -314,7 +320,7 @@ export default function PitchView({
       last = now;
       if (playingRef.current) {
         let rem = real * speedRef.current;
-        while (rem > 0 && !sim.done) {
+        while (rem > 0 && !sim.done && !sim.pauseRequested) {
           const dt = Math.min(rem, 1 / 60);
           sim.step(dt);
           rem -= dt;
@@ -324,7 +330,7 @@ export default function PitchView({
       const key = `${sim.score.join("-")}|${sim.pens?.join("-")}|${Math.floor(sim.minute)}|${sim.done}|${sim.subs.length}`;
       if (key !== lastKey) {
         lastKey = key;
-        onUpdateRef.current?.({ score: [...sim.score], pens: sim.pens ? [...sim.pens] : null, minute: sim.minute, done: sim.done });
+        onUpdateRef.current?.({ score: [...sim.score], pens: sim.pens ? [...sim.pens] : null, minute: sim.minute, done: sim.done, idx: sim.playIdx });
         setRoster(buildRoster(sim));
         setProgress({ idx: sim.playIdx, total: Math.max(1, sim.totalPlays), minute: sim.minute, marks: markers(src) });
       }
@@ -332,8 +338,15 @@ export default function PitchView({
         lastCaption = sim.caption;
         setCaption(sim.caption);
       }
+      if (sim.pauseRequested) {
+        // troca de tempo (intervalo, prorrogação, pênaltis): pausa e espera o usuário retomar
+        sim.pauseRequested = false;
+        setPlaying(false);
+      }
       if (sim.done) {
-        setFinished(true);
+        // ao vivo multiplayer: pode ser só o buffer de jogadas tendo acabado, não o fim real da partida;
+        // nesse caso não mostra "Fim de jogo" e espera o pai chamar resumeFrom quando chegarem mais jogadas.
+        if (liveFinishedRef.current) setFinished(true);
         return;
       }
       raf = requestAnimationFrame(loop);
@@ -357,6 +370,8 @@ export default function PitchView({
     if (idx > sim.playIdx && !sim.done) sim.fastForward(idx);
     else restart(idx);
   };
+
+  useImperativeHandle(ref, () => ({ resumeFrom: (idx: number) => restart(idx) }));
 
   if (!src.plays.length && !source?.advance) {
     return <p className="muted">A animação só está disponível para partidas simuladas no modo lance a lance.</p>;
@@ -458,4 +473,6 @@ export default function PitchView({
       </div>
     </div>
   );
-}
+});
+
+export default PitchView;
