@@ -76,6 +76,7 @@ export default function MultiplayerLobby({ careerId, onStarted }: { careerId: st
       <div className="card">
         <div className="card-title"><h3>Participantes e clubes escolhidos</h3><span className="tag">{info?.members.length ?? 0} técnico(s)</span></div>
         {info ? (
+          <div className="table-wrap">
           <table className="data">
             <thead><tr><th>Técnico</th><th>Clube selecionado</th><th>Papel</th><th /></tr></thead>
             <tbody>
@@ -93,6 +94,7 @@ export default function MultiplayerLobby({ careerId, onStarted }: { careerId: st
               ))}
             </tbody>
           </table>
+          </div>
         ) : <p className="muted">Carregando participantes…</p>}
       </div>
       {mePending && (
