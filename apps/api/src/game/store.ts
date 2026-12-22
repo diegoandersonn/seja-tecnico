@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import type { WorldCareer } from "@seja/engine/world/types";
 import { createWorldCareer, managerState } from "@seja/engine/world/career";
@@ -46,16 +46,6 @@ export function withCareerLock<T>(id: string, fn: () => Promise<T>): Promise<T> 
     run.catch(() => undefined),
   );
   return run;
-}
-
-export async function listCareers(userId: string) {
-  const rows = await db
-    .select({ id: career.id, clubId: careerMember.clubId, year: career.year, date: career.date, updatedAt: career.updatedAt, role: careerMember.role, state: career.state })
-    .from(career)
-    .innerJoin(careerMember, eq(careerMember.careerId, career.id))
-    .where(eq(careerMember.userId, userId))
-    .orderBy(desc(career.updatedAt));
-  return rows.map(({ state, ...row }) => ({ ...row, visible: !(state as WorldCareer).multiplayer || !!(state as WorldCareer).multiplayer?.started }));
 }
 
 export async function createCareer(userId: string, startYear: number, clubId: string | undefined, multiplayer = false): Promise<CareerRow> {

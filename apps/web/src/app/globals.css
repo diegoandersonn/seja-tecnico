@@ -411,6 +411,16 @@ select.warn { border-color: var(--danger); color: #fca5a5; }
 .club-card .force { margin-left: auto; }
 .club-card-open { display: flex; flex-direction: column; gap: 5px; width: 100%; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .club-card-delete { align-self: flex-end; color: #fca5a5; }
+.career-grid { grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); }
+.career-card { gap: 10px; }
+.career-card .club-card-open { gap: 10px; flex: 1; justify-content: flex-start; }
+.cc-title { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.cc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.cc-stats div { padding: 6px 9px; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border); border-radius: 8px; }
+.cc-stats span { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.cc-stats b { font-size: 14px; }
+.cc-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
+.cc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); }
 
 /* listas de jogos */
 .calendar { max-height: 460px; overflow: auto; display: grid; gap: 4px; }

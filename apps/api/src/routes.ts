@@ -3,7 +3,8 @@ import { Hono } from "hono";
 import { auth } from "./auth";
 import { applyAction, type Action } from "./game/actions";
 import { finishLive, getLive, heartbeatLive, liveSubstitute, liveTactics, pauseLive, pollLive, resumeLive, startLive } from "./game/live";
-import { careerView, createCareer, deleteCareer, listCareers, loadCareer, saveCareer, withCareerLock } from "./game/store";
+import { careerView, createCareer, deleteCareer, loadCareer, saveCareer, withCareerLock } from "./game/store";
+import { listCareers } from "./game/summary";
 import { GameError } from "./game/validate";
 import { assertAdminCanAdvance, createInvite, inviteInfo, joinInvite, multiplayerInfo, removeLobbyMember, selectLobbyClub, setReady, startMultiplayerCareer } from "./game/multiplayer";
 

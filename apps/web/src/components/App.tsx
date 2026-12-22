@@ -9,9 +9,10 @@ import TacticsLab from "./TacticsLab";
 import Friendly, { type FriendlyOptions } from "./Friendly";
 import CareerHome from "./career/CareerHome";
 import { authClient } from "@/lib/auth-client";
-import { careerApi, type CareerAction, type ServerCareer } from "@/lib/career-api";
+import { careerApi, type CareerAction, type CareerListItem, type ServerCareer } from "@/lib/career-api";
 import MultiplayerLobby from "./career/MultiplayerLobby";
 import MultiplayerPanel from "./career/MultiplayerPanel";
+import CareerCard from "./career/CareerCard";
 
 const toSetup = (t: TeamData): MatchSetup => ({ team: t, tactics: { ...t.tactics }, lineup: [...t.lineup] });
 const KEY = "football-sim:v2:";
@@ -83,7 +84,7 @@ export default function App() {
   const [mode, setMode] = usePersisted<SimulationMode>("mode", () => "detailed");
   const [setups, setSetups] = usePersisted<MatchSetup[]>("setups", initialSetups);
   const [career, setCareer] = useState<ServerCareer | null>(null);
-  const [careers, setCareers] = useState<{ id: string; clubId: string; year: number; date: string; updatedAt: string; role: "owner" | "member"; visible: boolean }[]>([]);
+  const [careers, setCareers] = useState<CareerListItem[]>([]);
   const [showCareerPicker, setShowCareerPicker] = useState(true);
   const [creationMode, setCreationMode] = useState<"solo" | "multiplayer" | null>(null);
   const [careerError, setCareerError] = useState("");
@@ -321,7 +322,7 @@ function CareerPicker({
   onCreate,
   onDelete,
 }: {
-  careers: { id: string; clubId: string; year: number; date: string; role: "owner" | "member"; visible: boolean }[];
+  careers: CareerListItem[];
   onOpen: (id: string) => void;
   onCreate: (mode: "solo" | "multiplayer") => void;
   onDelete: (id: string) => void;
@@ -331,26 +332,10 @@ function CareerPicker({
       <h2>Suas carreiras</h2>
       <p className="muted">Escolha uma carreira para continuar ou comece uma nova temporada.</p>
       {careers.filter((item) => item.visible).length ? (
-        <div className="club-grid">
-          {careers.filter((item) => item.visible).map((item) => {
-            const club = WORLD.clubs[item.clubId];
-            return (
-              <div className="club-card" key={item.id} style={{ borderTopColor: club?.colors.primary }}>
-                <button className="club-card-open" onClick={() => onOpen(item.id)}>
-                  <div className="club-top"><b>{club?.name ?? item.clubId}</b><span className="force">{item.year}</span></div>
-                  <span className="muted small">{item.role === "owner" ? "Administrador" : "Participante"} · continuar carreira</span>
-                </button>
-                {item.role === "owner" && (
-                  <button
-                    className="btn-link small club-card-delete"
-                    onClick={() => confirm(`Apagar a carreira no ${club?.name ?? item.clubId}? Isso não pode ser desfeito.`) && onDelete(item.id)}
-                  >
-                    🗑 Apagar carreira
-                  </button>
-                )}
-              </div>
-            );
-          })}
+        <div className="club-grid career-grid">
+          {careers.filter((item) => item.visible).map((item) => (
+            <CareerCard key={item.id} item={item} onOpen={() => onOpen(item.id)} onDelete={() => onDelete(item.id)} />
+          ))}
         </div>
       ) : <p className="muted">Você ainda não tem nenhuma carreira.</p>}
       <h3>Nova carreira</h3>

@@ -10,6 +10,33 @@ export interface ServerCareer {
   role: "owner" | "member";
 }
 
+interface CareerMatch {
+  date: string;
+  comp: string;
+  opponent: string;
+  home: boolean;
+}
+
+export interface CareerListItem {
+  id: string;
+  clubId: string;
+  year: number;
+  date: string;
+  updatedAt: string;
+  role: "owner" | "member";
+  visible: boolean;
+  summary?: {
+    multiplayer: boolean;
+    budget: number;
+    titles: number;
+    played: number;
+    league: { name: string; position: number; points: number; played: number } | null;
+    next: CareerMatch | null;
+    last: (CareerMatch & { goals: number; against: number; outcome: "V" | "E" | "D" }) | null;
+  };
+  others?: { name: string; clubId: string }[];
+}
+
 export type CareerAction =
   | { type: "advance" }
   | { type: "simulate"; fixtureId: string; mode?: SimulationMode }
@@ -31,7 +58,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const careerApi = {
-  list: () => request<{ careers: { id: string; clubId: string; year: number; date: string; updatedAt: string; role: "owner" | "member"; visible: boolean }[] }>("/careers"),
+  list: () => request<{ careers: CareerListItem[] }>("/careers"),
   get: (id: string) => request<ServerCareer>(`/careers/${id}`),
   create: (startYear: 2026 | 2027, clubId: string | undefined, multiplayer = false) => request<ServerCareer>("/careers", { method: "POST", body: JSON.stringify({ startYear, clubId, multiplayer }) }),
   remove: (id: string) => request<void>(`/careers/${id}`, { method: "DELETE" }),
