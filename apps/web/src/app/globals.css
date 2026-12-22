@@ -470,6 +470,8 @@ select.warn { border-color: var(--danger); color: #fca5a5; }
 
 /* competições */
 .groups-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; }
+/* sem isso, a tabela de 11 colunas força a largura do card e estoura por cima do grupo vizinho */
+.groups-grid > div { min-width: 0; overflow-x: auto; }
 .ties { display: grid; gap: 6px; }
 .tie { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
 .tie > div:last-child { text-align: right; }

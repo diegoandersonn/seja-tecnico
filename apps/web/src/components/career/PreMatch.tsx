@@ -110,9 +110,9 @@ export default function PreMatch({ career, fixture: f, phaseName, onChangePlan, 
       <div className="pm-actions">
         <button className="btn-secondary" onClick={onBack}>← Voltar</button>
         <div style={{ flex: 1 }} />
-        <button className="btn-secondary" onClick={onSimulate}>⚡ Simular resultado</button>
+        <button className="btn-secondary" onClick={onSimulate}>⚡ Simulação rápida</button>
         {onReady && <button className="btn-secondary" onClick={onReady}>✓ Estou pronto</button>}
-        <button className="btn-primary pm-play" onClick={onPlay}>▶ Simulação detalhada</button>
+        <button className="btn-primary pm-play" onClick={onPlay}>▶ Simular apenas</button>
       </div>
     </div>
   );

@@ -176,8 +176,8 @@ export default function Friendly({ setups, home, away, onHome, onAway, onUpdate,
         <div className="pm-actions">
           <button className="btn-secondary" onClick={() => setStage("pick")}>← Trocar times</button>
           <div style={{ flex: 1 }} />
-          <button className="btn-secondary" onClick={simulate}>⚡ Simular resultado</button>
-          <button className="btn-primary pm-play" onClick={play}>▶ Jogar ao vivo</button>
+          <button className="btn-secondary" onClick={simulate}>⚡ Simulação rápida</button>
+          <button className="btn-primary pm-play" onClick={play}>▶ Simular apenas</button>
         </div>
       </div>
     );
@@ -189,7 +189,7 @@ export default function Friendly({ setups, home, away, onHome, onAway, onUpdate,
       <div className="pm-actions fr-pick-actions">
         {same && <span className="error small">Escolha dois times diferentes.</span>}
         <div style={{ flex: 1 }} />
-        <button className="btn-secondary" disabled={same} onClick={simulate}>⚡ Simular direto</button>
+        <button className="btn-secondary" disabled={same} onClick={simulate}>⚡ Simulação rápida</button>
         <button className="btn-primary pm-play" disabled={same} onClick={() => setStage("prematch")}>📋 Preparar o jogo</button>
       </div>
     </div>
