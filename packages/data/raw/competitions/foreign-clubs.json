@@ -1,0 +1,909 @@
+[
+  {
+    "id": "argentinos-juniors",
+    "name": "Argentinos Juniors",
+    "country": "ARG",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "barracas-central",
+    "name": "Barracas Central",
+    "country": "ARG",
+    "competitions": [
+      "sul-americana-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "belgrano",
+    "name": "Belgrano",
+    "country": "ARG",
+    "competitions": [
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "boca-juniors",
+    "name": "Boca Juniors",
+    "country": "ARG",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2026",
+      "libertadores-2027",
+      "recopa-2027"
+    ]
+  },
+  {
+    "id": "deportivo-riestra",
+    "name": "Deportivo Riestra",
+    "country": "ARG",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "estudiantes",
+    "name": "Estudiantes",
+    "country": "ARG",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "gimnasia-la-plata",
+    "name": "Gimnasia y Esgrima",
+    "country": "ARG",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "independiente-rivadavia",
+    "name": "Independiente Rivadavia",
+    "country": "ARG",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "instituto",
+    "name": "Instituto",
+    "country": "ARG",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "lanus",
+    "name": "Lanús",
+    "country": "ARG",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2026",
+      "recopa-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "platense",
+    "name": "Platense",
+    "country": "ARG",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "racing",
+    "name": "Racing",
+    "country": "ARG",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "river-plate",
+    "name": "River Plate",
+    "country": "ARG",
+    "competitions": [
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "rosario-central",
+    "name": "Rosario Central",
+    "country": "ARG",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "san-lorenzo",
+    "name": "San Lorenzo",
+    "country": "ARG",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "tigre",
+    "name": "Tigre",
+    "country": "ARG",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "velez-sarsfield",
+    "name": "Vélez Sarsfield",
+    "country": "ARG",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "always-ready",
+    "name": "Always Ready",
+    "country": "BOL",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "country": "BOL",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "blooming",
+    "name": "Blooming",
+    "country": "BOL",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "bolivar",
+    "name": "Bolívar",
+    "country": "BOL",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "guabira",
+    "name": "Guabirá",
+    "country": "BOL",
+    "competitions": [
+      "sul-americana-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "independiente-petrolero",
+    "name": "Independiente Petrolero",
+    "country": "BOL",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "nacional-potosi",
+    "name": "Nacional Potosí",
+    "country": "BOL",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "oriente-petrolero",
+    "name": "Oriente Petrolero",
+    "country": "BOL",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "real-potosi",
+    "name": "Real Potosí",
+    "country": "BOL",
+    "competitions": [
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "san-antonio-bulo-bulo",
+    "name": "San Antonio Bulo Bulo",
+    "country": "BOL",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "the-strongest",
+    "name": "The Strongest",
+    "country": "BOL",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "audax-italiano",
+    "name": "Audax Italiano",
+    "country": "CHI",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "cobresal",
+    "name": "Cobresal",
+    "country": "CHI",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "colo-colo",
+    "name": "Colo-Colo",
+    "country": "CHI",
+    "competitions": [
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "coquimbo-unido",
+    "name": "Coquimbo Unido",
+    "country": "CHI",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "deportes-la-serena",
+    "name": "Deportes La Serena",
+    "country": "CHI",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "deportes-limache",
+    "name": "Deportes Limache",
+    "country": "CHI",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "everton-chi",
+    "name": "Everton",
+    "country": "CHI",
+    "competitions": [
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "huachipato",
+    "name": "Huachipato",
+    "country": "CHI",
+    "competitions": [
+      "libertadores-2026"
+    ]
+  },
+  {
+    "id": "nublense",
+    "name": "Ñublense",
+    "country": "CHI",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "o-higgins",
+    "name": "O'Higgins",
+    "country": "CHI",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "palestino",
+    "name": "Palestino",
+    "country": "CHI",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "universidad-catolica",
+    "name": "Universidad Católica",
+    "country": "CHI",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "universidad-de-chile",
+    "name": "Universidad de Chile",
+    "country": "CHI",
+    "competitions": [
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "america-de-cali",
+    "name": "América de Cali",
+    "country": "COL",
+    "competitions": [
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "atletico-bucaramanga",
+    "name": "Atlético Bucaramanga",
+    "country": "COL",
+    "competitions": [
+      "sul-americana-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "atletico-nacional",
+    "name": "Atlético Nacional",
+    "country": "COL",
+    "competitions": [
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "deportes-tolima",
+    "name": "Deportes Tolima",
+    "country": "COL",
+    "competitions": [
+      "libertadores-2026"
+    ]
+  },
+  {
+    "id": "deportivo-cali",
+    "name": "Deportivo Cali",
+    "country": "COL",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "independiente-medellin",
+    "name": "Independiente Medellín",
+    "country": "COL",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "independiente-santa-fe",
+    "name": "Independiente Santa Fe",
+    "country": "COL",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "junior",
+    "name": "Junior",
+    "country": "COL",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "millonarios",
+    "name": "Millonarios",
+    "country": "COL",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "once-caldas",
+    "name": "Once Caldas",
+    "country": "COL",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "aucas",
+    "name": "Aucas",
+    "country": "ECU",
+    "competitions": [
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "barcelona-sc",
+    "name": "Barcelona SC",
+    "country": "ECU",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "deportivo-cuenca",
+    "name": "Deportivo Cuenca",
+    "country": "ECU",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "guayaquil-city",
+    "name": "Guayaquil City",
+    "country": "ECU",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "independiente-del-valle",
+    "name": "Independiente del Valle",
+    "country": "ECU",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "libertad-ecu",
+    "name": "Libertad",
+    "country": "ECU",
+    "competitions": [
+      "sul-americana-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "liga-de-quito",
+    "name": "LDU Quito",
+    "country": "ECU",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "macara",
+    "name": "Macará",
+    "country": "ECU",
+    "competitions": [
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "orense",
+    "name": "Orense",
+    "country": "ECU",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "universidad-catolica-ecu",
+    "name": "Universidad Católica",
+    "country": "ECU",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "psg",
+    "name": "Paris Saint-Germain",
+    "country": "FRA",
+    "competitions": [
+      "intercontinental-2026"
+    ]
+  },
+  {
+    "id": "al-ahli",
+    "name": "Al-Ahli",
+    "country": "KSA",
+    "competitions": [
+      "intercontinental-2026"
+    ]
+  },
+  {
+    "id": "toluca",
+    "name": "Toluca",
+    "country": "MEX",
+    "competitions": [
+      "intercontinental-2026"
+    ]
+  },
+  {
+    "id": "auckland-fc",
+    "name": "Auckland FC",
+    "country": "NZL",
+    "competitions": [
+      "intercontinental-2026"
+    ]
+  },
+  {
+    "id": "2-de-mayo",
+    "name": "2 de Mayo",
+    "country": "PAR",
+    "competitions": [
+      "libertadores-2026"
+    ]
+  },
+  {
+    "id": "cerro-porteno",
+    "name": "Cerro Porteño",
+    "country": "PAR",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "guarani",
+    "name": "Guaraní",
+    "country": "PAR",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "libertad",
+    "name": "Libertad",
+    "country": "PAR",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "nacional-par",
+    "name": "Nacional",
+    "country": "PAR",
+    "competitions": [
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "olimpia",
+    "name": "Olimpia",
+    "country": "PAR",
+    "competitions": [
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "recoleta",
+    "name": "Recoleta",
+    "country": "PAR",
+    "competitions": [
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "sportivo-ameliano",
+    "name": "Sportivo Ameliano",
+    "country": "PAR",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "sportivo-trinidense",
+    "name": "Sportivo Trinidense",
+    "country": "PAR",
+    "competitions": [
+      "sul-americana-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "alianza-atletico",
+    "name": "Alianza Atlético",
+    "country": "PER",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "alianza-lima",
+    "name": "Alianza Lima",
+    "country": "PER",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "cienciano",
+    "name": "Cienciano",
+    "country": "PER",
+    "competitions": [
+      "sul-americana-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "cusco",
+    "name": "Cusco",
+    "country": "PER",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "deportivo-garcilaso",
+    "name": "Deportivo Garcilaso",
+    "country": "PER",
+    "competitions": [
+      "sul-americana-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "melgar",
+    "name": "Melgar",
+    "country": "PER",
+    "competitions": [
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "sport-huancayo",
+    "name": "Sport Huancayo",
+    "country": "PER",
+    "competitions": [
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "sporting-cristal",
+    "name": "Sporting Cristal",
+    "country": "PER",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "universitario",
+    "name": "Universitario",
+    "country": "PER",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "mamelodi-sundowns",
+    "name": "Mamelodi Sundowns",
+    "country": "RSA",
+    "competitions": [
+      "intercontinental-2026"
+    ]
+  },
+  {
+    "id": "albion",
+    "name": "Albion",
+    "country": "URU",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "boston-river",
+    "name": "Boston River",
+    "country": "URU",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "defensor-sporting",
+    "name": "Defensor Sporting",
+    "country": "URU",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "deportivo-maldonado",
+    "name": "Deportivo Maldonado",
+    "country": "URU",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "juventud",
+    "name": "Juventud",
+    "country": "URU",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "liverpool-montevideo",
+    "name": "Liverpool",
+    "country": "URU",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "montevideo-city-torque",
+    "name": "Montevideo City Torque",
+    "country": "URU",
+    "competitions": [
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "montevideo-wanderers",
+    "name": "Montevideo Wanderers",
+    "country": "URU",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "nacional",
+    "name": "Nacional",
+    "country": "URU",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "penarol",
+    "name": "Peñarol",
+    "country": "URU",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "racing-montevideo",
+    "name": "Racing",
+    "country": "URU",
+    "competitions": [
+      "sul-americana-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "academia-puerto-cabello",
+    "name": "Academia Puerto Cabello",
+    "country": "VEN",
+    "competitions": [
+      "sul-americana-2026",
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "carabobo",
+    "name": "Carabobo",
+    "country": "VEN",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "caracas",
+    "name": "Caracas",
+    "country": "VEN",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "deportivo-la-guaira",
+    "name": "Deportivo La Guaira",
+    "country": "VEN",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "deportivo-tachira",
+    "name": "Deportivo Táchira",
+    "country": "VEN",
+    "competitions": [
+      "libertadores-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "estudiantes-de-merida",
+    "name": "Estudiantes de Mérida",
+    "country": "VEN",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "metropolitanos",
+    "name": "Metropolitanos",
+    "country": "VEN",
+    "competitions": [
+      "sul-americana-2026",
+      "libertadores-2027"
+    ]
+  },
+  {
+    "id": "monagas",
+    "name": "Monagas",
+    "country": "VEN",
+    "competitions": [
+      "sul-americana-2026"
+    ]
+  },
+  {
+    "id": "portuguesa-ven",
+    "name": "Portuguesa",
+    "country": "VEN",
+    "competitions": [
+      "sul-americana-2027"
+    ]
+  },
+  {
+    "id": "universidad-central",
+    "name": "Universidad Central",
+    "country": "VEN",
+    "competitions": [
+      "libertadores-2026",
+      "sul-americana-2026",
+      "sul-americana-2027"
+    ]
+  }
+]

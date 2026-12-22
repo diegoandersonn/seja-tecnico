@@ -1,0 +1,68 @@
+import type { MatchResult, SetPieceTakers, SimulationMode, Tactics } from "@seja/engine";
+import type { WorldCareer } from "@seja/engine/world/types";
+
+export interface ServerCareer {
+  id: string;
+  version: number;
+  state: WorldCareer;
+  ownerId: string;
+  clubId: string;
+  role: "owner" | "member";
+}
+
+export type CareerAction =
+  | { type: "advance" }
+  | { type: "simulate"; fixtureId: string; mode?: SimulationMode }
+  | { type: "endSeason" }
+  | { type: "setTeam"; tactics: Tactics; lineup: string[]; setPieces?: SetPieceTakers }
+  | { type: "setNumber"; playerId: string; number: number }
+  | { type: "buy"; playerId: string; clubId: string }
+  | { type: "sell"; playerId: string }
+  | { type: "setTacticSets"; sets: { name: string; tactics: Tactics; lineup: string[] }[]; activeSet: number; apply?: boolean }
+  | { type: "setMatchPlan"; plan: { fixtureId: string; tactics: Tactics; lineup: string[] } | null };
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`/api${path}`, { ...init, headers: { "content-type": "application/json", ...init?.headers }, credentials: "include" });
+  if (!res.ok) {
+    const body = (await res.json().catch(() => null)) as { error?: string } | null;
+    throw new Error(body?.error ?? "Não foi possível comunicar com o servidor");
+  }
+  return res.status === 204 ? (undefined as T) : (res.json() as Promise<T>);
+}
+
+export const careerApi = {
+  list: () => request<{ careers: { id: string; clubId: string; year: number; date: string; updatedAt: string; role: "owner" | "member"; visible: boolean }[] }>("/careers"),
+  get: (id: string) => request<ServerCareer>(`/careers/${id}`),
+  create: (startYear: 2026 | 2027, clubId: string | undefined, multiplayer = false) => request<ServerCareer>("/careers", { method: "POST", body: JSON.stringify({ startYear, clubId, multiplayer }) }),
+  remove: (id: string) => request<void>(`/careers/${id}`, { method: "DELETE" }),
+  multiplayer: (id: string) =>
+    request<{ ownerId: string; clubId: string; role: "owner" | "member"; lobby?: { inviteSent: boolean; started: boolean }; members: { userId: string; clubId: string; role: string; readyFixtureId: string | null; name: string }[]; availableClubs: string[] }>(`/careers/${id}/multiplayer`),
+  createInvite: (id: string) => request<{ token: string }>(`/careers/${id}/invites`, { method: "POST" }),
+  startMultiplayer: (id: string) => request<ServerCareer>(`/careers/${id}/multiplayer/start`, { method: "POST" }),
+  selectLobbyClub: (id: string, clubId: string) => request<{ clubId: string }>(`/careers/${id}/multiplayer/club`, { method: "POST", body: JSON.stringify({ clubId }) }),
+  removeLobbyMember: (id: string, memberId: string) => request<void>(`/careers/${id}/multiplayer/members/${memberId}`, { method: "DELETE" }),
+  invite: (token: string) => request<{ careerId: string; availableClubs: string[] }>(`/invites/${token}`),
+  joinInvite: (token: string) => request<{ careerId: string }>(`/invites/${token}/join`, { method: "POST", body: JSON.stringify({}) }),
+  setReady: (careerId: string, fixtureId: string, ready: boolean) =>
+    request<void>(`/careers/${careerId}/fixtures/${fixtureId}/ready`, { method: "POST", body: JSON.stringify({ ready }) }),
+  startLive: (careerId: string, fixtureId: string) =>
+    request<{ liveId: string; initial: MatchResult; state: string }>(`/careers/${careerId}/live/${fixtureId}/start`, { method: "POST" }),
+  live: (id: string) =>
+    request<{
+      id: string; state: "lobby" | "live" | "paused" | "finished"; step: number; snapshot: MatchResult; pausedByUserId: string | null; canResume: boolean;
+      manager: { tactics: Tactics; players: { id: string; name: string; onPitch: boolean; available: boolean; energy: number }[] };
+      presence: Record<string, { lastSeenAt: string; disconnectedAt?: string }>;
+    }>(`/live/${id}`),
+  pollLive: (id: string, from: number, minutes = 1) =>
+    request<{ plays: NonNullable<MatchResult["plays"]>; finished: boolean; minute: number; state: string }>(`/live/${id}/poll`, { method: "POST", body: JSON.stringify({ from, minutes }) }),
+  heartbeatLive: (id: string) => request<{ state: string }>(`/live/${id}/heartbeat`, { method: "POST" }),
+  pauseLive: (id: string) => request<void>(`/live/${id}/pause`, { method: "POST" }),
+  resumeLive: (id: string) => request<void>(`/live/${id}/resume`, { method: "POST" }),
+  liveTactics: (id: string, tactics: Partial<Tactics>) => request<void>(`/live/${id}/tactics`, { method: "POST", body: JSON.stringify({ tactics }) }),
+  liveSubstitute: (id: string, outId: string, inId: string) => request<void>(`/live/${id}/substitute`, { method: "POST", body: JSON.stringify({ outId, inId }) }),
+  action: (career: ServerCareer, action: CareerAction) =>
+    request<{ state: WorldCareer; version: number; result?: MatchResult; userFixtureId?: string; seasonOver?: boolean }>(`/careers/${career.id}/actions`, {
+      method: "POST",
+      body: JSON.stringify({ type: action.type, action, version: career.version }),
+    }),
+};

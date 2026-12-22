@@ -1,24 +1,32 @@
 {
-  "name": "football-sim",
+  "name": "seja-tecnico",
   "version": "0.1.0",
   "private": true,
+  "description": "Seja Técnico: simulador de carreira de técnico no futebol brasileiro.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.5.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "dev": "npm run dev -w @seja/web",
+    "dev:api": "npm run dev -w @seja/api",
+    "build": "npm run build -w @seja/web",
+    "start": "npm run start -w @seja/web",
+    "lint": "eslint",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm test --workspaces",
+    "build-world": "npm run build-world -w @seja/data",
+    "crests": "npm run crests -w @seja/data",
+    "calibrate": "npm run calibrate -w @seja/engine"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
-    "typescript": "^5"
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

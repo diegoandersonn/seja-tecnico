@@ -1,0 +1,4141 @@
+{
+  "season": 2026,
+  "sources": [
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_A",
+    "https://en.wikipedia.org/wiki/2026_Copa_do_Brasil",
+    "https://ge.globo.com/pe/futebol/copa-do-brasil/noticia/2025/12/22/copa-do-brasil-2026-veja-todos-os-126-clubes-classificados-e-fase-de-estreia-de-cada-um.ghtml",
+    "https://en.wikipedia.org/wiki/2026_Copa_Libertadores",
+    "https://en.wikipedia.org/wiki/2026_Copa_Libertadores_group_stage",
+    "https://en.wikipedia.org/wiki/2026_Copa_Sudamericana",
+    "https://en.wikipedia.org/wiki/2026_Copa_Sudamericana_group_stage",
+    "https://en.wikipedia.org/wiki/2026_Supercopa_do_Brasil",
+    "https://en.wikipedia.org/wiki/2026_Recopa_Sudamericana",
+    "https://en.wikipedia.org/wiki/2026_FIFA_Intercontinental_Cup",
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Paulista",
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Carioca",
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Mineiro",
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Ga%C3%BAcho",
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Paranaense",
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Baiano",
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Catarinense",
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Paraense",
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Goiano",
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Cearense"
+  ],
+  "competitions": [
+    {
+      "id": "brasileirao-a",
+      "name": "Campeonato Brasileiro Série A",
+      "type": "league",
+      "startDate": "2026-01-28",
+      "endDate": "2026-12-02",
+      "format": {
+        "phases": [
+          {
+            "name": "Pontos corridos",
+            "type": "league",
+            "legs": 2,
+            "rounds": 38,
+            "clubs": 20
+          }
+        ],
+        "qualification": {
+          "libertadores": "Top 5 + campeão e vice da Copa do Brasil (mudança a partir de 2026); vagas que sobram (detentor da Libertadores/Sul-Americana, Copa do Brasil já classificados) descem para 6º/7º, que entram na 2ª fase preliminar",
+          "sulAmericana": "6 melhores não classificados para a Libertadores",
+          "relegation": "4 últimos para a Série B"
+        }
+      },
+      "participants": [
+        {
+          "id": "flamengo",
+          "name": "Flamengo",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "palmeiras",
+          "name": "Palmeiras",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "cruzeiro",
+          "name": "Cruzeiro",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "A"
+        },
+        {
+          "id": "fluminense",
+          "name": "Fluminense",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "bahia",
+          "name": "Bahia",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "A"
+        },
+        {
+          "id": "athletico-pr",
+          "name": "Athletico-PR",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "A"
+        },
+        {
+          "id": "santos",
+          "name": "Santos",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "red-bull-bragantino",
+          "name": "Red Bull Bragantino",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "vasco",
+          "name": "Vasco da Gama",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "atletico-mg",
+          "name": "Atlético-MG",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "A"
+        },
+        {
+          "id": "sao-paulo",
+          "name": "São Paulo",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "corinthians",
+          "name": "Corinthians",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "coritiba",
+          "name": "Coritiba",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "A"
+        },
+        {
+          "id": "vitoria",
+          "name": "Vitória",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "A"
+        },
+        {
+          "id": "mirassol",
+          "name": "Mirassol",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "gremio",
+          "name": "Grêmio",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "A"
+        },
+        {
+          "id": "botafogo",
+          "name": "Botafogo",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "internacional",
+          "name": "Internacional",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "A"
+        },
+        {
+          "id": "remo",
+          "name": "Remo",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "A"
+        },
+        {
+          "id": "chapecoense",
+          "name": "Chapecoense",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "A"
+        }
+      ],
+      "finalStandings": [
+        "flamengo",
+        "palmeiras",
+        "cruzeiro",
+        "fluminense",
+        "bahia",
+        "athletico-pr",
+        "santos",
+        "red-bull-bragantino",
+        "vasco",
+        "atletico-mg",
+        "sao-paulo",
+        "corinthians",
+        "coritiba",
+        "vitoria",
+        "mirassol",
+        "gremio",
+        "botafogo",
+        "internacional",
+        "remo",
+        "chapecoense"
+      ],
+      "champion": "flamengo",
+      "notes": "Pausa de ~45 dias para a Copa do Mundo 2026",
+      "relegated": [
+        "botafogo",
+        "internacional",
+        "remo",
+        "chapecoense"
+      ]
+    },
+    {
+      "id": "copa-do-brasil",
+      "name": "Copa do Brasil",
+      "type": "cup",
+      "startDate": "2026-02-17",
+      "endDate": "2026-12-06",
+      "format": {
+        "summary": "126 clubes; 1ª a 4ª fase em jogo único; 5ª fase (entrada dos 20 da Série A), oitavas, quartas e semifinal em ida e volta; final em jogo único em campo neutro (Mané Garrincha, Brasília)",
+        "phases": [
+          {
+            "name": "Primeira fase",
+            "type": "knockout",
+            "legs": 1,
+            "dates": [
+              "2026-02-17",
+              "2026-02-19"
+            ],
+            "entrants": [
+              "galvez",
+              "vasco-da-gama-ac",
+              "independente-ap",
+              "porto-ba",
+              "tirol",
+              "gama",
+              "desportiva-ferroviaria",
+              "iape",
+              "primavera-mt",
+              "ivinhema",
+              "pantanal",
+              "betim",
+              "bragantino-pa",
+              "serra-branca",
+              "maguary",
+              "piaui",
+              "sampaio-correa",
+              "madureira",
+              "laguna",
+              "guapore",
+              "ji-parana",
+              "monte-roraima",
+              "bare",
+              "santa-catarina",
+              "velo-clube",
+              "primavera-sp",
+              "america-de-propria",
+              "araguaina"
+            ],
+            "note": "28 piores no ranking CBF"
+          },
+          {
+            "name": "Segunda fase",
+            "type": "knockout",
+            "legs": 1,
+            "dates": [
+              "2026-02-25",
+              "2026-03-05"
+            ],
+            "entrants": [
+              "independencia",
+              "crb",
+              "asa",
+              "penedense",
+              "csa",
+              "trem",
+              "oratorio",
+              "amazonas",
+              "nacional-am",
+              "manaus",
+              "manauara",
+              "jacuipense",
+              "atletico-de-alagoinhas",
+              "juazeirense",
+              "ceara",
+              "fortaleza",
+              "maracana",
+              "capital-df",
+              "ceilanida",
+              "rio-branco-es",
+              "porto-vitoria",
+              "vila-nova",
+              "anapolis",
+              "atletico-goianiense",
+              "goias",
+              "maranhao",
+              "imperatriz",
+              "cuiaba",
+              "mixto",
+              "ceov",
+              "operario-ms",
+              "america-mineiro",
+              "tombense",
+              "athletic",
+              "uberlandia",
+              "tuna-luso",
+              "castanhal",
+              "aguia-de-maraba",
+              "sousa",
+              "botafogo-pb",
+              "operario-ferroviario",
+              "maringa",
+              "londrina",
+              "cianorte",
+              "azuriz",
+              "sport",
+              "retro",
+              "santa-cruz-pe",
+              "fluminense-pi",
+              "altos",
+              "volta-redonda",
+              "nova-iguacu",
+              "boavista",
+              "portuguesa-rj",
+              "america-de-natal",
+              "abc",
+              "juventude",
+              "caxias",
+              "ypiranga",
+              "sao-luiz",
+              "guarany-de-bage",
+              "porto-velho",
+              "gas",
+              "avai",
+              "joinville",
+              "figueirense",
+              "sao-bernardo",
+              "novorizontino",
+              "guarani",
+              "portuguesa-sp",
+              "confianca",
+              "itabaiana",
+              "lagarto",
+              "tocantinopolis",
+              "capital-to"
+            ]
+          },
+          {
+            "name": "Terceira fase",
+            "type": "knockout",
+            "legs": 1,
+            "dates": [
+              "2026-03-11",
+              "2026-03-12"
+            ],
+            "entrants": [
+              "paysandu",
+              "barra",
+              "ponte-preta"
+            ],
+            "note": "campeões da Série C, Série D, Copa Verde e Copa do Nordeste 2025"
+          },
+          {
+            "name": "Quarta fase",
+            "type": "knockout",
+            "legs": 1,
+            "dates": [
+              "2026-03-18",
+              "2026-03-19"
+            ]
+          },
+          {
+            "name": "Quinta fase",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-04-22",
+              "2026-05-14"
+            ],
+            "entrants": [
+              "bahia",
+              "vitoria",
+              "cruzeiro",
+              "atletico-mg",
+              "remo",
+              "athletico-pr",
+              "coritiba",
+              "flamengo",
+              "botafogo",
+              "fluminense",
+              "vasco",
+              "gremio",
+              "internacional",
+              "chapecoense",
+              "palmeiras",
+              "mirassol",
+              "sao-paulo",
+              "red-bull-bragantino",
+              "corinthians",
+              "santos"
+            ],
+            "ties": [
+              [
+                "atletico-mg",
+                "ceara"
+              ],
+              [
+                "goias",
+                "cruzeiro"
+              ],
+              [
+                "athletico-pr",
+                "atletico-goianiense"
+              ],
+              [
+                "flamengo",
+                "vitoria"
+              ],
+              [
+                "gremio",
+                "confianca"
+              ],
+              [
+                "paysandu",
+                "vasco"
+              ],
+              [
+                "fortaleza",
+                "crb"
+              ],
+              [
+                "bahia",
+                "remo"
+              ],
+              [
+                "botafogo",
+                "chapecoense"
+              ],
+              [
+                "red-bull-bragantino",
+                "mirassol"
+              ],
+              [
+                "barra",
+                "corinthians"
+              ],
+              [
+                "operario-ferroviario",
+                "fluminense"
+              ],
+              [
+                "palmeiras",
+                "jacuipense"
+              ],
+              [
+                "athletic",
+                "internacional"
+              ],
+              [
+                "santos",
+                "coritiba"
+              ],
+              [
+                "sao-paulo",
+                "juventude"
+              ]
+            ]
+          },
+          {
+            "name": "Oitavas de final",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-08-01",
+              "2026-08-06"
+            ]
+          },
+          {
+            "name": "Quartas de final",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-08-26",
+              "2026-09-03"
+            ]
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-11-01",
+              "2026-11-08"
+            ]
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 1,
+            "dates": [
+              "2026-12-06"
+            ],
+            "venue": "Estádio Nacional Mané Garrincha, Brasília"
+          }
+        ],
+        "qualification": {
+          "libertadores": "campeão e vice vão à Libertadores do ano seguinte (fase de grupos)"
+        }
+      },
+      "result": {
+        "champion": "palmeiras",
+        "runnerUp": "gremio"
+      },
+      "participants": [
+        {
+          "id": "independencia",
+          "name": "Independência",
+          "country": "BRA",
+          "state": "AC",
+          "tier": "state"
+        },
+        {
+          "id": "galvez",
+          "name": "Galvez",
+          "country": "BRA",
+          "state": "AC",
+          "tier": "state"
+        },
+        {
+          "id": "vasco-da-gama-ac",
+          "name": "Vasco da Gama-AC",
+          "country": "BRA",
+          "state": "AC",
+          "tier": "state"
+        },
+        {
+          "id": "crb",
+          "name": "CRB",
+          "country": "BRA",
+          "state": "AL",
+          "tier": "B"
+        },
+        {
+          "id": "asa",
+          "name": "ASA",
+          "country": "BRA",
+          "state": "AL",
+          "tier": "state"
+        },
+        {
+          "id": "penedense",
+          "name": "Penedense",
+          "country": "BRA",
+          "state": "AL",
+          "tier": "state"
+        },
+        {
+          "id": "csa",
+          "name": "CSA",
+          "country": "BRA",
+          "state": "AL",
+          "tier": "state"
+        },
+        {
+          "id": "trem",
+          "name": "Trem",
+          "country": "BRA",
+          "state": "AP",
+          "tier": "state"
+        },
+        {
+          "id": "oratorio",
+          "name": "Oratório",
+          "country": "BRA",
+          "state": "AP",
+          "tier": "state"
+        },
+        {
+          "id": "independente-ap",
+          "name": "Independente-AP",
+          "country": "BRA",
+          "state": "AP",
+          "tier": "state"
+        },
+        {
+          "id": "amazonas",
+          "name": "Amazonas",
+          "country": "BRA",
+          "state": "AM",
+          "tier": "C"
+        },
+        {
+          "id": "nacional-am",
+          "name": "Nacional-AM",
+          "country": "BRA",
+          "state": "AM",
+          "tier": "state"
+        },
+        {
+          "id": "manaus",
+          "name": "Manaus",
+          "country": "BRA",
+          "state": "AM",
+          "tier": "state"
+        },
+        {
+          "id": "manauara",
+          "name": "Manauara",
+          "country": "BRA",
+          "state": "AM",
+          "tier": "state"
+        },
+        {
+          "id": "bahia",
+          "name": "Bahia",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "A"
+        },
+        {
+          "id": "vitoria",
+          "name": "Vitória",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "A"
+        },
+        {
+          "id": "jacuipense",
+          "name": "Jacuipense",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "state"
+        },
+        {
+          "id": "atletico-de-alagoinhas",
+          "name": "Atlético de Alagoinhas",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "state"
+        },
+        {
+          "id": "porto-ba",
+          "name": "Porto-BA",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "state"
+        },
+        {
+          "id": "juazeirense",
+          "name": "Juazeirense",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "state"
+        },
+        {
+          "id": "ceara",
+          "name": "Ceará",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "B"
+        },
+        {
+          "id": "fortaleza",
+          "name": "Fortaleza",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "B"
+        },
+        {
+          "id": "maracana",
+          "name": "Maracanã",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "state"
+        },
+        {
+          "id": "tirol",
+          "name": "Tirol",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "state"
+        },
+        {
+          "id": "gama",
+          "name": "Gama",
+          "country": "BRA",
+          "state": "DF",
+          "tier": "state"
+        },
+        {
+          "id": "capital-df",
+          "name": "Capital-DF",
+          "country": "BRA",
+          "state": "DF",
+          "tier": "state"
+        },
+        {
+          "id": "ceilanida",
+          "name": "Ceilânida",
+          "country": "BRA",
+          "state": "DF",
+          "tier": "state"
+        },
+        {
+          "id": "rio-branco-es",
+          "name": "Rio Branco-ES",
+          "country": "BRA",
+          "state": "ES",
+          "tier": "state"
+        },
+        {
+          "id": "porto-vitoria",
+          "name": "Porto Vitória",
+          "country": "BRA",
+          "state": "ES",
+          "tier": "state"
+        },
+        {
+          "id": "desportiva-ferroviaria",
+          "name": "Desportiva Ferroviária",
+          "country": "BRA",
+          "state": "ES",
+          "tier": "state"
+        },
+        {
+          "id": "vila-nova",
+          "name": "Vila Nova",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "B"
+        },
+        {
+          "id": "anapolis",
+          "name": "Anápolis",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "C"
+        },
+        {
+          "id": "atletico-goianiense",
+          "name": "Atlético Goianiense",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "B"
+        },
+        {
+          "id": "goias",
+          "name": "Goiás",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "B"
+        },
+        {
+          "id": "maranhao",
+          "name": "Maranhão",
+          "country": "BRA",
+          "state": "MA",
+          "tier": "C"
+        },
+        {
+          "id": "imperatriz",
+          "name": "Imperatriz",
+          "country": "BRA",
+          "state": "MA",
+          "tier": "state"
+        },
+        {
+          "id": "iape",
+          "name": "IAPE",
+          "country": "BRA",
+          "state": "MA",
+          "tier": "state"
+        },
+        {
+          "id": "primavera-mt",
+          "name": "Primavera-MT",
+          "country": "BRA",
+          "state": "MT",
+          "tier": "state"
+        },
+        {
+          "id": "cuiaba",
+          "name": "Cuiabá",
+          "country": "BRA",
+          "state": "MT",
+          "tier": "B"
+        },
+        {
+          "id": "mixto",
+          "name": "Mixto",
+          "country": "BRA",
+          "state": "MT",
+          "tier": "state"
+        },
+        {
+          "id": "ceov",
+          "name": "CEOV",
+          "country": "BRA",
+          "state": "MT",
+          "tier": "state"
+        },
+        {
+          "id": "operario-ms",
+          "name": "Operário-MS",
+          "country": "BRA",
+          "state": "MS",
+          "tier": "state"
+        },
+        {
+          "id": "ivinhema",
+          "name": "Ivinhema",
+          "country": "BRA",
+          "state": "MS",
+          "tier": "state"
+        },
+        {
+          "id": "pantanal",
+          "name": "Pantanal",
+          "country": "BRA",
+          "state": "MS",
+          "tier": "state"
+        },
+        {
+          "id": "cruzeiro",
+          "name": "Cruzeiro",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "A"
+        },
+        {
+          "id": "atletico-mg",
+          "name": "Atlético-MG",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "A"
+        },
+        {
+          "id": "america-mineiro",
+          "name": "América Mineiro",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "B"
+        },
+        {
+          "id": "tombense",
+          "name": "Tombense",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "state"
+        },
+        {
+          "id": "athletic",
+          "name": "Athletic",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "B"
+        },
+        {
+          "id": "uberlandia",
+          "name": "Uberlândia",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "state"
+        },
+        {
+          "id": "betim",
+          "name": "Betim",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "state"
+        },
+        {
+          "id": "remo",
+          "name": "Remo",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "A"
+        },
+        {
+          "id": "paysandu",
+          "name": "Paysandu",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "C"
+        },
+        {
+          "id": "tuna-luso",
+          "name": "Tuna Luso",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        },
+        {
+          "id": "bragantino-pa",
+          "name": "Bragantino-PA",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        },
+        {
+          "id": "castanhal",
+          "name": "Castanhal",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        },
+        {
+          "id": "aguia-de-maraba",
+          "name": "Águia de Marabá",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        },
+        {
+          "id": "sousa",
+          "name": "Sousa",
+          "country": "BRA",
+          "state": "PB",
+          "tier": "state"
+        },
+        {
+          "id": "botafogo-pb",
+          "name": "Botafogo-PB",
+          "country": "BRA",
+          "state": "PB",
+          "tier": "C"
+        },
+        {
+          "id": "serra-branca",
+          "name": "Serra Branca",
+          "country": "BRA",
+          "state": "PB",
+          "tier": "state"
+        },
+        {
+          "id": "athletico-pr",
+          "name": "Athletico-PR",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "A"
+        },
+        {
+          "id": "coritiba",
+          "name": "Coritiba",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "A"
+        },
+        {
+          "id": "operario-ferroviario",
+          "name": "Operário Ferroviário",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "B"
+        },
+        {
+          "id": "maringa",
+          "name": "Maringá",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "C"
+        },
+        {
+          "id": "londrina",
+          "name": "Londrina",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "B"
+        },
+        {
+          "id": "cianorte",
+          "name": "Cianorte",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "state"
+        },
+        {
+          "id": "azuriz",
+          "name": "Azuriz",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "state"
+        },
+        {
+          "id": "sport",
+          "name": "Sport",
+          "country": "BRA",
+          "state": "PE",
+          "tier": "B"
+        },
+        {
+          "id": "retro",
+          "name": "Retrô",
+          "country": "BRA",
+          "state": "PE",
+          "tier": "state"
+        },
+        {
+          "id": "santa-cruz-pe",
+          "name": "Santa Cruz-PE",
+          "country": "BRA",
+          "state": "PE",
+          "tier": "C"
+        },
+        {
+          "id": "maguary",
+          "name": "Maguary",
+          "country": "BRA",
+          "state": "PE",
+          "tier": "state"
+        },
+        {
+          "id": "piaui",
+          "name": "Piauí",
+          "country": "BRA",
+          "state": "PI",
+          "tier": "state"
+        },
+        {
+          "id": "fluminense-pi",
+          "name": "Fluminense-PI",
+          "country": "BRA",
+          "state": "PI",
+          "tier": "state"
+        },
+        {
+          "id": "altos",
+          "name": "Altos",
+          "country": "BRA",
+          "state": "PI",
+          "tier": "state"
+        },
+        {
+          "id": "flamengo",
+          "name": "Flamengo",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "botafogo",
+          "name": "Botafogo",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "fluminense",
+          "name": "Fluminense",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "vasco",
+          "name": "Vasco da Gama",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "volta-redonda",
+          "name": "Volta Redonda",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "C"
+        },
+        {
+          "id": "sampaio-correa",
+          "name": "Sampaio Corrêa",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "state"
+        },
+        {
+          "id": "madureira",
+          "name": "Madureira",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "state"
+        },
+        {
+          "id": "nova-iguacu",
+          "name": "Nova Iguaçu",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "state"
+        },
+        {
+          "id": "boavista",
+          "name": "Boavista",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "state"
+        },
+        {
+          "id": "portuguesa-rj",
+          "name": "Portuguesa-RJ",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "state"
+        },
+        {
+          "id": "america-de-natal",
+          "name": "América de Natal",
+          "country": "BRA",
+          "state": "RN",
+          "tier": "state"
+        },
+        {
+          "id": "abc",
+          "name": "ABC",
+          "country": "BRA",
+          "state": "RN",
+          "tier": "state"
+        },
+        {
+          "id": "laguna",
+          "name": "Laguna",
+          "country": "BRA",
+          "state": "RN",
+          "tier": "state"
+        },
+        {
+          "id": "gremio",
+          "name": "Grêmio",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "A"
+        },
+        {
+          "id": "internacional",
+          "name": "Internacional",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "A"
+        },
+        {
+          "id": "juventude",
+          "name": "Juventude",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "B"
+        },
+        {
+          "id": "caxias",
+          "name": "Caxias",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "C"
+        },
+        {
+          "id": "ypiranga",
+          "name": "Ypiranga",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "C"
+        },
+        {
+          "id": "sao-luiz",
+          "name": "São Luiz",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "state"
+        },
+        {
+          "id": "guarany-de-bage",
+          "name": "Guarany de Bagé",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "state"
+        },
+        {
+          "id": "porto-velho",
+          "name": "Porto Velho",
+          "country": "BRA",
+          "state": "RO",
+          "tier": "state"
+        },
+        {
+          "id": "guapore",
+          "name": "Guaporé",
+          "country": "BRA",
+          "state": "RO",
+          "tier": "state"
+        },
+        {
+          "id": "ji-parana",
+          "name": "Ji-Paraná",
+          "country": "BRA",
+          "state": "RO",
+          "tier": "state"
+        },
+        {
+          "id": "gas",
+          "name": "GAS",
+          "country": "BRA",
+          "state": "RR",
+          "tier": "state"
+        },
+        {
+          "id": "monte-roraima",
+          "name": "Monte Roraima",
+          "country": "BRA",
+          "state": "RR",
+          "tier": "state"
+        },
+        {
+          "id": "bare",
+          "name": "Baré",
+          "country": "BRA",
+          "state": "RR",
+          "tier": "state"
+        },
+        {
+          "id": "chapecoense",
+          "name": "Chapecoense",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "A"
+        },
+        {
+          "id": "barra",
+          "name": "Barra",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "C"
+        },
+        {
+          "id": "avai",
+          "name": "Avaí",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "B"
+        },
+        {
+          "id": "santa-catarina",
+          "name": "Santa Catarina",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "state"
+        },
+        {
+          "id": "joinville",
+          "name": "Joinville",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "state"
+        },
+        {
+          "id": "figueirense",
+          "name": "Figueirense",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "C"
+        },
+        {
+          "id": "palmeiras",
+          "name": "Palmeiras",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "mirassol",
+          "name": "Mirassol",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "sao-paulo",
+          "name": "São Paulo",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "red-bull-bragantino",
+          "name": "Red Bull Bragantino",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "corinthians",
+          "name": "Corinthians",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "santos",
+          "name": "Santos",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "ponte-preta",
+          "name": "Ponte Preta",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "B"
+        },
+        {
+          "id": "sao-bernardo",
+          "name": "São Bernardo",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "B"
+        },
+        {
+          "id": "novorizontino",
+          "name": "Novorizontino",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "B"
+        },
+        {
+          "id": "guarani",
+          "name": "Guarani",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "C"
+        },
+        {
+          "id": "velo-clube",
+          "name": "Velo Clube",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "state"
+        },
+        {
+          "id": "portuguesa-sp",
+          "name": "Portuguesa-SP",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "state"
+        },
+        {
+          "id": "primavera-sp",
+          "name": "Primavera-SP",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "state"
+        },
+        {
+          "id": "confianca",
+          "name": "Confiança",
+          "country": "BRA",
+          "state": "SE",
+          "tier": "C"
+        },
+        {
+          "id": "itabaiana",
+          "name": "Itabaiana",
+          "country": "BRA",
+          "state": "SE",
+          "tier": "C"
+        },
+        {
+          "id": "lagarto",
+          "name": "Lagarto",
+          "country": "BRA",
+          "state": "SE",
+          "tier": "state"
+        },
+        {
+          "id": "america-de-propria",
+          "name": "América de Propriá",
+          "country": "BRA",
+          "state": "SE",
+          "tier": "state"
+        },
+        {
+          "id": "araguaina",
+          "name": "Araguaína",
+          "country": "BRA",
+          "state": "TO",
+          "tier": "state"
+        },
+        {
+          "id": "tocantinopolis",
+          "name": "Tocantinópolis",
+          "country": "BRA",
+          "state": "TO",
+          "tier": "state"
+        },
+        {
+          "id": "capital-to",
+          "name": "Capital-TO",
+          "country": "BRA",
+          "state": "TO",
+          "tier": "state"
+        }
+      ]
+    },
+    {
+      "id": "libertadores",
+      "name": "CONMEBOL Libertadores",
+      "type": "groups+knockout",
+      "startDate": "2026-02-03",
+      "endDate": "2026-11-28",
+      "format": {
+        "phases": [
+          {
+            "name": "Primeira fase",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-02-03",
+              "2026-02-12"
+            ],
+            "entrants": [
+              "the-strongest",
+              "universidad-catolica-ecu",
+              "2-de-mayo",
+              "alianza-lima",
+              "juventud",
+              "deportivo-tachira"
+            ]
+          },
+          {
+            "name": "Segunda fase",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-02-17",
+              "2026-02-26"
+            ],
+            "entrants": [
+              "argentinos-juniors",
+              "nacional-potosi",
+              "botafogo",
+              "bahia",
+              "o-higgins",
+              "huachipato",
+              "deportes-tolima",
+              "independiente-medellin",
+              "barcelona-sc",
+              "guarani",
+              "sporting-cristal",
+              "liverpool-montevideo",
+              "carabobo"
+            ]
+          },
+          {
+            "name": "Terceira fase",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-03-03",
+              "2026-03-12"
+            ],
+            "note": "perdedores vão à fase de grupos da Sul-Americana"
+          },
+          {
+            "name": "Fase de grupos",
+            "type": "groups",
+            "legs": 2,
+            "groups": [
+              {
+                "name": "A",
+                "clubs": [
+                  "independiente-medellin",
+                  "estudiantes",
+                  "cusco",
+                  "flamengo"
+                ]
+              },
+              {
+                "name": "B",
+                "clubs": [
+                  "deportes-tolima",
+                  "universitario",
+                  "coquimbo-unido",
+                  "nacional"
+                ]
+              },
+              {
+                "name": "C",
+                "clubs": [
+                  "independiente-rivadavia",
+                  "bolivar",
+                  "deportivo-la-guaira",
+                  "fluminense"
+                ]
+              },
+              {
+                "name": "D",
+                "clubs": [
+                  "barcelona-sc",
+                  "cruzeiro",
+                  "universidad-catolica",
+                  "boca-juniors"
+                ]
+              },
+              {
+                "name": "E",
+                "clubs": [
+                  "platense",
+                  "corinthians",
+                  "independiente-santa-fe",
+                  "penarol"
+                ]
+              },
+              {
+                "name": "F",
+                "clubs": [
+                  "junior",
+                  "palmeiras",
+                  "sporting-cristal",
+                  "cerro-porteno"
+                ]
+              },
+              {
+                "name": "G",
+                "clubs": [
+                  "always-ready",
+                  "liga-de-quito",
+                  "mirassol",
+                  "lanus"
+                ]
+              },
+              {
+                "name": "H",
+                "clubs": [
+                  "universidad-central",
+                  "libertad",
+                  "rosario-central",
+                  "independiente-del-valle"
+                ]
+              }
+            ],
+            "entrants": [
+              "lanus",
+              "platense",
+              "estudiantes",
+              "independiente-rivadavia",
+              "rosario-central",
+              "boca-juniors",
+              "always-ready",
+              "bolivar",
+              "flamengo",
+              "corinthians",
+              "palmeiras",
+              "cruzeiro",
+              "mirassol",
+              "fluminense",
+              "coquimbo-unido",
+              "universidad-catolica",
+              "independiente-santa-fe",
+              "junior",
+              "independiente-del-valle",
+              "liga-de-quito",
+              "cerro-porteno",
+              "libertad",
+              "universitario",
+              "cusco",
+              "nacional",
+              "penarol",
+              "universidad-central",
+              "deportivo-la-guaira"
+            ],
+            "dates": [
+              "2026-04-07",
+              "2026-05-28"
+            ],
+            "note": "8 grupos de 4; 2 primeiros às oitavas; 3º vai aos playoffs da Sul-Americana"
+          },
+          {
+            "name": "Oitavas de final",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-08-11",
+              "2026-08-20"
+            ]
+          },
+          {
+            "name": "Quartas de final",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-09-08",
+              "2026-09-17"
+            ]
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-10-14",
+              "2026-10-22"
+            ]
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 1,
+            "dates": [
+              "2026-11-28"
+            ],
+            "venue": "Estadio Centenario, Montevidéu"
+          }
+        ]
+      },
+      "result": {
+        "champion": "palmeiras",
+        "runnerUp": "estudiantes"
+      },
+      "participants": [
+        {
+          "id": "lanus",
+          "name": "Lanús",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Copa Sudamericana",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "platense",
+          "name": "Platense",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Argentina 1",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "estudiantes",
+          "name": "Estudiantes",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Argentina 2",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Argentina 3",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Argentina 4",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Argentina 5",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Argentina 6",
+          "entryStage": "Second stage"
+        },
+        {
+          "id": "always-ready",
+          "name": "Always Ready",
+          "country": "BOL",
+          "tier": "foreign",
+          "berth": "Bolivia 1",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "bolivar",
+          "name": "Bolívar",
+          "country": "BOL",
+          "tier": "foreign",
+          "berth": "Bolivia 2",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "nacional-potosi",
+          "name": "Nacional Potosí",
+          "country": "BOL",
+          "tier": "foreign",
+          "berth": "Bolivia 3",
+          "entryStage": "Second stage"
+        },
+        {
+          "id": "the-strongest",
+          "name": "The Strongest",
+          "country": "BOL",
+          "tier": "foreign",
+          "berth": "Bolivia 4",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "flamengo",
+          "name": "Flamengo",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A",
+          "berth": "Title holders",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "corinthians",
+          "name": "Corinthians",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A",
+          "berth": "Brazil 1",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "palmeiras",
+          "name": "Palmeiras",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A",
+          "berth": "Brazil 2",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "cruzeiro",
+          "name": "Cruzeiro",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "A",
+          "berth": "Brazil 3",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "mirassol",
+          "name": "Mirassol",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A",
+          "berth": "Brazil 4",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "fluminense",
+          "name": "Fluminense",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A",
+          "berth": "Brazil 5",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "botafogo",
+          "name": "Botafogo",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A",
+          "berth": "Brazil 6",
+          "entryStage": "Second stage"
+        },
+        {
+          "id": "bahia",
+          "name": "Bahia",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "A",
+          "berth": "Brazil 7",
+          "entryStage": "Second stage"
+        },
+        {
+          "id": "coquimbo-unido",
+          "name": "Coquimbo Unido",
+          "country": "CHI",
+          "tier": "foreign",
+          "berth": "Chile 1",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "universidad-catolica",
+          "name": "Universidad Católica",
+          "country": "CHI",
+          "tier": "foreign",
+          "berth": "Chile 2",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "o-higgins",
+          "name": "O'Higgins",
+          "country": "CHI",
+          "tier": "foreign",
+          "berth": "Chile 3",
+          "entryStage": "Second stage"
+        },
+        {
+          "id": "huachipato",
+          "name": "Huachipato",
+          "country": "CHI",
+          "tier": "foreign",
+          "berth": "Chile 4",
+          "entryStage": "Second stage"
+        },
+        {
+          "id": "independiente-santa-fe",
+          "name": "Independiente Santa Fe",
+          "country": "COL",
+          "tier": "foreign",
+          "berth": "Colombia 1",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "junior",
+          "name": "Junior",
+          "country": "COL",
+          "tier": "foreign",
+          "berth": "Colombia 2",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "deportes-tolima",
+          "name": "Deportes Tolima",
+          "country": "COL",
+          "tier": "foreign",
+          "berth": "Colombia 3",
+          "entryStage": "Second stage"
+        },
+        {
+          "id": "independiente-medellin",
+          "name": "Independiente Medellín",
+          "country": "COL",
+          "tier": "foreign",
+          "berth": "Colombia 4",
+          "entryStage": "Second stage"
+        },
+        {
+          "id": "independiente-del-valle",
+          "name": "Independiente del Valle",
+          "country": "ECU",
+          "tier": "foreign",
+          "berth": "Ecuador 1",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "liga-de-quito",
+          "name": "LDU Quito",
+          "country": "ECU",
+          "tier": "foreign",
+          "berth": "Ecuador 2",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "barcelona-sc",
+          "name": "Barcelona SC",
+          "country": "ECU",
+          "tier": "foreign",
+          "berth": "Ecuador 3",
+          "entryStage": "Second stage"
+        },
+        {
+          "id": "universidad-catolica-ecu",
+          "name": "Universidad Católica",
+          "country": "ECU",
+          "tier": "foreign",
+          "berth": "Ecuador 4",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "cerro-porteno",
+          "name": "Cerro Porteño",
+          "country": "PAR",
+          "tier": "foreign",
+          "berth": "Paraguay 1",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "libertad",
+          "name": "Libertad",
+          "country": "PAR",
+          "tier": "foreign",
+          "berth": "Paraguay 2",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "guarani",
+          "name": "Guaraní",
+          "country": "PAR",
+          "tier": "foreign",
+          "berth": "Paraguay 3",
+          "entryStage": "Second stage"
+        },
+        {
+          "id": "2-de-mayo",
+          "name": "2 de Mayo",
+          "country": "PAR",
+          "tier": "foreign",
+          "berth": "Paraguay 4",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "universitario",
+          "name": "Universitario",
+          "country": "PER",
+          "tier": "foreign",
+          "berth": "Peru 1",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "cusco",
+          "name": "Cusco",
+          "country": "PER",
+          "tier": "foreign",
+          "berth": "Peru 2",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "sporting-cristal",
+          "name": "Sporting Cristal",
+          "country": "PER",
+          "tier": "foreign",
+          "berth": "Peru 3",
+          "entryStage": "Second stage"
+        },
+        {
+          "id": "alianza-lima",
+          "name": "Alianza Lima",
+          "country": "PER",
+          "tier": "foreign",
+          "berth": "Peru 4",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "nacional",
+          "name": "Nacional",
+          "country": "URU",
+          "tier": "foreign",
+          "berth": "Uruguay 1",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "penarol",
+          "name": "Peñarol",
+          "country": "URU",
+          "tier": "foreign",
+          "berth": "Uruguay 2",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "liverpool-montevideo",
+          "name": "Liverpool",
+          "country": "URU",
+          "tier": "foreign",
+          "berth": "Uruguay 3",
+          "entryStage": "Second stage"
+        },
+        {
+          "id": "juventud",
+          "name": "Juventud",
+          "country": "URU",
+          "tier": "foreign",
+          "berth": "Uruguay 4",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "universidad-central",
+          "name": "Universidad Central",
+          "country": "VEN",
+          "tier": "foreign",
+          "berth": "Venezuela 1",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "deportivo-la-guaira",
+          "name": "Deportivo La Guaira",
+          "country": "VEN",
+          "tier": "foreign",
+          "berth": "Venezuela 2",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "carabobo",
+          "name": "Carabobo",
+          "country": "VEN",
+          "tier": "foreign",
+          "berth": "Venezuela 3",
+          "entryStage": "Second stage"
+        },
+        {
+          "id": "deportivo-tachira",
+          "name": "Deportivo Táchira",
+          "country": "VEN",
+          "tier": "foreign",
+          "berth": "Venezuela 4",
+          "entryStage": "First stage"
+        }
+      ]
+    },
+    {
+      "id": "sul-americana",
+      "name": "CONMEBOL Sul-Americana",
+      "type": "groups+knockout",
+      "startDate": "2026-03-03",
+      "endDate": "2026-11-21",
+      "format": {
+        "phases": [
+          {
+            "name": "Primeira fase",
+            "type": "knockout",
+            "legs": 1,
+            "dates": [
+              "2026-03-03",
+              "2026-03-05"
+            ],
+            "entrants": [
+              "san-antonio-bulo-bulo",
+              "blooming",
+              "independiente-petrolero",
+              "guabira",
+              "universidad-de-chile",
+              "audax-italiano",
+              "palestino",
+              "cobresal",
+              "atletico-nacional",
+              "america-de-cali",
+              "atletico-bucaramanga",
+              "millonarios",
+              "orense",
+              "libertad-ecu",
+              "macara",
+              "deportivo-cuenca",
+              "sportivo-trinidense",
+              "nacional-par",
+              "recoleta",
+              "olimpia",
+              "alianza-atletico",
+              "melgar",
+              "deportivo-garcilaso",
+              "cienciano",
+              "defensor-sporting",
+              "boston-river",
+              "racing-montevideo",
+              "montevideo-city-torque",
+              "academia-puerto-cabello",
+              "monagas",
+              "caracas",
+              "metropolitanos"
+            ],
+            "note": "confrontos entre clubes do mesmo país (exceto ARG/BRA)"
+          },
+          {
+            "name": "Fase de grupos",
+            "type": "groups",
+            "legs": 2,
+            "groups": [
+              {
+                "name": "A",
+                "clubs": [
+                  "alianza-atletico",
+                  "tigre",
+                  "macara",
+                  "america-de-cali"
+                ]
+              },
+              {
+                "name": "B",
+                "clubs": [
+                  "academia-puerto-cabello",
+                  "atletico-mg",
+                  "juventud",
+                  "cienciano"
+                ]
+              },
+              {
+                "name": "C",
+                "clubs": [
+                  "o-higgins",
+                  "millonarios",
+                  "boston-river",
+                  "sao-paulo"
+                ]
+              },
+              {
+                "name": "D",
+                "clubs": [
+                  "recoleta",
+                  "san-lorenzo",
+                  "deportivo-cuenca",
+                  "santos"
+                ]
+              },
+              {
+                "name": "E",
+                "clubs": [
+                  "independiente-petrolero",
+                  "racing",
+                  "botafogo",
+                  "caracas"
+                ]
+              },
+              {
+                "name": "F",
+                "clubs": [
+                  "deportivo-riestra",
+                  "palestino",
+                  "montevideo-city-torque",
+                  "gremio"
+                ]
+              },
+              {
+                "name": "G",
+                "clubs": [
+                  "barracas-central",
+                  "vasco",
+                  "audax-italiano",
+                  "olimpia"
+                ]
+              },
+              {
+                "name": "H",
+                "clubs": [
+                  "blooming",
+                  "river-plate",
+                  "carabobo",
+                  "red-bull-bragantino"
+                ]
+              }
+            ],
+            "dates": [
+              "2026-04-07",
+              "2026-05-28"
+            ],
+            "entrants": [
+              "river-plate",
+              "racing",
+              "deportivo-riestra",
+              "san-lorenzo",
+              "tigre",
+              "barracas-central",
+              "sao-paulo",
+              "gremio",
+              "red-bull-bragantino",
+              "atletico-mg",
+              "santos",
+              "vasco",
+              "juventud",
+              "o-higgins",
+              "carabobo",
+              "botafogo"
+            ],
+            "note": "8 grupos de 4; 1º às oitavas; 2º aos playoffs contra os 3º da Libertadores"
+          },
+          {
+            "name": "Playoffs",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-07-21",
+              "2026-07-30"
+            ],
+            "entrants": [
+              "independiente-medellin",
+              "nacional",
+              "bolivar",
+              "boca-juniors",
+              "independiente-santa-fe",
+              "sporting-cristal",
+              "lanus",
+              "universidad-central"
+            ],
+            "note": "2º dos grupos x 3º dos grupos da Libertadores"
+          },
+          {
+            "name": "Oitavas de final",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-08-11",
+              "2026-08-20"
+            ]
+          },
+          {
+            "name": "Quartas de final",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-09-08",
+              "2026-09-17"
+            ]
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-10-13",
+              "2026-10-21"
+            ]
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 1,
+            "dates": [
+              "2026-11-21"
+            ],
+            "venue": "Estadio Metropolitano Roberto Meléndez, Barranquilla"
+          }
+        ]
+      },
+      "result": {
+        "champion": "boca-juniors",
+        "runnerUp": "atletico-mg"
+      },
+      "participants": [
+        {
+          "id": "river-plate",
+          "name": "River Plate",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Argentina 1",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "racing",
+          "name": "Racing",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Argentina 2",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Argentina 3",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Argentina 4",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "tigre",
+          "name": "Tigre",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Argentina 5",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Argentina 6",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "san-antonio-bulo-bulo",
+          "name": "San Antonio Bulo Bulo",
+          "country": "BOL",
+          "tier": "foreign",
+          "berth": "Bolivia 1",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "blooming",
+          "name": "Blooming",
+          "country": "BOL",
+          "tier": "foreign",
+          "berth": "Bolivia 2",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "independiente-petrolero",
+          "name": "Independiente Petrolero",
+          "country": "BOL",
+          "tier": "foreign",
+          "berth": "Bolivia 3",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "guabira",
+          "name": "Guabirá",
+          "country": "BOL",
+          "tier": "foreign",
+          "berth": "Bolivia 4",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "sao-paulo",
+          "name": "São Paulo",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A",
+          "berth": "Brazil 1",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "gremio",
+          "name": "Grêmio",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "A",
+          "berth": "Brazil 2",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "red-bull-bragantino",
+          "name": "Red Bull Bragantino",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A",
+          "berth": "Brazil 3",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "atletico-mg",
+          "name": "Atlético-MG",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "A",
+          "berth": "Brazil 4",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "santos",
+          "name": "Santos",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A",
+          "berth": "Brazil 5",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "vasco",
+          "name": "Vasco da Gama",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A",
+          "berth": "Brazil 6",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "universidad-de-chile",
+          "name": "Universidad de Chile",
+          "country": "CHI",
+          "tier": "foreign",
+          "berth": "Chile 1",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "audax-italiano",
+          "name": "Audax Italiano",
+          "country": "CHI",
+          "tier": "foreign",
+          "berth": "Chile 2",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "palestino",
+          "name": "Palestino",
+          "country": "CHI",
+          "tier": "foreign",
+          "berth": "Chile 3",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "cobresal",
+          "name": "Cobresal",
+          "country": "CHI",
+          "tier": "foreign",
+          "berth": "Chile 4",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "atletico-nacional",
+          "name": "Atlético Nacional",
+          "country": "COL",
+          "tier": "foreign",
+          "berth": "Colombia 1",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "america-de-cali",
+          "name": "América de Cali",
+          "country": "COL",
+          "tier": "foreign",
+          "berth": "Colombia 2",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "atletico-bucaramanga",
+          "name": "Atlético Bucaramanga",
+          "country": "COL",
+          "tier": "foreign",
+          "berth": "Colombia 3",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "millonarios",
+          "name": "Millonarios",
+          "country": "COL",
+          "tier": "foreign",
+          "berth": "Colombia 4",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "orense",
+          "name": "Orense",
+          "country": "ECU",
+          "tier": "foreign",
+          "berth": "Ecuador 1",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "libertad-ecu",
+          "name": "Libertad",
+          "country": "ECU",
+          "tier": "foreign",
+          "berth": "Ecuador 2",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "macara",
+          "name": "Macará",
+          "country": "ECU",
+          "tier": "foreign",
+          "berth": "Ecuador 3",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "deportivo-cuenca",
+          "name": "Deportivo Cuenca",
+          "country": "ECU",
+          "tier": "foreign",
+          "berth": "Ecuador 4",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "sportivo-trinidense",
+          "name": "Sportivo Trinidense",
+          "country": "PAR",
+          "tier": "foreign",
+          "berth": "Paraguay 1",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "nacional-par",
+          "name": "Nacional",
+          "country": "PAR",
+          "tier": "foreign",
+          "berth": "Paraguay 2",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "recoleta",
+          "name": "Recoleta",
+          "country": "PAR",
+          "tier": "foreign",
+          "berth": "Paraguay 3",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "olimpia",
+          "name": "Olimpia",
+          "country": "PAR",
+          "tier": "foreign",
+          "berth": "Paraguay 4",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "alianza-atletico",
+          "name": "Alianza Atlético",
+          "country": "PER",
+          "tier": "foreign",
+          "berth": "Peru 1",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "melgar",
+          "name": "Melgar",
+          "country": "PER",
+          "tier": "foreign",
+          "berth": "Peru 2",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "deportivo-garcilaso",
+          "name": "Deportivo Garcilaso",
+          "country": "PER",
+          "tier": "foreign",
+          "berth": "Peru 3",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "cienciano",
+          "name": "Cienciano",
+          "country": "PER",
+          "tier": "foreign",
+          "berth": "Peru 4",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "defensor-sporting",
+          "name": "Defensor Sporting",
+          "country": "URU",
+          "tier": "foreign",
+          "berth": "Uruguay 1",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "boston-river",
+          "name": "Boston River",
+          "country": "URU",
+          "tier": "foreign",
+          "berth": "Uruguay 2",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "racing-montevideo",
+          "name": "Racing",
+          "country": "URU",
+          "tier": "foreign",
+          "berth": "Uruguay 3",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "montevideo-city-torque",
+          "name": "Montevideo City Torque",
+          "country": "URU",
+          "tier": "foreign",
+          "berth": "Uruguay 4",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "academia-puerto-cabello",
+          "name": "Academia Puerto Cabello",
+          "country": "VEN",
+          "tier": "foreign",
+          "berth": "Venezuela 1",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "monagas",
+          "name": "Monagas",
+          "country": "VEN",
+          "tier": "foreign",
+          "berth": "Venezuela 2",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "caracas",
+          "name": "Caracas",
+          "country": "VEN",
+          "tier": "foreign",
+          "berth": "Venezuela 3",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "metropolitanos",
+          "name": "Metropolitanos",
+          "country": "VEN",
+          "tier": "foreign",
+          "berth": "Venezuela 4",
+          "entryStage": "First stage"
+        },
+        {
+          "id": "juventud",
+          "name": "Juventud",
+          "country": "URU",
+          "tier": "foreign",
+          "berth": "Libertadores 3ª fase",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "o-higgins",
+          "name": "O'Higgins",
+          "country": "CHI",
+          "tier": "foreign",
+          "berth": "Libertadores 3ª fase",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "carabobo",
+          "name": "Carabobo",
+          "country": "VEN",
+          "tier": "foreign",
+          "berth": "Libertadores 3ª fase",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "botafogo",
+          "name": "Botafogo",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A",
+          "berth": "Libertadores 3ª fase",
+          "entryStage": "Group stage"
+        },
+        {
+          "id": "independiente-medellin",
+          "name": "Independiente Medellín",
+          "country": "COL",
+          "tier": "foreign",
+          "berth": "Libertadores 3º do grupo",
+          "entryStage": "Playoffs"
+        },
+        {
+          "id": "nacional",
+          "name": "Nacional",
+          "country": "URU",
+          "tier": "foreign",
+          "berth": "Libertadores 3º do grupo",
+          "entryStage": "Playoffs"
+        },
+        {
+          "id": "bolivar",
+          "name": "Bolívar",
+          "country": "BOL",
+          "tier": "foreign",
+          "berth": "Libertadores 3º do grupo",
+          "entryStage": "Playoffs"
+        },
+        {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Libertadores 3º do grupo",
+          "entryStage": "Playoffs"
+        },
+        {
+          "id": "independiente-santa-fe",
+          "name": "Independiente Santa Fe",
+          "country": "COL",
+          "tier": "foreign",
+          "berth": "Libertadores 3º do grupo",
+          "entryStage": "Playoffs"
+        },
+        {
+          "id": "sporting-cristal",
+          "name": "Sporting Cristal",
+          "country": "PER",
+          "tier": "foreign",
+          "berth": "Libertadores 3º do grupo",
+          "entryStage": "Playoffs"
+        },
+        {
+          "id": "lanus",
+          "name": "Lanús",
+          "country": "ARG",
+          "tier": "foreign",
+          "berth": "Libertadores 3º do grupo",
+          "entryStage": "Playoffs"
+        },
+        {
+          "id": "universidad-central",
+          "name": "Universidad Central",
+          "country": "VEN",
+          "tier": "foreign",
+          "berth": "Libertadores 3º do grupo",
+          "entryStage": "Playoffs"
+        }
+      ]
+    },
+    {
+      "id": "paulista",
+      "name": "Campeonato Paulista (Paulistão Série A1)",
+      "type": "groups+knockout",
+      "startDate": "2026-01-10",
+      "endDate": "2026-03-08",
+      "format": {
+        "summary": "16 clubes em 4 potes (modelo 'Champions'); 1ª fase de 8 rodadas em tabela única (cada clube enfrenta os 3 do próprio pote e 5 de outros potes); 8 melhores vão às quartas (jogo único), semifinal jogo único e final em ida e volta; 2 piores rebaixados",
+        "phases": [
+          {
+            "name": "Primeira fase",
+            "type": "league",
+            "legs": 1,
+            "rounds": 8
+          },
+          {
+            "name": "Quartas de final",
+            "type": "knockout",
+            "legs": 1
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 1
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 2
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "capivariano",
+          "name": "Capivariano",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "state"
+        },
+        {
+          "id": "primavera-sp",
+          "name": "Primavera-SP",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "state"
+        },
+        {
+          "id": "botafogo-sp",
+          "name": "Botafogo-SP",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "B"
+        },
+        {
+          "id": "corinthians",
+          "name": "Corinthians",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "guarani",
+          "name": "Guarani",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "C"
+        },
+        {
+          "id": "mirassol",
+          "name": "Mirassol",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "noroeste",
+          "name": "Noroeste",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "state"
+        },
+        {
+          "id": "novorizontino",
+          "name": "Novorizontino",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "B"
+        },
+        {
+          "id": "palmeiras",
+          "name": "Palmeiras",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "ponte-preta",
+          "name": "Ponte Preta",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "B"
+        },
+        {
+          "id": "portuguesa-sp",
+          "name": "Portuguesa-SP",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "state"
+        },
+        {
+          "id": "red-bull-bragantino",
+          "name": "Red Bull Bragantino",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "santos",
+          "name": "Santos",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "sao-bernardo",
+          "name": "São Bernardo",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "B"
+        },
+        {
+          "id": "sao-paulo",
+          "name": "São Paulo",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        },
+        {
+          "id": "velo-clube",
+          "name": "Velo Clube",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "state"
+        }
+      ],
+      "champion": "palmeiras",
+      "relegated": [
+        "velo-clube",
+        "ponte-preta"
+      ]
+    },
+    {
+      "id": "carioca",
+      "name": "Campeonato Carioca",
+      "type": "groups+knockout",
+      "startDate": "2026-01-11",
+      "endDate": "2026-03-08",
+      "format": {
+        "summary": "Taça Guanabara: 2 grupos de 6, cada clube enfrenta os 6 do outro grupo (6 rodadas); 4 melhores de cada grupo às quartas em jogo único (A1xA4, A2xA3, B1xB4, B2xB3); semifinal ida e volta; final jogo único. Perdedores das quartas disputam a Taça Rio. Pior campanha rebaixado",
+        "phases": [
+          {
+            "name": "Taça Guanabara",
+            "type": "groups",
+            "legs": 1,
+            "rounds": 6,
+            "groupsCount": 2
+          },
+          {
+            "name": "Quartas de final",
+            "type": "knockout",
+            "legs": 1
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 2
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 1
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "bangu",
+          "name": "Bangu",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "state"
+        },
+        {
+          "id": "boavista",
+          "name": "Boavista",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "state"
+        },
+        {
+          "id": "botafogo",
+          "name": "Botafogo",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "flamengo",
+          "name": "Flamengo",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "fluminense",
+          "name": "Fluminense",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "madureira",
+          "name": "Madureira",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "state"
+        },
+        {
+          "id": "marica",
+          "name": "Maricá",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "state"
+        },
+        {
+          "id": "nova-iguacu",
+          "name": "Nova Iguaçu",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "state"
+        },
+        {
+          "id": "portuguesa-rj",
+          "name": "Portuguesa-RJ",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "state"
+        },
+        {
+          "id": "sampaio-correa",
+          "name": "Sampaio Corrêa",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "state"
+        },
+        {
+          "id": "vasco",
+          "name": "Vasco da Gama",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "volta-redonda",
+          "name": "Volta Redonda",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "C"
+        }
+      ],
+      "champion": "flamengo",
+      "relegated": [
+        "marica"
+      ]
+    },
+    {
+      "id": "mineiro",
+      "name": "Campeonato Mineiro (Módulo I)",
+      "type": "groups+knockout",
+      "startDate": "2026-01-10",
+      "endDate": "2026-03-08",
+      "format": {
+        "summary": "12 clubes em 3 grupos de 4, jogando contra os clubes dos outros grupos (8 rodadas); líderes + melhor 2º à semifinal (ida e volta); final em jogo único; 2 piores rebaixados",
+        "phases": [
+          {
+            "name": "Primeira fase",
+            "type": "groups",
+            "legs": 1,
+            "rounds": 8,
+            "groupsCount": 3
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 2
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 1
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "america-mineiro",
+          "name": "América Mineiro",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "B"
+        },
+        {
+          "id": "athletic",
+          "name": "Athletic",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "B"
+        },
+        {
+          "id": "atletico-mg",
+          "name": "Atlético-MG",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "A"
+        },
+        {
+          "id": "betim",
+          "name": "Betim",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "state"
+        },
+        {
+          "id": "cruzeiro",
+          "name": "Cruzeiro",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "A"
+        },
+        {
+          "id": "democrata-gv",
+          "name": "Democrata-GV",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "state"
+        },
+        {
+          "id": "itabirito",
+          "name": "Itabirito",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "state"
+        },
+        {
+          "id": "north",
+          "name": "North",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "state"
+        },
+        {
+          "id": "pouso-alegre",
+          "name": "Pouso Alegre",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "state"
+        },
+        {
+          "id": "tombense",
+          "name": "Tombense",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "state"
+        },
+        {
+          "id": "uberlandia",
+          "name": "Uberlândia",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "state"
+        },
+        {
+          "id": "urt",
+          "name": "URT",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "state"
+        }
+      ],
+      "champion": "cruzeiro",
+      "relegated": [
+        "democrata-gv",
+        "athletic"
+      ]
+    },
+    {
+      "id": "gaucho",
+      "name": "Campeonato Gaúcho (Gauchão)",
+      "type": "groups+knockout",
+      "startDate": "2026-01-10",
+      "endDate": "2026-03-08",
+      "format": {
+        "summary": "2 grupos de 6, jogando contra os do outro grupo em turno único; 4 melhores de cada grupo às quartas (jogo único); semifinal e final; 5º e 6º de cada grupo disputam quadrangular contra o rebaixamento (2 caem)",
+        "phases": [
+          {
+            "name": "Fase classificatória",
+            "type": "groups",
+            "legs": 1,
+            "rounds": 6,
+            "groupsCount": 2
+          },
+          {
+            "name": "Quartas de final",
+            "type": "knockout",
+            "legs": 1
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 2
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 2
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "avenida",
+          "name": "Avenida",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "state"
+        },
+        {
+          "id": "caxias",
+          "name": "Caxias",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "C"
+        },
+        {
+          "id": "gremio",
+          "name": "Grêmio",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "A"
+        },
+        {
+          "id": "guarany-de-bage",
+          "name": "Guarany de Bagé",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "state"
+        },
+        {
+          "id": "internacional",
+          "name": "Internacional",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "A"
+        },
+        {
+          "id": "internacional-de-santa-maria",
+          "name": "Internacional de Santa Maria",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "state"
+        },
+        {
+          "id": "juventude",
+          "name": "Juventude",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "B"
+        },
+        {
+          "id": "monsoon",
+          "name": "Monsoon",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "state"
+        },
+        {
+          "id": "novo-hamburgo",
+          "name": "Novo Hamburgo",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "state"
+        },
+        {
+          "id": "sao-jose-rs",
+          "name": "São José-RS",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "state"
+        },
+        {
+          "id": "sao-luiz",
+          "name": "São Luiz",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "state"
+        },
+        {
+          "id": "ypiranga",
+          "name": "Ypiranga",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "C"
+        }
+      ],
+      "champion": "gremio",
+      "relegated": [
+        "avenida",
+        "internacional-de-santa-maria"
+      ]
+    },
+    {
+      "id": "paranaense",
+      "name": "Campeonato Paranaense",
+      "type": "groups+knockout",
+      "startDate": "2026-01-06",
+      "endDate": "2026-03-07",
+      "format": {
+        "summary": "2 grupos de 6, cada clube enfrenta os do outro grupo (turno único); 4 melhores de cada grupo ao mata-mata (quartas, semi e final em ida e volta); 2 piores de cada grupo jogam playoff de rebaixamento",
+        "phases": [
+          {
+            "name": "Primeira fase",
+            "type": "groups",
+            "legs": 1,
+            "rounds": 6,
+            "groupsCount": 2
+          },
+          {
+            "name": "Quartas de final",
+            "type": "knockout",
+            "legs": 2
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 2
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 2
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "andraus",
+          "name": "Andraus",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "state"
+        },
+        {
+          "id": "athletico-pr",
+          "name": "Athletico-PR",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "A"
+        },
+        {
+          "id": "azuriz",
+          "name": "Azuriz",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "state"
+        },
+        {
+          "id": "cianorte",
+          "name": "Cianorte",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "state"
+        },
+        {
+          "id": "coritiba",
+          "name": "Coritiba",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "A"
+        },
+        {
+          "id": "fc-cascavel",
+          "name": "FC Cascavel",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "state"
+        },
+        {
+          "id": "foz-do-iguacu",
+          "name": "Foz do Iguaçu",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "state"
+        },
+        {
+          "id": "galo-maringa",
+          "name": "Galo Maringá",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "state"
+        },
+        {
+          "id": "londrina",
+          "name": "Londrina",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "B"
+        },
+        {
+          "id": "maringa",
+          "name": "Maringá",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "C"
+        },
+        {
+          "id": "operario-ferroviario",
+          "name": "Operário Ferroviário",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "B"
+        },
+        {
+          "id": "sao-joseense",
+          "name": "São Joseense",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "state"
+        }
+      ],
+      "champion": "operario-ferroviario",
+      "relegated": [
+        "andraus",
+        "galo-maringa"
+      ]
+    },
+    {
+      "id": "baiano",
+      "name": "Campeonato Baiano",
+      "type": "groups+knockout",
+      "startDate": "2026-01-10",
+      "endDate": "2026-03-07",
+      "format": {
+        "summary": "Turno único com 10 clubes (9 rodadas); 4 melhores à semifinal; semifinal e final em jogo único na casa do melhor campanha; 2 últimos rebaixados",
+        "phases": [
+          {
+            "name": "Primeira fase",
+            "type": "league",
+            "legs": 1,
+            "rounds": 9
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 1
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 1
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "atletico-de-alagoinhas",
+          "name": "Atlético de Alagoinhas",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "state"
+        },
+        {
+          "id": "bahia",
+          "name": "Bahia",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "A"
+        },
+        {
+          "id": "bahia-de-feira",
+          "name": "Bahia de Feira",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "state"
+        },
+        {
+          "id": "barcelona-de-ilheus",
+          "name": "Barcelona de Ilhéus",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "state"
+        },
+        {
+          "id": "galicia",
+          "name": "Galícia",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "state"
+        },
+        {
+          "id": "jacuipense",
+          "name": "Jacuipense",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "state"
+        },
+        {
+          "id": "jequie",
+          "name": "Jequié",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "state"
+        },
+        {
+          "id": "juazeirense",
+          "name": "Juazeirense",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "state"
+        },
+        {
+          "id": "porto-ba",
+          "name": "Porto-BA",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "state"
+        },
+        {
+          "id": "vitoria",
+          "name": "Vitória",
+          "country": "BRA",
+          "state": "BA",
+          "tier": "A"
+        }
+      ],
+      "champion": "bahia",
+      "relegated": [
+        "atletico-de-alagoinhas",
+        "bahia-de-feira"
+      ]
+    },
+    {
+      "id": "catarinense",
+      "name": "Campeonato Catarinense",
+      "type": "groups+knockout",
+      "startDate": "2026-01-06",
+      "endDate": "2026-03-08",
+      "format": {
+        "summary": "2 grupos de 6, enfrentando os do outro grupo; 4 melhores de cada grupo ao mata-mata (quartas, semi, final em ida e volta); 2 piores de cada grupo no hexagonal do rebaixamento (3 caem)",
+        "phases": [
+          {
+            "name": "Primeira fase",
+            "type": "groups",
+            "legs": 1,
+            "rounds": 6,
+            "groupsCount": 2
+          },
+          {
+            "name": "Quartas de final",
+            "type": "knockout",
+            "legs": 2
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 2
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 2
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "avai",
+          "name": "Avaí",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "B"
+        },
+        {
+          "id": "barra",
+          "name": "Barra",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "C"
+        },
+        {
+          "id": "brusque",
+          "name": "Brusque",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "C"
+        },
+        {
+          "id": "camboriu",
+          "name": "Camboriú",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "state"
+        },
+        {
+          "id": "carlos-renaux",
+          "name": "Carlos Renaux",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "state"
+        },
+        {
+          "id": "chapecoense",
+          "name": "Chapecoense",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "A"
+        },
+        {
+          "id": "concordia",
+          "name": "Concórdia",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "state"
+        },
+        {
+          "id": "criciuma",
+          "name": "Criciúma",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "B"
+        },
+        {
+          "id": "figueirense",
+          "name": "Figueirense",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "C"
+        },
+        {
+          "id": "joinville",
+          "name": "Joinville",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "state"
+        },
+        {
+          "id": "marcilio-dias",
+          "name": "Marcílio Dias",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "state"
+        },
+        {
+          "id": "santa-catarina",
+          "name": "Santa Catarina",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "state"
+        }
+      ],
+      "champion": "barra",
+      "relegated": [
+        "carlos-renaux",
+        "figueirense",
+        "joinville"
+      ]
+    },
+    {
+      "id": "paraense",
+      "name": "Campeonato Paraense (Parazão)",
+      "type": "groups+knockout",
+      "startDate": "2026-01-24",
+      "endDate": "2026-03-08",
+      "format": {
+        "summary": "2 grupos de 6, enfrentando os do outro grupo; 8 melhores na classificação geral às quartas (jogo único), semifinal jogo único, final ida e volta; 2 piores rebaixados",
+        "phases": [
+          {
+            "name": "Fase de liga",
+            "type": "groups",
+            "legs": 1,
+            "rounds": 6,
+            "groupsCount": 2
+          },
+          {
+            "name": "Quartas de final",
+            "type": "knockout",
+            "legs": 1
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 1
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 2
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "aguia-de-maraba",
+          "name": "Águia de Marabá",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        },
+        {
+          "id": "amazonia-independente",
+          "name": "Amazônia Independente",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        },
+        {
+          "id": "bragantino-pa",
+          "name": "Bragantino-PA",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        },
+        {
+          "id": "cameta",
+          "name": "Cametá",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        },
+        {
+          "id": "capitao-poco",
+          "name": "Capitão Poço",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        },
+        {
+          "id": "castanhal",
+          "name": "Castanhal",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        },
+        {
+          "id": "paysandu",
+          "name": "Paysandu",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "C"
+        },
+        {
+          "id": "remo",
+          "name": "Remo",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "A"
+        },
+        {
+          "id": "santa-rosa",
+          "name": "Santa Rosa",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        },
+        {
+          "id": "sao-francisco",
+          "name": "São Francisco",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        },
+        {
+          "id": "sao-raimundo",
+          "name": "São Raimundo",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        },
+        {
+          "id": "tuna-luso",
+          "name": "Tuna Luso",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "state"
+        }
+      ],
+      "champion": "paysandu",
+      "relegated": [
+        "bragantino-pa",
+        "sao-francisco"
+      ]
+    },
+    {
+      "id": "goiano",
+      "name": "Campeonato Goiano",
+      "type": "groups+knockout",
+      "startDate": "2026-01-10",
+      "endDate": "2026-03-15",
+      "format": {
+        "summary": "3 grupos de 4; cada clube joga contra os 8 dos outros grupos; 8 melhores campanhas às quartas; mata-mata em ida e volta; 2 piores rebaixados",
+        "groups": [
+          {
+            "name": "A",
+            "clubs": [
+              "vila-nova",
+              "crac",
+              "inhumas",
+              "goiatuba"
+            ]
+          },
+          {
+            "name": "B",
+            "clubs": [
+              "anapolis",
+              "goias",
+              "jataiense",
+              "aparecidense"
+            ]
+          },
+          {
+            "name": "C",
+            "clubs": [
+              "atletico-goianiense",
+              "abecat",
+              "centro-oeste",
+              "anapolina"
+            ]
+          }
+        ],
+        "phases": [
+          {
+            "name": "Primeira fase",
+            "type": "groups",
+            "legs": 1,
+            "rounds": 8,
+            "groupsCount": 3
+          },
+          {
+            "name": "Quartas de final",
+            "type": "knockout",
+            "legs": 2
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 2
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 2
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "abecat",
+          "name": "ABECAT",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "state"
+        },
+        {
+          "id": "anapolina",
+          "name": "Anapolina",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "state"
+        },
+        {
+          "id": "anapolis",
+          "name": "Anápolis",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "C"
+        },
+        {
+          "id": "aparecidense",
+          "name": "Aparecidense",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "state"
+        },
+        {
+          "id": "atletico-goianiense",
+          "name": "Atlético Goianiense",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "B"
+        },
+        {
+          "id": "centro-oeste",
+          "name": "Centro Oeste",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "state"
+        },
+        {
+          "id": "crac",
+          "name": "CRAC",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "state"
+        },
+        {
+          "id": "goias",
+          "name": "Goiás",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "B"
+        },
+        {
+          "id": "goiatuba",
+          "name": "Goiatuba",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "state"
+        },
+        {
+          "id": "inhumas",
+          "name": "Inhumas",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "state"
+        },
+        {
+          "id": "jataiense",
+          "name": "Jataiense",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "state"
+        },
+        {
+          "id": "vila-nova",
+          "name": "Vila Nova",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "B"
+        }
+      ],
+      "champion": "goias",
+      "relegated": [
+        "centro-oeste",
+        "inhumas"
+      ]
+    },
+    {
+      "id": "cearense",
+      "name": "Campeonato Cearense",
+      "type": "groups+knockout",
+      "startDate": "2026-01-06",
+      "endDate": "2026-03-08",
+      "format": {
+        "summary": "1ª fase: 2 grupos de 5 (turno único); 3 melhores de cada vão à 2ª fase (grupos C e D, jogando contra o outro grupo); 2 melhores de cada às semifinais e final; 2 piores de cada grupo no torneio do rebaixamento (2 caem)",
+        "groups": [
+          {
+            "name": "A",
+            "clubs": [
+              "fortaleza",
+              "ferroviario",
+              "maracana",
+              "horizonte",
+              "quixada"
+            ]
+          },
+          {
+            "name": "B",
+            "clubs": [
+              "ceara",
+              "floresta",
+              "iguatu",
+              "tirol",
+              "maranguape"
+            ]
+          }
+        ],
+        "phases": [
+          {
+            "name": "Primeira fase",
+            "type": "groups",
+            "legs": 1,
+            "rounds": 4,
+            "groupsCount": 2
+          },
+          {
+            "name": "Segunda fase",
+            "type": "groups",
+            "legs": 1,
+            "rounds": 3,
+            "groupsCount": 2
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 2
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 2
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "ceara",
+          "name": "Ceará",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "B"
+        },
+        {
+          "id": "ferroviario",
+          "name": "Ferroviário",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "state"
+        },
+        {
+          "id": "floresta",
+          "name": "Floresta",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "C"
+        },
+        {
+          "id": "fortaleza",
+          "name": "Fortaleza",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "B"
+        },
+        {
+          "id": "horizonte",
+          "name": "Horizonte",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "state"
+        },
+        {
+          "id": "iguatu",
+          "name": "Iguatu",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "state"
+        },
+        {
+          "id": "maracana",
+          "name": "Maracanã",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "state"
+        },
+        {
+          "id": "maranguape",
+          "name": "Maranguape",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "state"
+        },
+        {
+          "id": "quixada",
+          "name": "Quixadá",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "state"
+        },
+        {
+          "id": "tirol",
+          "name": "Tirol",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "state"
+        }
+      ],
+      "champion": "fortaleza",
+      "relegated": [
+        "quixada",
+        "tirol"
+      ]
+    },
+    {
+      "id": "supercopa",
+      "name": "Supercopa do Brasil (Supercopa Rei)",
+      "type": "single-match",
+      "startDate": "2026-02-01",
+      "endDate": "2026-02-01",
+      "format": {
+        "summary": "jogo único: campeão do Brasileirão 2025 x campeão da Copa do Brasil 2025; empate vai aos pênaltis",
+        "venue": "Estádio Nacional Mané Garrincha, Brasília"
+      },
+      "result": {
+        "champion": "corinthians",
+        "score": "Flamengo 0–2 Corinthians"
+      },
+      "participants": [
+        {
+          "id": "flamengo",
+          "name": "Flamengo",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "corinthians",
+          "name": "Corinthians",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        }
+      ]
+    },
+    {
+      "id": "recopa",
+      "name": "CONMEBOL Recopa",
+      "type": "cup",
+      "startDate": "2026-02-19",
+      "endDate": "2026-02-26",
+      "format": {
+        "summary": "ida e volta: campeão da Libertadores 2025 x campeão da Sul-Americana 2025; campeão da Libertadores decide em casa",
+        "phases": [
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 2,
+            "dates": [
+              "2026-02-19",
+              "2026-02-26"
+            ]
+          }
+        ]
+      },
+      "result": {
+        "champion": "lanus",
+        "score": "Lanús 1–0 Flamengo; Flamengo 2–3 Lanús"
+      },
+      "participants": [
+        {
+          "id": "flamengo",
+          "name": "Flamengo",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "lanus",
+          "name": "Lanús",
+          "country": "ARG",
+          "tier": "foreign"
+        }
+      ]
+    },
+    {
+      "id": "intercontinental",
+      "name": "Copa Intercontinental da FIFA",
+      "type": "cup",
+      "startDate": "2026-08-26",
+      "endDate": "2026-12-16",
+      "format": {
+        "summary": "6 campeões continentais em escada; fases finais no Catar. O campeão da Libertadores estreia no Derby das Américas contra o campeão da CONCACAF; vencedor joga a Challenger Cup contra o vencedor da Copa África-Ásia-Pacífico; vencedor enfrenta o campeão da UEFA na final",
+        "phases": [
+          {
+            "name": "Primeira fase (AFC x OFC)",
+            "type": "knockout",
+            "legs": 1,
+            "dates": [
+              "2026-08-26"
+            ]
+          },
+          {
+            "name": "Copa África-Ásia-Pacífico (CAF x vencedor)",
+            "type": "knockout",
+            "legs": 1,
+            "dates": [
+              "2026-09-19"
+            ]
+          },
+          {
+            "name": "Derby das Américas (CONMEBOL x CONCACAF)",
+            "type": "knockout",
+            "legs": 1,
+            "dates": [
+              "2026-12-09"
+            ]
+          },
+          {
+            "name": "Challenger Cup",
+            "type": "knockout",
+            "legs": 1,
+            "dates": [
+              "2026-12-12"
+            ]
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 1,
+            "dates": [
+              "2026-12-16"
+            ]
+          }
+        ]
+      },
+      "result": {
+        "champion": "psg",
+        "notes": "Palmeiras 2–1 Toluca; Palmeiras 0–0 Mamelodi Sundowns (4–5 pên.); final PSG 2–0 Mamelodi Sundowns"
+      },
+      "participants": [
+        {
+          "id": "psg",
+          "name": "Paris Saint-Germain",
+          "country": "FRA",
+          "tier": "foreign"
+        },
+        {
+          "id": "mamelodi-sundowns",
+          "name": "Mamelodi Sundowns",
+          "country": "RSA",
+          "tier": "foreign"
+        },
+        {
+          "id": "toluca",
+          "name": "Toluca",
+          "country": "MEX",
+          "tier": "foreign"
+        },
+        {
+          "id": "al-ahli",
+          "name": "Al-Ahli",
+          "country": "KSA",
+          "tier": "foreign"
+        },
+        {
+          "id": "auckland-fc",
+          "name": "Auckland FC",
+          "country": "NZL",
+          "tier": "foreign"
+        },
+        {
+          "id": "palmeiras",
+          "name": "Palmeiras",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "A"
+        }
+      ]
+    }
+  ]
+}

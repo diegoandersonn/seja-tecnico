@@ -1,0 +1,21 @@
+{
+  "name": "@seja/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site Seja Técnico (Next.js).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@seja/data": "*",
+    "@seja/engine": "*",
+    "better-auth": "^1.7.31",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

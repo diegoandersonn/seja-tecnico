@@ -1,0 +1,1124 @@
+[
+  {
+    "id": "galvez",
+    "name": "Galvez",
+    "state": "AC",
+    "tier": "state"
+  },
+  {
+    "id": "independencia",
+    "name": "Independência",
+    "state": "AC",
+    "tier": "state"
+  },
+  {
+    "id": "rio-branco-ac",
+    "name": "Rio Branco-AC",
+    "state": "AC",
+    "tier": "state"
+  },
+  {
+    "id": "santa-cruz-ac",
+    "name": "Santa Cruz-AC",
+    "state": "AC",
+    "tier": "state"
+  },
+  {
+    "id": "vasco-da-gama-ac",
+    "name": "Vasco da Gama-AC",
+    "state": "AC",
+    "tier": "state"
+  },
+  {
+    "id": "asa",
+    "name": "ASA",
+    "state": "AL",
+    "tier": "state"
+  },
+  {
+    "id": "crb",
+    "name": "CRB",
+    "state": "AL",
+    "tier": "B"
+  },
+  {
+    "id": "csa",
+    "name": "CSA",
+    "state": "AL",
+    "tier": "state"
+  },
+  {
+    "id": "cse",
+    "name": "CSE",
+    "state": "AL",
+    "tier": "state"
+  },
+  {
+    "id": "penedense",
+    "name": "Penedense",
+    "state": "AL",
+    "tier": "state"
+  },
+  {
+    "id": "amazonas",
+    "name": "Amazonas",
+    "state": "AM",
+    "tier": "C"
+  },
+  {
+    "id": "manauara",
+    "name": "Manauara",
+    "state": "AM",
+    "tier": "state"
+  },
+  {
+    "id": "manaus",
+    "name": "Manaus",
+    "state": "AM",
+    "tier": "state"
+  },
+  {
+    "id": "nacional-am",
+    "name": "Nacional-AM",
+    "state": "AM",
+    "tier": "state"
+  },
+  {
+    "id": "independente-ap",
+    "name": "Independente-AP",
+    "state": "AP",
+    "tier": "state"
+  },
+  {
+    "id": "oratorio",
+    "name": "Oratório",
+    "state": "AP",
+    "tier": "state"
+  },
+  {
+    "id": "santos-ap",
+    "name": "Santos-AP",
+    "state": "AP",
+    "tier": "state"
+  },
+  {
+    "id": "sao-jose-ap",
+    "name": "São José-AP",
+    "state": "AP",
+    "tier": "state"
+  },
+  {
+    "id": "trem",
+    "name": "Trem",
+    "state": "AP",
+    "tier": "state"
+  },
+  {
+    "id": "atletico-de-alagoinhas",
+    "name": "Atlético de Alagoinhas",
+    "state": "BA",
+    "tier": "state"
+  },
+  {
+    "id": "bahia-de-feira",
+    "name": "Bahia de Feira",
+    "state": "BA",
+    "tier": "state"
+  },
+  {
+    "id": "barcelona-de-ilheus",
+    "name": "Barcelona de Ilhéus",
+    "state": "BA",
+    "tier": "state"
+  },
+  {
+    "id": "fluminense-de-feira",
+    "name": "Fluminense de Feira",
+    "state": "BA",
+    "tier": "state"
+  },
+  {
+    "id": "galicia",
+    "name": "Galícia",
+    "state": "BA",
+    "tier": "state"
+  },
+  {
+    "id": "jacuipense",
+    "name": "Jacuipense",
+    "state": "BA",
+    "tier": "state"
+  },
+  {
+    "id": "jequie",
+    "name": "Jequié",
+    "state": "BA",
+    "tier": "state"
+  },
+  {
+    "id": "juazeirense",
+    "name": "Juazeirense",
+    "state": "BA",
+    "tier": "state"
+  },
+  {
+    "id": "porto-ba",
+    "name": "Porto-BA",
+    "state": "BA",
+    "tier": "state"
+  },
+  {
+    "id": "ssa",
+    "name": "SSA",
+    "state": "BA",
+    "tier": "state"
+  },
+  {
+    "id": "ceara",
+    "name": "Ceará",
+    "state": "CE",
+    "tier": "B"
+  },
+  {
+    "id": "ferroviario",
+    "name": "Ferroviário",
+    "state": "CE",
+    "tier": "state"
+  },
+  {
+    "id": "floresta",
+    "name": "Floresta",
+    "state": "CE",
+    "tier": "C"
+  },
+  {
+    "id": "horizonte",
+    "name": "Horizonte",
+    "state": "CE",
+    "tier": "state"
+  },
+  {
+    "id": "icasa",
+    "name": "Icasa",
+    "state": "CE",
+    "tier": "state"
+  },
+  {
+    "id": "iguatu",
+    "name": "Iguatu",
+    "state": "CE",
+    "tier": "state"
+  },
+  {
+    "id": "maracana",
+    "name": "Maracanã",
+    "state": "CE",
+    "tier": "state"
+  },
+  {
+    "id": "maranguape",
+    "name": "Maranguape",
+    "state": "CE",
+    "tier": "state"
+  },
+  {
+    "id": "quixada",
+    "name": "Quixadá",
+    "state": "CE",
+    "tier": "state"
+  },
+  {
+    "id": "tirol",
+    "name": "Tirol",
+    "state": "CE",
+    "tier": "state"
+  },
+  {
+    "id": "capital-df",
+    "name": "Capital-DF",
+    "state": "DF",
+    "tier": "state"
+  },
+  {
+    "id": "ceilanida",
+    "name": "Ceilânida",
+    "state": "DF",
+    "tier": "state"
+  },
+  {
+    "id": "gama",
+    "name": "Gama",
+    "state": "DF",
+    "tier": "state"
+  },
+  {
+    "id": "sobradinho",
+    "name": "Sobradinho",
+    "state": "DF",
+    "tier": "state"
+  },
+  {
+    "id": "desportiva-ferroviaria",
+    "name": "Desportiva Ferroviária",
+    "state": "ES",
+    "tier": "state"
+  },
+  {
+    "id": "porto-vitoria",
+    "name": "Porto Vitória",
+    "state": "ES",
+    "tier": "state"
+  },
+  {
+    "id": "rio-branco-es",
+    "name": "Rio Branco-ES",
+    "state": "ES",
+    "tier": "state"
+  },
+  {
+    "id": "serra",
+    "name": "Serra",
+    "state": "ES",
+    "tier": "state"
+  },
+  {
+    "id": "vitoria-es",
+    "name": "Vitória-ES",
+    "state": "ES",
+    "tier": "state"
+  },
+  {
+    "id": "abecat",
+    "name": "ABECAT",
+    "state": "GO",
+    "tier": "state"
+  },
+  {
+    "id": "agro",
+    "name": "Agro",
+    "state": "GO",
+    "tier": "state"
+  },
+  {
+    "id": "anapolina",
+    "name": "Anapolina",
+    "state": "GO",
+    "tier": "state"
+  },
+  {
+    "id": "anapolis",
+    "name": "Anápolis",
+    "state": "GO",
+    "tier": "C"
+  },
+  {
+    "id": "aparecidense",
+    "name": "Aparecidense",
+    "state": "GO",
+    "tier": "state"
+  },
+  {
+    "id": "atletico-goianiense",
+    "name": "Atlético Goianiense",
+    "state": "GO",
+    "tier": "B"
+  },
+  {
+    "id": "centro-oeste",
+    "name": "Centro Oeste",
+    "state": "GO",
+    "tier": "state"
+  },
+  {
+    "id": "crac",
+    "name": "CRAC",
+    "state": "GO",
+    "tier": "state"
+  },
+  {
+    "id": "goianesia",
+    "name": "Goianésia",
+    "state": "GO",
+    "tier": "state"
+  },
+  {
+    "id": "goias",
+    "name": "Goiás",
+    "state": "GO",
+    "tier": "B"
+  },
+  {
+    "id": "goiatuba",
+    "name": "Goiatuba",
+    "state": "GO",
+    "tier": "state"
+  },
+  {
+    "id": "inhumas",
+    "name": "Inhumas",
+    "state": "GO",
+    "tier": "state"
+  },
+  {
+    "id": "jataiense",
+    "name": "Jataiense",
+    "state": "GO",
+    "tier": "state"
+  },
+  {
+    "id": "rio-verde",
+    "name": "Rio Verde",
+    "state": "GO",
+    "tier": "state"
+  },
+  {
+    "id": "iape",
+    "name": "IAPE",
+    "state": "MA",
+    "tier": "state"
+  },
+  {
+    "id": "imperatriz",
+    "name": "Imperatriz",
+    "state": "MA",
+    "tier": "state"
+  },
+  {
+    "id": "maranhao",
+    "name": "Maranhão",
+    "state": "MA",
+    "tier": "C"
+  },
+  {
+    "id": "america-mineiro",
+    "name": "América Mineiro",
+    "state": "MG",
+    "tier": "B"
+  },
+  {
+    "id": "athletic",
+    "name": "Athletic",
+    "state": "MG",
+    "tier": "B"
+  },
+  {
+    "id": "betim",
+    "name": "Betim",
+    "state": "MG",
+    "tier": "state"
+  },
+  {
+    "id": "democrata-gv",
+    "name": "Democrata-GV",
+    "state": "MG",
+    "tier": "state"
+  },
+  {
+    "id": "itabirito",
+    "name": "Itabirito",
+    "state": "MG",
+    "tier": "state"
+  },
+  {
+    "id": "north",
+    "name": "North",
+    "state": "MG",
+    "tier": "state"
+  },
+  {
+    "id": "pouso-alegre",
+    "name": "Pouso Alegre",
+    "state": "MG",
+    "tier": "state"
+  },
+  {
+    "id": "tombense",
+    "name": "Tombense",
+    "state": "MG",
+    "tier": "state"
+  },
+  {
+    "id": "uberlandia",
+    "name": "Uberlândia",
+    "state": "MG",
+    "tier": "state"
+  },
+  {
+    "id": "urt",
+    "name": "URT",
+    "state": "MG",
+    "tier": "state"
+  },
+  {
+    "id": "bataguassu",
+    "name": "Bataguassu",
+    "state": "MS",
+    "tier": "state"
+  },
+  {
+    "id": "ivinhema",
+    "name": "Ivinhema",
+    "state": "MS",
+    "tier": "state"
+  },
+  {
+    "id": "naviraiense",
+    "name": "Naviraiense",
+    "state": "MS",
+    "tier": "state"
+  },
+  {
+    "id": "operario-ms",
+    "name": "Operário-MS",
+    "state": "MS",
+    "tier": "state"
+  },
+  {
+    "id": "pantanal",
+    "name": "Pantanal",
+    "state": "MS",
+    "tier": "state"
+  },
+  {
+    "id": "ceov",
+    "name": "CEOV",
+    "state": "MT",
+    "tier": "state"
+  },
+  {
+    "id": "cuiaba",
+    "name": "Cuiabá",
+    "state": "MT",
+    "tier": "B"
+  },
+  {
+    "id": "luverdense",
+    "name": "Luverdense",
+    "state": "MT",
+    "tier": "state"
+  },
+  {
+    "id": "mixto",
+    "name": "Mixto",
+    "state": "MT",
+    "tier": "state"
+  },
+  {
+    "id": "primavera-mt",
+    "name": "Primavera-MT",
+    "state": "MT",
+    "tier": "state"
+  },
+  {
+    "id": "sport-sinop",
+    "name": "Sport Sinop",
+    "state": "MT",
+    "tier": "state"
+  },
+  {
+    "id": "aguia-de-maraba",
+    "name": "Águia de Marabá",
+    "state": "PA",
+    "tier": "state"
+  },
+  {
+    "id": "amazonia-independente",
+    "name": "Amazônia Independente",
+    "state": "PA",
+    "tier": "state"
+  },
+  {
+    "id": "bragantino-pa",
+    "name": "Bragantino-PA",
+    "state": "PA",
+    "tier": "state"
+  },
+  {
+    "id": "cameta",
+    "name": "Cametá",
+    "state": "PA",
+    "tier": "state"
+  },
+  {
+    "id": "capitao-poco",
+    "name": "Capitão Poço",
+    "state": "PA",
+    "tier": "state"
+  },
+  {
+    "id": "castanhal",
+    "name": "Castanhal",
+    "state": "PA",
+    "tier": "state"
+  },
+  {
+    "id": "izabelense",
+    "name": "Izabelense",
+    "state": "PA",
+    "tier": "state"
+  },
+  {
+    "id": "paysandu",
+    "name": "Paysandu",
+    "state": "PA",
+    "tier": "C"
+  },
+  {
+    "id": "santa-rosa",
+    "name": "Santa Rosa",
+    "state": "PA",
+    "tier": "state"
+  },
+  {
+    "id": "sao-francisco",
+    "name": "São Francisco",
+    "state": "PA",
+    "tier": "state"
+  },
+  {
+    "id": "sao-raimundo",
+    "name": "São Raimundo",
+    "state": "PA",
+    "tier": "state"
+  },
+  {
+    "id": "tuna-luso",
+    "name": "Tuna Luso",
+    "state": "PA",
+    "tier": "state"
+  },
+  {
+    "id": "urumajo",
+    "name": "Urumajó",
+    "state": "PA",
+    "tier": "state"
+  },
+  {
+    "id": "botafogo-pb",
+    "name": "Botafogo-PB",
+    "state": "PB",
+    "tier": "C"
+  },
+  {
+    "id": "serra-branca",
+    "name": "Serra Branca",
+    "state": "PB",
+    "tier": "state"
+  },
+  {
+    "id": "sousa",
+    "name": "Sousa",
+    "state": "PB",
+    "tier": "state"
+  },
+  {
+    "id": "treze",
+    "name": "Treze",
+    "state": "PB",
+    "tier": "state"
+  },
+  {
+    "id": "decisao-goiana",
+    "name": "Decisão Goiana",
+    "state": "PE",
+    "tier": "state"
+  },
+  {
+    "id": "maguary",
+    "name": "Maguary",
+    "state": "PE",
+    "tier": "state"
+  },
+  {
+    "id": "nautico",
+    "name": "Náutico",
+    "state": "PE",
+    "tier": "B"
+  },
+  {
+    "id": "retro",
+    "name": "Retrô",
+    "state": "PE",
+    "tier": "state"
+  },
+  {
+    "id": "santa-cruz-pe",
+    "name": "Santa Cruz-PE",
+    "state": "PE",
+    "tier": "C"
+  },
+  {
+    "id": "sport",
+    "name": "Sport",
+    "state": "PE",
+    "tier": "B"
+  },
+  {
+    "id": "altos",
+    "name": "Altos",
+    "state": "PI",
+    "tier": "state"
+  },
+  {
+    "id": "atletico-piauiense",
+    "name": "Atlético Piauiense",
+    "state": "PI",
+    "tier": "state"
+  },
+  {
+    "id": "fluminense-pi",
+    "name": "Fluminense-PI",
+    "state": "PI",
+    "tier": "state"
+  },
+  {
+    "id": "piaui",
+    "name": "Piauí",
+    "state": "PI",
+    "tier": "state"
+  },
+  {
+    "id": "andraus",
+    "name": "Andraus",
+    "state": "PR",
+    "tier": "state"
+  },
+  {
+    "id": "azuriz",
+    "name": "Azuriz",
+    "state": "PR",
+    "tier": "state"
+  },
+  {
+    "id": "cianorte",
+    "name": "Cianorte",
+    "state": "PR",
+    "tier": "state"
+  },
+  {
+    "id": "fc-cascavel",
+    "name": "FC Cascavel",
+    "state": "PR",
+    "tier": "state"
+  },
+  {
+    "id": "foz-do-iguacu",
+    "name": "Foz do Iguaçu",
+    "state": "PR",
+    "tier": "state"
+  },
+  {
+    "id": "galo-maringa",
+    "name": "Galo Maringá",
+    "state": "PR",
+    "tier": "state"
+  },
+  {
+    "id": "londrina",
+    "name": "Londrina",
+    "state": "PR",
+    "tier": "B"
+  },
+  {
+    "id": "maringa",
+    "name": "Maringá",
+    "state": "PR",
+    "tier": "C"
+  },
+  {
+    "id": "operario-ferroviario",
+    "name": "Operário Ferroviário",
+    "state": "PR",
+    "tier": "B"
+  },
+  {
+    "id": "parana",
+    "name": "Paraná",
+    "state": "PR",
+    "tier": "state"
+  },
+  {
+    "id": "paranavai",
+    "name": "Paranavaí",
+    "state": "PR",
+    "tier": "state"
+  },
+  {
+    "id": "sao-joseense",
+    "name": "São Joseense",
+    "state": "PR",
+    "tier": "state"
+  },
+  {
+    "id": "americano",
+    "name": "Americano",
+    "state": "RJ",
+    "tier": "state"
+  },
+  {
+    "id": "bangu",
+    "name": "Bangu",
+    "state": "RJ",
+    "tier": "state"
+  },
+  {
+    "id": "boavista",
+    "name": "Boavista",
+    "state": "RJ",
+    "tier": "state"
+  },
+  {
+    "id": "madureira",
+    "name": "Madureira",
+    "state": "RJ",
+    "tier": "state"
+  },
+  {
+    "id": "marica",
+    "name": "Maricá",
+    "state": "RJ",
+    "tier": "state"
+  },
+  {
+    "id": "nova-iguacu",
+    "name": "Nova Iguaçu",
+    "state": "RJ",
+    "tier": "state"
+  },
+  {
+    "id": "portuguesa-rj",
+    "name": "Portuguesa-RJ",
+    "state": "RJ",
+    "tier": "state"
+  },
+  {
+    "id": "sampaio-correa",
+    "name": "Sampaio Corrêa",
+    "state": "RJ",
+    "tier": "state"
+  },
+  {
+    "id": "volta-redonda",
+    "name": "Volta Redonda",
+    "state": "RJ",
+    "tier": "C"
+  },
+  {
+    "id": "abc",
+    "name": "ABC",
+    "state": "RN",
+    "tier": "state"
+  },
+  {
+    "id": "america-de-natal",
+    "name": "América de Natal",
+    "state": "RN",
+    "tier": "state"
+  },
+  {
+    "id": "laguna",
+    "name": "Laguna",
+    "state": "RN",
+    "tier": "state"
+  },
+  {
+    "id": "potiguar-de-mossoro",
+    "name": "Potiguar de Mossoró",
+    "state": "RN",
+    "tier": "state"
+  },
+  {
+    "id": "guapore",
+    "name": "Guaporé",
+    "state": "RO",
+    "tier": "state"
+  },
+  {
+    "id": "ji-parana",
+    "name": "Ji-Paraná",
+    "state": "RO",
+    "tier": "state"
+  },
+  {
+    "id": "porto-velho",
+    "name": "Porto Velho",
+    "state": "RO",
+    "tier": "state"
+  },
+  {
+    "id": "rondoniense",
+    "name": "Rondoniense",
+    "state": "RO",
+    "tier": "state"
+  },
+  {
+    "id": "bare",
+    "name": "Baré",
+    "state": "RR",
+    "tier": "state"
+  },
+  {
+    "id": "gas",
+    "name": "GAS",
+    "state": "RR",
+    "tier": "state"
+  },
+  {
+    "id": "monte-roraima",
+    "name": "Monte Roraima",
+    "state": "RR",
+    "tier": "state"
+  },
+  {
+    "id": "avenida",
+    "name": "Avenida",
+    "state": "RS",
+    "tier": "state"
+  },
+  {
+    "id": "caxias",
+    "name": "Caxias",
+    "state": "RS",
+    "tier": "C"
+  },
+  {
+    "id": "guarany-de-bage",
+    "name": "Guarany de Bagé",
+    "state": "RS",
+    "tier": "state"
+  },
+  {
+    "id": "internacional-de-santa-maria",
+    "name": "Internacional de Santa Maria",
+    "state": "RS",
+    "tier": "state"
+  },
+  {
+    "id": "monsoon",
+    "name": "Monsoon",
+    "state": "RS",
+    "tier": "state"
+  },
+  {
+    "id": "novo-hamburgo",
+    "name": "Novo Hamburgo",
+    "state": "RS",
+    "tier": "state"
+  },
+  {
+    "id": "sao-jose-rs",
+    "name": "São José-RS",
+    "state": "RS",
+    "tier": "state"
+  },
+  {
+    "id": "sao-luiz",
+    "name": "São Luiz",
+    "state": "RS",
+    "tier": "state"
+  },
+  {
+    "id": "ypiranga",
+    "name": "Ypiranga",
+    "state": "RS",
+    "tier": "C"
+  },
+  {
+    "id": "avai",
+    "name": "Avaí",
+    "state": "SC",
+    "tier": "B"
+  },
+  {
+    "id": "barra",
+    "name": "Barra",
+    "state": "SC",
+    "tier": "C"
+  },
+  {
+    "id": "brusque",
+    "name": "Brusque",
+    "state": "SC",
+    "tier": "C"
+  },
+  {
+    "id": "camboriu",
+    "name": "Camboriú",
+    "state": "SC",
+    "tier": "state"
+  },
+  {
+    "id": "carlos-renaux",
+    "name": "Carlos Renaux",
+    "state": "SC",
+    "tier": "state"
+  },
+  {
+    "id": "concordia",
+    "name": "Concórdia",
+    "state": "SC",
+    "tier": "state"
+  },
+  {
+    "id": "criciuma",
+    "name": "Criciúma",
+    "state": "SC",
+    "tier": "B"
+  },
+  {
+    "id": "figueirense",
+    "name": "Figueirense",
+    "state": "SC",
+    "tier": "C"
+  },
+  {
+    "id": "joinville",
+    "name": "Joinville",
+    "state": "SC",
+    "tier": "state"
+  },
+  {
+    "id": "marcilio-dias",
+    "name": "Marcílio Dias",
+    "state": "SC",
+    "tier": "state"
+  },
+  {
+    "id": "santa-catarina",
+    "name": "Santa Catarina",
+    "state": "SC",
+    "tier": "state"
+  },
+  {
+    "id": "america-de-propria",
+    "name": "América de Propriá",
+    "state": "SE",
+    "tier": "state"
+  },
+  {
+    "id": "confianca",
+    "name": "Confiança",
+    "state": "SE",
+    "tier": "C"
+  },
+  {
+    "id": "itabaiana",
+    "name": "Itabaiana",
+    "state": "SE",
+    "tier": "C"
+  },
+  {
+    "id": "lagarto",
+    "name": "Lagarto",
+    "state": "SE",
+    "tier": "state"
+  },
+  {
+    "id": "sergipe",
+    "name": "Sergipe",
+    "state": "SE",
+    "tier": "state"
+  },
+  {
+    "id": "botafogo-sp",
+    "name": "Botafogo-SP",
+    "state": "SP",
+    "tier": "B"
+  },
+  {
+    "id": "capivariano",
+    "name": "Capivariano",
+    "state": "SP",
+    "tier": "state"
+  },
+  {
+    "id": "ferroviaria",
+    "name": "Ferroviária",
+    "state": "SP",
+    "tier": "C"
+  },
+  {
+    "id": "guarani",
+    "name": "Guarani",
+    "state": "SP",
+    "tier": "C"
+  },
+  {
+    "id": "juventus",
+    "name": "Juventus",
+    "state": "SP",
+    "tier": "state"
+  },
+  {
+    "id": "noroeste",
+    "name": "Noroeste",
+    "state": "SP",
+    "tier": "state"
+  },
+  {
+    "id": "ponte-preta",
+    "name": "Ponte Preta",
+    "state": "SP",
+    "tier": "B"
+  },
+  {
+    "id": "portuguesa-sp",
+    "name": "Portuguesa-SP",
+    "state": "SP",
+    "tier": "state"
+  },
+  {
+    "id": "primavera-sp",
+    "name": "Primavera-SP",
+    "state": "SP",
+    "tier": "state"
+  },
+  {
+    "id": "sao-bernardo",
+    "name": "São Bernardo",
+    "state": "SP",
+    "tier": "B"
+  },
+  {
+    "id": "uniao-sao-joao",
+    "name": "União São João",
+    "state": "SP",
+    "tier": "state"
+  },
+  {
+    "id": "velo-clube",
+    "name": "Velo Clube",
+    "state": "SP",
+    "tier": "state"
+  },
+  {
+    "id": "araguaina",
+    "name": "Araguaína",
+    "state": "TO",
+    "tier": "state"
+  },
+  {
+    "id": "capital-to",
+    "name": "Capital-TO",
+    "state": "TO",
+    "tier": "state"
+  },
+  {
+    "id": "gurupi",
+    "name": "Gurupi",
+    "state": "TO",
+    "tier": "state"
+  },
+  {
+    "id": "tocantinopolis",
+    "name": "Tocantinópolis",
+    "state": "TO",
+    "tier": "state"
+  },
+  {
+    "id": "uniao-to",
+    "name": "União-TO",
+    "state": "TO",
+    "tier": "state"
+  }
+]

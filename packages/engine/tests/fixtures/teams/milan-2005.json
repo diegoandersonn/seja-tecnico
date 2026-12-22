@@ -1,0 +1,373 @@
+{
+  "id": "milan-2005",
+  "name": "Milan 2004/05",
+  "shortName": "MIL",
+  "colors": {
+    "primary": "#fb090b",
+    "secondary": "#000000"
+  },
+  "tactics": {
+    "formation": "4-1-2-1-2",
+    "mentality": 0,
+    "pressing": 3,
+    "tempo": 3,
+    "width": "narrow",
+    "passingStyle": "short",
+    "defensiveLine": "medium"
+  },
+  "lineup": [
+    "milan-2005-1",
+    "milan-2005-2",
+    "milan-2005-31",
+    "milan-2005-13",
+    "milan-2005-3",
+    "milan-2005-21",
+    "milan-2005-8",
+    "milan-2005-20",
+    "milan-2005-22",
+    "milan-2005-7",
+    "milan-2005-11"
+  ],
+  "players": [
+    {
+      "id": "milan-2005-1",
+      "name": "Dida",
+      "number": 1,
+      "position": "GK",
+      "age": 31,
+      "attributes": {
+        "pace": 52,
+        "shooting": 21,
+        "passing": 57,
+        "dribbling": 31,
+        "defending": 26,
+        "physical": 72,
+        "goalkeeping": 91,
+        "stamina": 70
+      }
+    },
+    {
+      "id": "milan-2005-2",
+      "name": "Cafu",
+      "number": 2,
+      "position": "RB",
+      "age": 34,
+      "attributes": {
+        "pace": 87,
+        "shooting": 64,
+        "passing": 83,
+        "dribbling": 85,
+        "defending": 85,
+        "physical": 83,
+        "goalkeeping": 10,
+        "stamina": 90
+      }
+    },
+    {
+      "id": "milan-2005-31",
+      "name": "Jaap Stam",
+      "number": 31,
+      "position": "CB",
+      "age": 32,
+      "attributes": {
+        "pace": 70,
+        "shooting": 47,
+        "passing": 64,
+        "dribbling": 60,
+        "defending": 91,
+        "physical": 91,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    },
+    {
+      "id": "milan-2005-13",
+      "name": "Alessandro Nesta",
+      "number": 13,
+      "position": "CB",
+      "age": 29,
+      "attributes": {
+        "pace": 83,
+        "shooting": 48,
+        "passing": 74,
+        "dribbling": 72,
+        "defending": 98,
+        "physical": 87,
+        "goalkeeping": 10,
+        "stamina": 84
+      }
+    },
+    {
+      "id": "milan-2005-3",
+      "name": "Paolo Maldini",
+      "number": 3,
+      "position": "LB",
+      "age": 36,
+      "attributes": {
+        "pace": 80,
+        "shooting": 56,
+        "passing": 82,
+        "dribbling": 78,
+        "defending": 99,
+        "physical": 89,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    },
+    {
+      "id": "milan-2005-21",
+      "name": "Andrea Pirlo",
+      "number": 21,
+      "position": "CDM",
+      "age": 25,
+      "attributes": {
+        "pace": 74,
+        "shooting": 90,
+        "passing": 99,
+        "dribbling": 99,
+        "defending": 83,
+        "physical": 74,
+        "goalkeeping": 10,
+        "stamina": 84
+      }
+    },
+    {
+      "id": "milan-2005-8",
+      "name": "Gennaro Gattuso",
+      "number": 8,
+      "position": "CM",
+      "age": 27,
+      "attributes": {
+        "pace": 81,
+        "shooting": 67,
+        "passing": 83,
+        "dribbling": 78,
+        "defending": 99,
+        "physical": 97,
+        "goalkeeping": 10,
+        "stamina": 95
+      }
+    },
+    {
+      "id": "milan-2005-20",
+      "name": "Clarence Seedorf",
+      "number": 20,
+      "position": "CM",
+      "age": 29,
+      "attributes": {
+        "pace": 76,
+        "shooting": 85,
+        "passing": 89,
+        "dribbling": 89,
+        "defending": 72,
+        "physical": 85,
+        "goalkeeping": 10,
+        "stamina": 86
+      }
+    },
+    {
+      "id": "milan-2005-22",
+      "name": "Kaká",
+      "number": 22,
+      "position": "CAM",
+      "age": 23,
+      "attributes": {
+        "pace": 91,
+        "shooting": 87,
+        "passing": 87,
+        "dribbling": 93,
+        "defending": 41,
+        "physical": 77,
+        "goalkeeping": 10,
+        "stamina": 84
+      }
+    },
+    {
+      "id": "milan-2005-7",
+      "name": "Andriy Shevchenko",
+      "number": 7,
+      "position": "ST",
+      "age": 28,
+      "attributes": {
+        "pace": 91,
+        "shooting": 96,
+        "passing": 79,
+        "dribbling": 89,
+        "defending": 39,
+        "physical": 83,
+        "goalkeeping": 10,
+        "stamina": 82
+      }
+    },
+    {
+      "id": "milan-2005-11",
+      "name": "Hernán Crespo",
+      "number": 11,
+      "position": "ST",
+      "age": 29,
+      "attributes": {
+        "pace": 79,
+        "shooting": 92,
+        "passing": 70,
+        "dribbling": 81,
+        "defending": 36,
+        "physical": 83,
+        "goalkeeping": 10,
+        "stamina": 76
+      }
+    },
+    {
+      "id": "milan-2005-12",
+      "name": "Christian Abbiati",
+      "number": 12,
+      "position": "GK",
+      "age": 27,
+      "attributes": {
+        "pace": 51,
+        "shooting": 21,
+        "passing": 56,
+        "dribbling": 31,
+        "defending": 26,
+        "physical": 72,
+        "goalkeeping": 80,
+        "stamina": 65
+      }
+    },
+    {
+      "id": "milan-2005-4",
+      "name": "Kakha Kaladze",
+      "number": 4,
+      "position": "CB",
+      "age": 27,
+      "attributes": {
+        "pace": 72,
+        "shooting": 46,
+        "passing": 66,
+        "dribbling": 62,
+        "defending": 84,
+        "physical": 82,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    },
+    {
+      "id": "milan-2005-5",
+      "name": "Alessandro Costacurta",
+      "number": 5,
+      "position": "CB",
+      "age": 39,
+      "attributes": {
+        "pace": 60,
+        "shooting": 42,
+        "passing": 64,
+        "dribbling": 58,
+        "defending": 85,
+        "physical": 77,
+        "goalkeeping": 10,
+        "stamina": 70
+      }
+    },
+    {
+      "id": "milan-2005-23",
+      "name": "Massimo Ambrosini",
+      "number": 23,
+      "position": "CDM",
+      "age": 27,
+      "attributes": {
+        "pace": 67,
+        "shooting": 67,
+        "passing": 73,
+        "dribbling": 69,
+        "defending": 83,
+        "physical": 83,
+        "goalkeeping": 10,
+        "stamina": 84
+      }
+    },
+    {
+      "id": "milan-2005-10",
+      "name": "Rui Costa",
+      "number": 10,
+      "position": "CAM",
+      "age": 33,
+      "attributes": {
+        "pace": 65,
+        "shooting": 77,
+        "passing": 89,
+        "dribbling": 85,
+        "defending": 40,
+        "physical": 63,
+        "goalkeeping": 10,
+        "stamina": 72
+      }
+    },
+    {
+      "id": "milan-2005-27",
+      "name": "Serginho",
+      "number": 27,
+      "position": "LM",
+      "age": 33,
+      "attributes": {
+        "pace": 82,
+        "shooting": 70,
+        "passing": 76,
+        "dribbling": 78,
+        "defending": 55,
+        "physical": 66,
+        "goalkeeping": 10,
+        "stamina": 78
+      }
+    },
+    {
+      "id": "milan-2005-32",
+      "name": "Cristian Brocchi",
+      "number": 32,
+      "position": "CM",
+      "age": 29,
+      "attributes": {
+        "pace": 72,
+        "shooting": 68,
+        "passing": 76,
+        "dribbling": 74,
+        "defending": 74,
+        "physical": 78,
+        "goalkeeping": 10,
+        "stamina": 84
+      }
+    },
+    {
+      "id": "milan-2005-15",
+      "name": "Jon Dahl Tomasson",
+      "number": 15,
+      "position": "ST",
+      "age": 28,
+      "attributes": {
+        "pace": 75,
+        "shooting": 85,
+        "passing": 73,
+        "dribbling": 77,
+        "defending": 37,
+        "physical": 75,
+        "goalkeeping": 10,
+        "stamina": 78
+      }
+    },
+    {
+      "id": "milan-2005-6",
+      "name": "Vikash Dhorasoo",
+      "number": 6,
+      "position": "CM",
+      "age": 31,
+      "attributes": {
+        "pace": 70,
+        "shooting": 66,
+        "passing": 80,
+        "dribbling": 76,
+        "defending": 68,
+        "physical": 66,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    }
+  ]
+}

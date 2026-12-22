@@ -1,0 +1,373 @@
+{
+  "id": "sao-paulo-2005",
+  "name": "São Paulo 2005",
+  "shortName": "SAO",
+  "colors": {
+    "primary": "#dc2626",
+    "secondary": "#f8fafc"
+  },
+  "tactics": {
+    "formation": "3-5-2",
+    "mentality": 0,
+    "pressing": 3,
+    "tempo": 3,
+    "width": "wide",
+    "passingStyle": "mixed",
+    "defensiveLine": "medium"
+  },
+  "lineup": [
+    "sao-paulo-2005-1",
+    "sao-paulo-2005-3",
+    "sao-paulo-2005-5",
+    "sao-paulo-2005-4",
+    "sao-paulo-2005-2",
+    "sao-paulo-2005-8",
+    "sao-paulo-2005-7",
+    "sao-paulo-2005-10",
+    "sao-paulo-2005-6",
+    "sao-paulo-2005-11",
+    "sao-paulo-2005-9"
+  ],
+  "players": [
+    {
+      "id": "sao-paulo-2005-1",
+      "name": "Rogério Ceni",
+      "number": 1,
+      "position": "GK",
+      "age": 32,
+      "attributes": {
+        "pace": 52,
+        "shooting": 21,
+        "passing": 57,
+        "dribbling": 31,
+        "defending": 26,
+        "physical": 73,
+        "goalkeeping": 87,
+        "stamina": 75
+      }
+    },
+    {
+      "id": "sao-paulo-2005-3",
+      "name": "Fabão",
+      "number": 3,
+      "position": "CB",
+      "age": 29,
+      "attributes": {
+        "pace": 56,
+        "shooting": 46,
+        "passing": 56,
+        "dribbling": 51,
+        "defending": 79,
+        "physical": 85,
+        "goalkeeping": 10,
+        "stamina": 74
+      }
+    },
+    {
+      "id": "sao-paulo-2005-5",
+      "name": "Diego Lugano",
+      "number": 5,
+      "position": "CB",
+      "age": 24,
+      "attributes": {
+        "pace": 69,
+        "shooting": 51,
+        "passing": 59,
+        "dribbling": 56,
+        "defending": 84,
+        "physical": 87,
+        "goalkeeping": 10,
+        "stamina": 82
+      }
+    },
+    {
+      "id": "sao-paulo-2005-4",
+      "name": "Edcarlos",
+      "number": 4,
+      "position": "CB",
+      "age": 20,
+      "attributes": {
+        "pace": 73,
+        "shooting": 35,
+        "passing": 56,
+        "dribbling": 56,
+        "defending": 75,
+        "physical": 77,
+        "goalkeeping": 10,
+        "stamina": 78
+      }
+    },
+    {
+      "id": "sao-paulo-2005-2",
+      "name": "Cicinho",
+      "number": 2,
+      "position": "RM",
+      "age": 25,
+      "attributes": {
+        "pace": 86,
+        "shooting": 68,
+        "passing": 79,
+        "dribbling": 80,
+        "defending": 68,
+        "physical": 70,
+        "goalkeeping": 10,
+        "stamina": 88
+      }
+    },
+    {
+      "id": "sao-paulo-2005-8",
+      "name": "Mineiro",
+      "number": 8,
+      "position": "CM",
+      "age": 30,
+      "attributes": {
+        "pace": 75,
+        "shooting": 66,
+        "passing": 81,
+        "dribbling": 77,
+        "defending": 81,
+        "physical": 79,
+        "goalkeeping": 10,
+        "stamina": 90
+      }
+    },
+    {
+      "id": "sao-paulo-2005-7",
+      "name": "Josué",
+      "number": 7,
+      "position": "CDM",
+      "age": 25,
+      "attributes": {
+        "pace": 72,
+        "shooting": 60,
+        "passing": 78,
+        "dribbling": 72,
+        "defending": 81,
+        "physical": 78,
+        "goalkeeping": 10,
+        "stamina": 90
+      }
+    },
+    {
+      "id": "sao-paulo-2005-10",
+      "name": "Danilo",
+      "number": 10,
+      "position": "CM",
+      "age": 26,
+      "attributes": {
+        "pace": 72,
+        "shooting": 76,
+        "passing": 86,
+        "dribbling": 83,
+        "defending": 58,
+        "physical": 74,
+        "goalkeeping": 10,
+        "stamina": 78
+      }
+    },
+    {
+      "id": "sao-paulo-2005-6",
+      "name": "Júnior",
+      "number": 6,
+      "position": "LM",
+      "age": 31,
+      "attributes": {
+        "pace": 80,
+        "shooting": 64,
+        "passing": 80,
+        "dribbling": 78,
+        "defending": 72,
+        "physical": 72,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    },
+    {
+      "id": "sao-paulo-2005-11",
+      "name": "Amoroso",
+      "number": 11,
+      "position": "ST",
+      "age": 31,
+      "attributes": {
+        "pace": 83,
+        "shooting": 83,
+        "passing": 73,
+        "dribbling": 85,
+        "defending": 30,
+        "physical": 71,
+        "goalkeeping": 10,
+        "stamina": 74
+      }
+    },
+    {
+      "id": "sao-paulo-2005-9",
+      "name": "Aloísio",
+      "number": 9,
+      "position": "ST",
+      "age": 30,
+      "attributes": {
+        "pace": 71,
+        "shooting": 77,
+        "passing": 63,
+        "dribbling": 71,
+        "defending": 35,
+        "physical": 83,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    },
+    {
+      "id": "sao-paulo-2005-12",
+      "name": "Bosco",
+      "number": 12,
+      "position": "GK",
+      "age": 30,
+      "attributes": {
+        "pace": 51,
+        "shooting": 20,
+        "passing": 56,
+        "dribbling": 30,
+        "defending": 25,
+        "physical": 71,
+        "goalkeeping": 72,
+        "stamina": 65
+      }
+    },
+    {
+      "id": "sao-paulo-2005-13",
+      "name": "Alex",
+      "number": 13,
+      "position": "CB",
+      "age": 23,
+      "attributes": {
+        "pace": 65,
+        "shooting": 40,
+        "passing": 52,
+        "dribbling": 50,
+        "defending": 72,
+        "physical": 76,
+        "goalkeeping": 10,
+        "stamina": 75
+      }
+    },
+    {
+      "id": "sao-paulo-2005-14",
+      "name": "Flávio Donizete",
+      "number": 14,
+      "position": "CB",
+      "age": 22,
+      "attributes": {
+        "pace": 65,
+        "shooting": 39,
+        "passing": 51,
+        "dribbling": 49,
+        "defending": 69,
+        "physical": 73,
+        "goalkeeping": 10,
+        "stamina": 74
+      }
+    },
+    {
+      "id": "sao-paulo-2005-15",
+      "name": "Souza",
+      "number": 15,
+      "position": "CDM",
+      "age": 30,
+      "attributes": {
+        "pace": 66,
+        "shooting": 56,
+        "passing": 71,
+        "dribbling": 65,
+        "defending": 75,
+        "physical": 76,
+        "goalkeeping": 10,
+        "stamina": 82
+      }
+    },
+    {
+      "id": "sao-paulo-2005-16",
+      "name": "Richarlyson",
+      "number": 16,
+      "position": "LM",
+      "age": 23,
+      "attributes": {
+        "pace": 79,
+        "shooting": 61,
+        "passing": 71,
+        "dribbling": 73,
+        "defending": 69,
+        "physical": 73,
+        "goalkeeping": 10,
+        "stamina": 84
+      }
+    },
+    {
+      "id": "sao-paulo-2005-17",
+      "name": "Renan",
+      "number": 17,
+      "position": "CM",
+      "age": 22,
+      "attributes": {
+        "pace": 72,
+        "shooting": 62,
+        "passing": 72,
+        "dribbling": 72,
+        "defending": 62,
+        "physical": 67,
+        "goalkeeping": 10,
+        "stamina": 78
+      }
+    },
+    {
+      "id": "sao-paulo-2005-18",
+      "name": "Grafite",
+      "number": 18,
+      "position": "ST",
+      "age": 26,
+      "attributes": {
+        "pace": 81,
+        "shooting": 77,
+        "passing": 59,
+        "dribbling": 74,
+        "defending": 35,
+        "physical": 77,
+        "goalkeeping": 10,
+        "stamina": 78
+      }
+    },
+    {
+      "id": "sao-paulo-2005-19",
+      "name": "Luizão",
+      "number": 19,
+      "position": "ST",
+      "age": 29,
+      "attributes": {
+        "pace": 70,
+        "shooting": 80,
+        "passing": 60,
+        "dribbling": 70,
+        "defending": 33,
+        "physical": 80,
+        "goalkeeping": 10,
+        "stamina": 72
+      }
+    },
+    {
+      "id": "sao-paulo-2005-20",
+      "name": "Diego Tardelli",
+      "number": 20,
+      "position": "ST",
+      "age": 20,
+      "attributes": {
+        "pace": 79,
+        "shooting": 69,
+        "passing": 61,
+        "dribbling": 73,
+        "defending": 30,
+        "physical": 65,
+        "goalkeeping": 10,
+        "stamina": 76
+      }
+    }
+  ]
+}

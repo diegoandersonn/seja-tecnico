@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797958912930,
+      "tag": "0000_pale_blue_blade",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797958912931,
+      "tag": "0001_multiplayer_career",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797958912932,
+      "tag": "0002_backfill_career_members",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797958912933,
+      "tag": "0003_persist_live_matches",
+      "breakpoints": true
+    }
+  ]
+}

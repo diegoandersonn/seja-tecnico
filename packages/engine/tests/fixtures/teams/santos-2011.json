@@ -1,0 +1,373 @@
+{
+  "id": "santos-2011",
+  "name": "Santos 2011",
+  "shortName": "SAN",
+  "colors": {
+    "primary": "#111827",
+    "secondary": "#f8fafc"
+  },
+  "tactics": {
+    "formation": "4-1-2-1-2",
+    "mentality": 1,
+    "pressing": 3,
+    "tempo": 4,
+    "width": "narrow",
+    "passingStyle": "short",
+    "defensiveLine": "medium"
+  },
+  "lineup": [
+    "santos-2011-1",
+    "santos-2011-2",
+    "santos-2011-3",
+    "santos-2011-4",
+    "santos-2011-6",
+    "santos-2011-5",
+    "santos-2011-8",
+    "santos-2011-7",
+    "santos-2011-10",
+    "santos-2011-11",
+    "santos-2011-9"
+  ],
+  "players": [
+    {
+      "id": "santos-2011-1",
+      "name": "Rafael Cabral",
+      "number": 1,
+      "position": "GK",
+      "age": 21,
+      "attributes": {
+        "pace": 51,
+        "shooting": 21,
+        "passing": 56,
+        "dribbling": 31,
+        "defending": 26,
+        "physical": 72,
+        "goalkeeping": 79,
+        "stamina": 70
+      }
+    },
+    {
+      "id": "santos-2011-2",
+      "name": "Danilo",
+      "number": 2,
+      "position": "RB",
+      "age": 20,
+      "attributes": {
+        "pace": 81,
+        "shooting": 59,
+        "passing": 71,
+        "dribbling": 73,
+        "defending": 74,
+        "physical": 73,
+        "goalkeeping": 10,
+        "stamina": 85
+      }
+    },
+    {
+      "id": "santos-2011-3",
+      "name": "Edu Dracena",
+      "number": 3,
+      "position": "CB",
+      "age": 30,
+      "attributes": {
+        "pace": 64,
+        "shooting": 51,
+        "passing": 62,
+        "dribbling": 56,
+        "defending": 82,
+        "physical": 82,
+        "goalkeeping": 10,
+        "stamina": 76
+      }
+    },
+    {
+      "id": "santos-2011-4",
+      "name": "Durval",
+      "number": 4,
+      "position": "CB",
+      "age": 31,
+      "attributes": {
+        "pace": 61,
+        "shooting": 46,
+        "passing": 56,
+        "dribbling": 51,
+        "defending": 78,
+        "physical": 81,
+        "goalkeeping": 10,
+        "stamina": 74
+      }
+    },
+    {
+      "id": "santos-2011-6",
+      "name": "Léo",
+      "number": 6,
+      "position": "LB",
+      "age": 35,
+      "attributes": {
+        "pace": 77,
+        "shooting": 60,
+        "passing": 75,
+        "dribbling": 75,
+        "defending": 75,
+        "physical": 71,
+        "goalkeeping": 10,
+        "stamina": 74
+      }
+    },
+    {
+      "id": "santos-2011-5",
+      "name": "Adriano",
+      "number": 5,
+      "position": "CDM",
+      "age": 24,
+      "attributes": {
+        "pace": 70,
+        "shooting": 51,
+        "passing": 68,
+        "dribbling": 64,
+        "defending": 77,
+        "physical": 78,
+        "goalkeeping": 10,
+        "stamina": 86
+      }
+    },
+    {
+      "id": "santos-2011-8",
+      "name": "Arouca",
+      "number": 8,
+      "position": "CM",
+      "age": 24,
+      "attributes": {
+        "pace": 79,
+        "shooting": 62,
+        "passing": 81,
+        "dribbling": 79,
+        "defending": 81,
+        "physical": 79,
+        "goalkeeping": 10,
+        "stamina": 88
+      }
+    },
+    {
+      "id": "santos-2011-7",
+      "name": "Elano",
+      "number": 7,
+      "position": "CM",
+      "age": 30,
+      "attributes": {
+        "pace": 74,
+        "shooting": 84,
+        "passing": 86,
+        "dribbling": 81,
+        "defending": 58,
+        "physical": 72,
+        "goalkeeping": 10,
+        "stamina": 78
+      }
+    },
+    {
+      "id": "santos-2011-10",
+      "name": "Paulo Henrique Ganso",
+      "number": 10,
+      "position": "CAM",
+      "age": 21,
+      "attributes": {
+        "pace": 64,
+        "shooting": 77,
+        "passing": 90,
+        "dribbling": 84,
+        "defending": 41,
+        "physical": 68,
+        "goalkeeping": 10,
+        "stamina": 70
+      }
+    },
+    {
+      "id": "santos-2011-11",
+      "name": "Neymar",
+      "number": 11,
+      "position": "ST",
+      "age": 19,
+      "attributes": {
+        "pace": 95,
+        "shooting": 84,
+        "passing": 80,
+        "dribbling": 95,
+        "defending": 31,
+        "physical": 57,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    },
+    {
+      "id": "santos-2011-9",
+      "name": "Zé Love",
+      "number": 9,
+      "position": "ST",
+      "age": 23,
+      "attributes": {
+        "pace": 73,
+        "shooting": 71,
+        "passing": 57,
+        "dribbling": 67,
+        "defending": 35,
+        "physical": 77,
+        "goalkeeping": 10,
+        "stamina": 78
+      }
+    },
+    {
+      "id": "santos-2011-12",
+      "name": "Aranha",
+      "number": 12,
+      "position": "GK",
+      "age": 30,
+      "attributes": {
+        "pace": 51,
+        "shooting": 20,
+        "passing": 56,
+        "dribbling": 30,
+        "defending": 25,
+        "physical": 71,
+        "goalkeeping": 73,
+        "stamina": 65
+      }
+    },
+    {
+      "id": "santos-2011-13",
+      "name": "Bruno Rodrigo",
+      "number": 13,
+      "position": "CB",
+      "age": 26,
+      "attributes": {
+        "pace": 61,
+        "shooting": 43,
+        "passing": 56,
+        "dribbling": 51,
+        "defending": 75,
+        "physical": 77,
+        "goalkeeping": 10,
+        "stamina": 74
+      }
+    },
+    {
+      "id": "santos-2011-14",
+      "name": "Pará",
+      "number": 14,
+      "position": "RB",
+      "age": 25,
+      "attributes": {
+        "pace": 79,
+        "shooting": 51,
+        "passing": 67,
+        "dribbling": 71,
+        "defending": 69,
+        "physical": 69,
+        "goalkeeping": 10,
+        "stamina": 82
+      }
+    },
+    {
+      "id": "santos-2011-15",
+      "name": "Alex Sandro",
+      "number": 15,
+      "position": "LB",
+      "age": 20,
+      "attributes": {
+        "pace": 80,
+        "shooting": 55,
+        "passing": 70,
+        "dribbling": 74,
+        "defending": 70,
+        "physical": 72,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    },
+    {
+      "id": "santos-2011-16",
+      "name": "Henrique",
+      "number": 16,
+      "position": "CDM",
+      "age": 25,
+      "attributes": {
+        "pace": 65,
+        "shooting": 52,
+        "passing": 67,
+        "dribbling": 60,
+        "defending": 78,
+        "physical": 77,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    },
+    {
+      "id": "santos-2011-17",
+      "name": "Ibson",
+      "number": 17,
+      "position": "CM",
+      "age": 28,
+      "attributes": {
+        "pace": 72,
+        "shooting": 74,
+        "passing": 78,
+        "dribbling": 80,
+        "defending": 63,
+        "physical": 72,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    },
+    {
+      "id": "santos-2011-18",
+      "name": "Alan Patrick",
+      "number": 18,
+      "position": "CAM",
+      "age": 20,
+      "attributes": {
+        "pace": 69,
+        "shooting": 69,
+        "passing": 73,
+        "dribbling": 75,
+        "defending": 39,
+        "physical": 57,
+        "goalkeeping": 10,
+        "stamina": 74
+      }
+    },
+    {
+      "id": "santos-2011-19",
+      "name": "Borges",
+      "number": 19,
+      "position": "ST",
+      "age": 30,
+      "attributes": {
+        "pace": 64,
+        "shooting": 82,
+        "passing": 66,
+        "dribbling": 72,
+        "defending": 36,
+        "physical": 80,
+        "goalkeeping": 10,
+        "stamina": 72
+      }
+    },
+    {
+      "id": "santos-2011-20",
+      "name": "Alan Kardec",
+      "number": 20,
+      "position": "ST",
+      "age": 22,
+      "attributes": {
+        "pace": 66,
+        "shooting": 70,
+        "passing": 56,
+        "dribbling": 64,
+        "defending": 33,
+        "physical": 78,
+        "goalkeeping": 10,
+        "stamina": 74
+      }
+    }
+  ]
+}

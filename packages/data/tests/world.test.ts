@@ -1,0 +1,73 @@
+import { describe, expect, it } from "vitest";
+import { WORLD, serieAClubs } from "@seja/data";
+import { advance, createWorldCareer, endSeason, simulateUserFixture } from "@seja/engine/world/career";
+import { overallAt, simulateMatch } from "@seja/engine";
+
+function playSeason(c: ReturnType<typeof createWorldCareer>) {
+  for (let i = 0; i < 3000; i++) {
+    const r = advance(WORLD, c);
+    if (r.userFixture) simulateUserFixture(WORLD, c, r.userFixture, "statistical");
+    else if (r.seasonOver) return true;
+  }
+  return false;
+}
+
+describe("mundo real", () => {
+  it("tem os 20 clubes da Série A em 2026 e 2027 com elenco e escalação válidos", () => {
+    for (const year of [2026, 2027]) {
+      const clubs = serieAClubs(year);
+      expect(clubs).toHaveLength(20);
+      for (const id of clubs) {
+        const t = WORLD.squads[id];
+        expect(t, id).toBeDefined();
+        expect(t.players.length).toBeGreaterThanOrEqual(18);
+        expect(new Set(t.lineup).size).toBe(11);
+        expect(t.lineup.every((pid) => t.players.some((p) => p.id === pid))).toBe(true);
+        expect(WORLD.clubs[id].coach).toBeTruthy();
+      }
+    }
+  });
+
+  it("mandante e visitante dividem a posse (táticas da pesquisa são válidas)", () => {
+    const setup = (id: string) => ({ team: WORLD.squads[id], tactics: WORLD.squads[id].tactics, lineup: WORLD.squads[id].lineup });
+    for (const id of serieAClubs(2026)) {
+      const r = simulateMatch(setup(id), setup("flamengo"), "detailed", 3);
+      expect(r.home.stats.passes, id).toBeGreaterThan(60);
+      expect(r.away.stats.passes, id).toBeGreaterThan(60);
+    }
+  });
+
+  it("usa os overalls oficiais do FC 26 quando existem", () => {
+    const fla = WORLD.squads.flamengo.players.find((p) => p.name.includes("Arrascaeta"))!;
+    expect(overallAt(fla)).toBe(83);
+  });
+
+  it("a idade avança no aniversário e os overalls mudam ao longo da temporada", () => {
+    const c = createWorldCareer(WORLD, 2026, "flamengo", 4);
+    const before = new Map(Object.values(c.squads).flatMap((t) => t.players.map((p) => [p.id, { age: p.age, ovr: overallAt(p), birth: p.birthDate }])));
+    playSeason(c);
+    const after = Object.values(c.squads).flatMap((t) => t.players);
+    let aged = 0;
+    let changed = 0;
+    for (const p of after) {
+      const b = before.get(p.id);
+      if (!b) continue;
+      if (b.birth && b.birth.slice(5) <= c.date.slice(5) && b.birth.slice(5) > "01-05") expect(p.age, p.name).toBe((b.age ?? 0) + 1);
+      if (p.age !== b.age) aged++;
+      if (overallAt(p) !== b.ovr) changed++;
+    }
+    expect(aged).toBeGreaterThan(500);
+    expect(changed).toBeGreaterThan(300);
+  });
+
+  it.each([2026, 2027])("joga uma temporada completa começando em %i", (year) => {
+    const c = createWorldCareer(WORLD, year, "palmeiras", 1);
+    expect(playSeason(c)).toBe(true);
+    for (const comp of c.comps) expect(comp.champion, comp.id).toBeTruthy();
+    const league = c.comps.find((x) => x.id === "brasileirao-a")!;
+    expect(league.phases[0].table!.every((r) => r.p === 38)).toBe(true);
+    endSeason(WORLD, c, WORLD.seasons[year]);
+    expect(c.year).toBe(year + 1);
+    expect(c.comps.find((x) => x.id === "libertadores")).toBeDefined();
+  });
+});

@@ -1,0 +1,207 @@
+import type { MatchResult, TeamData } from "../types";
+import type { SquadStatus } from "../season";
+
+/** Clube do "mundo" da carreira. Os que não têm elenco real recebem um elenco gerado pela força. */
+export interface ClubMeta {
+  id: string;
+  name: string;
+  shortName: string;
+  country: string;
+  state?: string;
+  /** "A" (Série A), "B", "C", "D", "state" (só estadual) ou "foreign" */
+  tier: string;
+  colors: { primary: string; secondary: string };
+  coach?: string;
+  stadium?: string;
+  /** overall médio usado para gerar o elenco quando não há elenco real */
+  strength?: number;
+}
+
+/**
+ * Referência a um participante: id de clube ou vaga vinda de outra fase/competição.
+ * `rank`: posição na tabela/grupo (1 = primeiro). `pick`: vencedores ou perdedores de um mata-mata.
+ */
+export type EntrantRef = string | { comp: string; phase: number; rank?: number; pick?: "winners" | "losers" };
+
+interface PhaseBase {
+  name: string;
+  /** janela de datas [início, fim] no formato AAAA-MM-DD */
+  window: [string, string];
+  /** dias da semana permitidos (0 = domingo) */
+  days: number[];
+}
+
+export interface LeaguePhaseDef extends PhaseBase {
+  type: "league";
+  clubs: EntrantRef[];
+  double: boolean;
+  /** quantos avançam para a fase seguinte */
+  advance?: number;
+}
+
+export interface GroupsPhaseDef extends PhaseBase {
+  type: "groups";
+  groups: { name: string; clubs: EntrantRef[] }[];
+  double: boolean;
+  advance: number;
+}
+
+export interface KnockoutPhaseDef extends PhaseBase {
+  type: "knockout";
+  legs: 1 | 2;
+  /** classificados da fase anterior entram automaticamente (padrão: true) */
+  fromPrevious?: boolean;
+  /** participantes que entram diretamente nesta fase */
+  entrants?: EntrantRef[];
+  /** confrontos definidos (ex.: Supercopa, Recopa) */
+  fixedTies?: [EntrantRef, EntrantRef][];
+}
+
+export type PhaseDef = LeaguePhaseDef | GroupsPhaseDef | KnockoutPhaseDef;
+
+export type CompKind = "national-league" | "national-cup" | "continental" | "state" | "super" | "world";
+
+export interface CompDef {
+  id: string;
+  name: string;
+  short: string;
+  kind: CompKind;
+  phases: PhaseDef[];
+  /** premiação em milhões: participação, por vitória e campeão */
+  prize?: { participation: number; perWin: number; champion: number };
+}
+
+export interface SeasonDef {
+  year: number;
+  competitions: CompDef[];
+}
+
+export interface Row {
+  id: string;
+  p: number;
+  w: number;
+  d: number;
+  l: number;
+  gf: number;
+  ga: number;
+  pts: number;
+  form: string;
+}
+
+export interface Tie {
+  a: string;
+  b: string | null;
+  fixtures: string[];
+  winner?: string;
+  agg?: [number, number];
+  pens?: [number, number];
+}
+
+export interface PhaseState {
+  started: boolean;
+  done: boolean;
+  clubs: string[];
+  table?: Row[];
+  groups?: { name: string; clubs: string[]; table: Row[] }[];
+  ties?: Tie[];
+}
+
+export interface CompState {
+  id: string;
+  year: number;
+  def: CompDef;
+  phase: number;
+  phases: PhaseState[];
+  champion?: string;
+  runnerUp?: string;
+  done: boolean;
+  /** estatísticas por jogador: [gols, assistências, jogos, soma das notas] */
+  stats: Record<string, [number, number, number, number]>;
+}
+
+export interface FixtureScore {
+  h: number;
+  a: number;
+  ph?: number;
+  pa?: number;
+  et?: boolean;
+}
+
+export interface Fixture {
+  id: string;
+  comp: string;
+  phase: number;
+  group?: number;
+  tie?: number;
+  leg?: number;
+  round: number;
+  date: string;
+  home: string;
+  away: string;
+  s?: FixtureScore;
+  /** tática usada pelo usuário (para o histórico por tática) */
+  tac?: string;
+  /** resultado completo (só nos jogos do usuário, sem animação) */
+  r?: MatchResult;
+}
+
+export interface WorldCareer {
+  version: 3;
+  startYear: number;
+  year: number;
+  date: string;
+  userClubId: string;
+  /** clubes comandados por pessoas numa carreira compartilhada; ausente em carreiras antigas */
+  humanClubIds?: string[];
+  /** Presente somente quando a carreira foi criada para receber convidados. */
+  multiplayer?: { inviteSent: boolean; started: boolean };
+  /**
+   * Dados privados de cada técnico. Os campos legados abaixo continuam existindo
+   * para abrir carreiras antigas, mas nunca devem ser usados para identificar o
+   * clube de um membro em uma carreira multiplayer.
+   */
+  managers?: Record<string, ClubManagerState>;
+  budget: number;
+  seed: number;
+  rngCalls: number;
+  comps: CompState[];
+  fixtures: Fixture[];
+  status: Record<string, SquadStatus>;
+  /** elencos alterados (transferências, evolução, tática do usuário) */
+  squads: Record<string, TeamData>;
+  history: { year: number; titles: string[]; leaguePos: number }[];
+  trophies: { year: number; comp: string }[];
+  news: { date: string; text: string }[];
+  /** jogos do usuário em temporadas anteriores (sem o relatório completo) */
+  archive?: (Fixture & { year: number; compName: string; phaseName: string })[];
+  /** evolução: progresso fracionário de overall por jogador (soma até virar ±1) */
+  progress?: Record<string, number>;
+  /** forma recente por jogador (-2 a 2) */
+  form?: Record<string, number>;
+  /** minutos, jogos e soma das notas do mês corrente, por jogador */
+  month?: Record<string, [number, number, number]>;
+  /** overall de cada jogador do usuário no início da temporada (para mostrar a variação) */
+  ovrBase?: Record<string, number>;
+  /** entrosamento por clube (50 a 95), calculado pela repetição da escalação */
+  chem?: Record<string, number>;
+  /** titulares do último jogo de cada clube */
+  lastXI?: Record<string, string[]>;
+  /** táticas salvas do usuário (Plano A, B, C…) */
+  tacticSets?: { name: string; tactics: import("../types").Tactics; lineup: string[] }[];
+  activeSet?: number;
+  /** escalação e tática só do próximo jogo (pré-jogo); descartada depois da partida */
+  matchPlan?: { fixtureId: string; tactics: import("../types").Tactics; lineup: string[] };
+  /** versão do agendador (para corrigir calendários antigos) */
+  scheduleVersion?: number;
+  /** modo das partidas que o usuário não assiste */
+  aiMode: "statistical" | "detailed";
+}
+
+export interface ClubManagerState {
+  clubId: string;
+  userId?: string;
+  budget: number;
+  tacticSets?: { name: string; tactics: import("../types").Tactics; lineup: string[] }[];
+  activeSet?: number;
+  matchPlan?: { fixtureId: string; tactics: import("../types").Tactics; lineup: string[] };
+}

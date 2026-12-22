@@ -1,0 +1,22 @@
+{
+  "name": "@seja/data",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dados reais (clubes, elencos, competições) e scripts que geram o world.json usado pelo site.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./world.json": "./dist/world.json",
+    "./crests.json": "./dist/crests.json"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build-world": "tsx scripts/build-world.ts",
+    "crests": "tsx scripts/fetch-crests.ts",
+    "sim-season": "tsx scripts/sim-season.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@seja/engine": "*"
+  }
+}

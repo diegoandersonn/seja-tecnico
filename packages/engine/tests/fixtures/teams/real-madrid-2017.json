@@ -1,0 +1,424 @@
+{
+  "id": "real-madrid-2017",
+  "name": "Real Madrid 2016/17",
+  "shortName": "RMA",
+  "colors": {
+    "primary": "#f5f5f4",
+    "secondary": "#b08d2b"
+  },
+  "tactics": {
+    "formation": "4-1-2-1-2",
+    "mentality": 1,
+    "pressing": 3,
+    "tempo": 4,
+    "width": "wide",
+    "passingStyle": "short",
+    "defensiveLine": "high"
+  },
+  "lineup": [
+    "real-madrid-2017-1",
+    "real-madrid-2017-2",
+    "real-madrid-2017-5",
+    "real-madrid-2017-4",
+    "real-madrid-2017-12",
+    "real-madrid-2017-14",
+    "real-madrid-2017-19",
+    "real-madrid-2017-8",
+    "real-madrid-2017-22",
+    "real-madrid-2017-9",
+    "real-madrid-2017-7"
+  ],
+  "players": [
+    {
+      "id": "real-madrid-2017-1",
+      "name": "Keylor Navas",
+      "number": 1,
+      "position": "GK",
+      "age": 30,
+      "attributes": {
+        "pace": 52,
+        "shooting": 21,
+        "passing": 57,
+        "dribbling": 31,
+        "defending": 26,
+        "physical": 73,
+        "goalkeeping": 88,
+        "stamina": 70
+      }
+    },
+    {
+      "id": "real-madrid-2017-2",
+      "name": "Dani Carvajal",
+      "number": 2,
+      "position": "RB",
+      "age": 25,
+      "attributes": {
+        "pace": 89,
+        "shooting": 58,
+        "passing": 81,
+        "dribbling": 84,
+        "defending": 84,
+        "physical": 81,
+        "goalkeeping": 10,
+        "stamina": 90
+      }
+    },
+    {
+      "id": "real-madrid-2017-5",
+      "name": "Raphaël Varane",
+      "number": 5,
+      "position": "CB",
+      "age": 24,
+      "attributes": {
+        "pace": 87,
+        "shooting": 41,
+        "passing": 64,
+        "dribbling": 68,
+        "defending": 89,
+        "physical": 85,
+        "goalkeeping": 10,
+        "stamina": 78
+      }
+    },
+    {
+      "id": "real-madrid-2017-4",
+      "name": "Sergio Ramos",
+      "number": 4,
+      "position": "CB",
+      "age": 31,
+      "attributes": {
+        "pace": 81,
+        "shooting": 64,
+        "passing": 75,
+        "dribbling": 73,
+        "defending": 94,
+        "physical": 88,
+        "goalkeeping": 10,
+        "stamina": 84
+      }
+    },
+    {
+      "id": "real-madrid-2017-12",
+      "name": "Marcelo",
+      "number": 12,
+      "position": "LB",
+      "age": 29,
+      "attributes": {
+        "pace": 88,
+        "shooting": 76,
+        "passing": 89,
+        "dribbling": 95,
+        "defending": 83,
+        "physical": 82,
+        "goalkeeping": 10,
+        "stamina": 87
+      }
+    },
+    {
+      "id": "real-madrid-2017-14",
+      "name": "Casemiro",
+      "number": 14,
+      "position": "CDM",
+      "age": 25,
+      "attributes": {
+        "pace": 66,
+        "shooting": 66,
+        "passing": 77,
+        "dribbling": 72,
+        "defending": 88,
+        "physical": 90,
+        "goalkeeping": 10,
+        "stamina": 90
+      }
+    },
+    {
+      "id": "real-madrid-2017-19",
+      "name": "Luka Modrić",
+      "number": 19,
+      "position": "CM",
+      "age": 31,
+      "attributes": {
+        "pace": 80,
+        "shooting": 80,
+        "passing": 97,
+        "dribbling": 98,
+        "defending": 78,
+        "physical": 73,
+        "goalkeeping": 10,
+        "stamina": 92
+      }
+    },
+    {
+      "id": "real-madrid-2017-8",
+      "name": "Toni Kroos",
+      "number": 8,
+      "position": "CM",
+      "age": 27,
+      "attributes": {
+        "pace": 60,
+        "shooting": 88,
+        "passing": 99,
+        "dribbling": 88,
+        "defending": 76,
+        "physical": 77,
+        "goalkeeping": 10,
+        "stamina": 86
+      }
+    },
+    {
+      "id": "real-madrid-2017-22",
+      "name": "Isco",
+      "number": 22,
+      "position": "CAM",
+      "age": 25,
+      "attributes": {
+        "pace": 78,
+        "shooting": 79,
+        "passing": 87,
+        "dribbling": 93,
+        "defending": 46,
+        "physical": 63,
+        "goalkeeping": 10,
+        "stamina": 78
+      }
+    },
+    {
+      "id": "real-madrid-2017-9",
+      "name": "Karim Benzema",
+      "number": 9,
+      "position": "ST",
+      "age": 29,
+      "attributes": {
+        "pace": 80,
+        "shooting": 88,
+        "passing": 81,
+        "dribbling": 89,
+        "defending": 40,
+        "physical": 81,
+        "goalkeeping": 10,
+        "stamina": 76
+      }
+    },
+    {
+      "id": "real-madrid-2017-7",
+      "name": "Cristiano Ronaldo",
+      "number": 7,
+      "position": "ST",
+      "age": 32,
+      "attributes": {
+        "pace": 92,
+        "shooting": 98,
+        "passing": 85,
+        "dribbling": 93,
+        "defending": 34,
+        "physical": 83,
+        "goalkeeping": 10,
+        "stamina": 88
+      }
+    },
+    {
+      "id": "real-madrid-2017-13",
+      "name": "Kiko Casilla",
+      "number": 13,
+      "position": "GK",
+      "age": 30,
+      "attributes": {
+        "pace": 51,
+        "shooting": 21,
+        "passing": 56,
+        "dribbling": 31,
+        "defending": 26,
+        "physical": 72,
+        "goalkeeping": 80,
+        "stamina": 65
+      }
+    },
+    {
+      "id": "real-madrid-2017-3",
+      "name": "Pepe",
+      "number": 3,
+      "position": "CB",
+      "age": 34,
+      "attributes": {
+        "pace": 75,
+        "shooting": 52,
+        "passing": 64,
+        "dribbling": 64,
+        "defending": 89,
+        "physical": 87,
+        "goalkeeping": 10,
+        "stamina": 75
+      }
+    },
+    {
+      "id": "real-madrid-2017-6",
+      "name": "Nacho",
+      "number": 6,
+      "position": "CB",
+      "age": 27,
+      "attributes": {
+        "pace": 75,
+        "shooting": 47,
+        "passing": 64,
+        "dribbling": 65,
+        "defending": 83,
+        "physical": 79,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    },
+    {
+      "id": "real-madrid-2017-23",
+      "name": "Danilo",
+      "number": 23,
+      "position": "RB",
+      "age": 25,
+      "attributes": {
+        "pace": 82,
+        "shooting": 60,
+        "passing": 75,
+        "dribbling": 78,
+        "defending": 79,
+        "physical": 79,
+        "goalkeeping": 10,
+        "stamina": 82
+      }
+    },
+    {
+      "id": "real-madrid-2017-15",
+      "name": "Fábio Coentrão",
+      "number": 15,
+      "position": "LB",
+      "age": 29,
+      "attributes": {
+        "pace": 82,
+        "shooting": 62,
+        "passing": 79,
+        "dribbling": 80,
+        "defending": 78,
+        "physical": 72,
+        "goalkeeping": 10,
+        "stamina": 76
+      }
+    },
+    {
+      "id": "real-madrid-2017-16",
+      "name": "Mateo Kovačić",
+      "number": 16,
+      "position": "CM",
+      "age": 23,
+      "attributes": {
+        "pace": 81,
+        "shooting": 70,
+        "passing": 85,
+        "dribbling": 90,
+        "defending": 66,
+        "physical": 76,
+        "goalkeeping": 10,
+        "stamina": 84
+      }
+    },
+    {
+      "id": "real-madrid-2017-10",
+      "name": "James Rodríguez",
+      "number": 10,
+      "position": "CAM",
+      "age": 25,
+      "attributes": {
+        "pace": 74,
+        "shooting": 87,
+        "passing": 88,
+        "dribbling": 87,
+        "defending": 45,
+        "physical": 69,
+        "goalkeeping": 10,
+        "stamina": 75
+      }
+    },
+    {
+      "id": "real-madrid-2017-20",
+      "name": "Marco Asensio",
+      "number": 20,
+      "position": "LW",
+      "age": 21,
+      "attributes": {
+        "pace": 83,
+        "shooting": 78,
+        "passing": 75,
+        "dribbling": 81,
+        "defending": 40,
+        "physical": 62,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    },
+    {
+      "id": "real-madrid-2017-17",
+      "name": "Lucas Vázquez",
+      "number": 17,
+      "position": "RW",
+      "age": 25,
+      "attributes": {
+        "pace": 85,
+        "shooting": 71,
+        "passing": 79,
+        "dribbling": 81,
+        "defending": 56,
+        "physical": 68,
+        "goalkeeping": 10,
+        "stamina": 88
+      }
+    },
+    {
+      "id": "real-madrid-2017-11",
+      "name": "Gareth Bale",
+      "number": 11,
+      "position": "RW",
+      "age": 27,
+      "attributes": {
+        "pace": 95,
+        "shooting": 87,
+        "passing": 83,
+        "dribbling": 86,
+        "defending": 57,
+        "physical": 81,
+        "goalkeeping": 10,
+        "stamina": 76
+      }
+    },
+    {
+      "id": "real-madrid-2017-21",
+      "name": "Álvaro Morata",
+      "number": 21,
+      "position": "ST",
+      "age": 24,
+      "attributes": {
+        "pace": 79,
+        "shooting": 84,
+        "passing": 70,
+        "dribbling": 80,
+        "defending": 39,
+        "physical": 80,
+        "goalkeeping": 10,
+        "stamina": 78
+      }
+    },
+    {
+      "id": "real-madrid-2017-18",
+      "name": "Mariano Díaz",
+      "number": 18,
+      "position": "ST",
+      "age": 23,
+      "attributes": {
+        "pace": 77,
+        "shooting": 72,
+        "passing": 58,
+        "dribbling": 70,
+        "defending": 35,
+        "physical": 75,
+        "goalkeeping": 10,
+        "stamina": 75
+      }
+    }
+  ]
+}

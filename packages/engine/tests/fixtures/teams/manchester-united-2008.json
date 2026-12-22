@@ -1,0 +1,390 @@
+{
+  "id": "manchester-united-2008",
+  "name": "Manchester United 2007/08",
+  "shortName": "MUN",
+  "colors": {
+    "primary": "#da291c",
+    "secondary": "#fbe122"
+  },
+  "tactics": {
+    "formation": "4-3-3",
+    "mentality": 1,
+    "pressing": 4,
+    "tempo": 4,
+    "width": "wide",
+    "passingStyle": "mixed",
+    "defensiveLine": "medium"
+  },
+  "lineup": [
+    "manchester-united-2008-1",
+    "manchester-united-2008-6",
+    "manchester-united-2008-5",
+    "manchester-united-2008-15",
+    "manchester-united-2008-3",
+    "manchester-united-2008-18",
+    "manchester-united-2008-4",
+    "manchester-united-2008-16",
+    "manchester-united-2008-7",
+    "manchester-united-2008-10",
+    "manchester-united-2008-32"
+  ],
+  "players": [
+    {
+      "id": "manchester-united-2008-1",
+      "name": "Edwin van der Sar",
+      "number": 1,
+      "position": "GK",
+      "age": 37,
+      "attributes": {
+        "pace": 52,
+        "shooting": 21,
+        "passing": 57,
+        "dribbling": 31,
+        "defending": 26,
+        "physical": 73,
+        "goalkeeping": 90,
+        "stamina": 70
+      }
+    },
+    {
+      "id": "manchester-united-2008-6",
+      "name": "Wes Brown",
+      "number": 6,
+      "position": "RB",
+      "age": 28,
+      "attributes": {
+        "pace": 79,
+        "shooting": 48,
+        "passing": 73,
+        "dribbling": 68,
+        "defending": 85,
+        "physical": 83,
+        "goalkeeping": 10,
+        "stamina": 82
+      }
+    },
+    {
+      "id": "manchester-united-2008-5",
+      "name": "Rio Ferdinand",
+      "number": 5,
+      "position": "CB",
+      "age": 29,
+      "attributes": {
+        "pace": 84,
+        "shooting": 47,
+        "passing": 73,
+        "dribbling": 71,
+        "defending": 94,
+        "physical": 86,
+        "goalkeeping": 10,
+        "stamina": 82
+      }
+    },
+    {
+      "id": "manchester-united-2008-15",
+      "name": "Nemanja Vidić",
+      "number": 15,
+      "position": "CB",
+      "age": 26,
+      "attributes": {
+        "pace": 71,
+        "shooting": 47,
+        "passing": 61,
+        "dribbling": 57,
+        "defending": 93,
+        "physical": 93,
+        "goalkeeping": 10,
+        "stamina": 82
+      }
+    },
+    {
+      "id": "manchester-united-2008-3",
+      "name": "Patrice Evra",
+      "number": 3,
+      "position": "LB",
+      "age": 26,
+      "attributes": {
+        "pace": 90,
+        "shooting": 58,
+        "passing": 78,
+        "dribbling": 82,
+        "defending": 84,
+        "physical": 78,
+        "goalkeeping": 10,
+        "stamina": 90
+      }
+    },
+    {
+      "id": "manchester-united-2008-18",
+      "name": "Paul Scholes",
+      "number": 18,
+      "position": "CM",
+      "age": 33,
+      "attributes": {
+        "pace": 64,
+        "shooting": 87,
+        "passing": 96,
+        "dribbling": 85,
+        "defending": 70,
+        "physical": 72,
+        "goalkeeping": 10,
+        "stamina": 82
+      }
+    },
+    {
+      "id": "manchester-united-2008-4",
+      "name": "Owen Hargreaves",
+      "number": 4,
+      "position": "CDM",
+      "age": 27,
+      "attributes": {
+        "pace": 71,
+        "shooting": 66,
+        "passing": 79,
+        "dribbling": 73,
+        "defending": 85,
+        "physical": 81,
+        "goalkeeping": 10,
+        "stamina": 90
+      }
+    },
+    {
+      "id": "manchester-united-2008-16",
+      "name": "Michael Carrick",
+      "number": 16,
+      "position": "CM",
+      "age": 26,
+      "attributes": {
+        "pace": 66,
+        "shooting": 68,
+        "passing": 92,
+        "dribbling": 81,
+        "defending": 81,
+        "physical": 79,
+        "goalkeeping": 10,
+        "stamina": 86
+      }
+    },
+    {
+      "id": "manchester-united-2008-7",
+      "name": "Cristiano Ronaldo",
+      "number": 7,
+      "position": "RW",
+      "age": 23,
+      "attributes": {
+        "pace": 93,
+        "shooting": 90,
+        "passing": 80,
+        "dribbling": 93,
+        "defending": 35,
+        "physical": 78,
+        "goalkeeping": 10,
+        "stamina": 88
+      }
+    },
+    {
+      "id": "manchester-united-2008-10",
+      "name": "Wayne Rooney",
+      "number": 10,
+      "position": "ST",
+      "age": 22,
+      "attributes": {
+        "pace": 85,
+        "shooting": 90,
+        "passing": 85,
+        "dribbling": 89,
+        "defending": 47,
+        "physical": 85,
+        "goalkeeping": 10,
+        "stamina": 90
+      }
+    },
+    {
+      "id": "manchester-united-2008-32",
+      "name": "Carlos Tévez",
+      "number": 32,
+      "position": "LW",
+      "age": 24,
+      "attributes": {
+        "pace": 84,
+        "shooting": 86,
+        "passing": 78,
+        "dribbling": 88,
+        "defending": 46,
+        "physical": 80,
+        "goalkeeping": 10,
+        "stamina": 92
+      }
+    },
+    {
+      "id": "manchester-united-2008-29",
+      "name": "Tomasz Kuszczak",
+      "number": 29,
+      "position": "GK",
+      "age": 25,
+      "attributes": {
+        "pace": 51,
+        "shooting": 21,
+        "passing": 57,
+        "dribbling": 31,
+        "defending": 26,
+        "physical": 72,
+        "goalkeeping": 77,
+        "stamina": 65
+      }
+    },
+    {
+      "id": "manchester-united-2008-2",
+      "name": "Gary Neville",
+      "number": 2,
+      "position": "RB",
+      "age": 33,
+      "attributes": {
+        "pace": 71,
+        "shooting": 54,
+        "passing": 79,
+        "dribbling": 69,
+        "defending": 81,
+        "physical": 77,
+        "goalkeeping": 10,
+        "stamina": 78
+      }
+    },
+    {
+      "id": "manchester-united-2008-22",
+      "name": "John O'Shea",
+      "number": 22,
+      "position": "RB",
+      "age": 27,
+      "attributes": {
+        "pace": 74,
+        "shooting": 54,
+        "passing": 74,
+        "dribbling": 67,
+        "defending": 85,
+        "physical": 82,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    },
+    {
+      "id": "manchester-united-2008-27",
+      "name": "Mikaël Silvestre",
+      "number": 27,
+      "position": "CB",
+      "age": 30,
+      "attributes": {
+        "pace": 74,
+        "shooting": 41,
+        "passing": 64,
+        "dribbling": 60,
+        "defending": 80,
+        "physical": 78,
+        "goalkeeping": 10,
+        "stamina": 76
+      }
+    },
+    {
+      "id": "manchester-united-2008-24",
+      "name": "Darren Fletcher",
+      "number": 24,
+      "position": "CM",
+      "age": 24,
+      "attributes": {
+        "pace": 75,
+        "shooting": 66,
+        "passing": 79,
+        "dribbling": 75,
+        "defending": 79,
+        "physical": 79,
+        "goalkeeping": 10,
+        "stamina": 90
+      }
+    },
+    {
+      "id": "manchester-united-2008-8",
+      "name": "Anderson",
+      "number": 8,
+      "position": "CM",
+      "age": 20,
+      "attributes": {
+        "pace": 76,
+        "shooting": 68,
+        "passing": 80,
+        "dribbling": 84,
+        "defending": 65,
+        "physical": 76,
+        "goalkeeping": 10,
+        "stamina": 84
+      }
+    },
+    {
+      "id": "manchester-united-2008-11",
+      "name": "Ryan Giggs",
+      "number": 11,
+      "position": "LM",
+      "age": 34,
+      "attributes": {
+        "pace": 81,
+        "shooting": 79,
+        "passing": 87,
+        "dribbling": 87,
+        "defending": 41,
+        "physical": 68,
+        "goalkeeping": 10,
+        "stamina": 76
+      }
+    },
+    {
+      "id": "manchester-united-2008-13",
+      "name": "Park Ji-sung",
+      "number": 13,
+      "position": "RM",
+      "age": 27,
+      "attributes": {
+        "pace": 84,
+        "shooting": 72,
+        "passing": 78,
+        "dribbling": 80,
+        "defending": 63,
+        "physical": 74,
+        "goalkeeping": 10,
+        "stamina": 95
+      }
+    },
+    {
+      "id": "manchester-united-2008-17",
+      "name": "Nani",
+      "number": 17,
+      "position": "RW",
+      "age": 21,
+      "attributes": {
+        "pace": 85,
+        "shooting": 71,
+        "passing": 71,
+        "dribbling": 81,
+        "defending": 34,
+        "physical": 62,
+        "goalkeeping": 10,
+        "stamina": 80
+      }
+    },
+    {
+      "id": "manchester-united-2008-9",
+      "name": "Louis Saha",
+      "number": 9,
+      "position": "ST",
+      "age": 29,
+      "attributes": {
+        "pace": 81,
+        "shooting": 81,
+        "passing": 67,
+        "dribbling": 77,
+        "defending": 35,
+        "physical": 75,
+        "goalkeeping": 10,
+        "stamina": 72
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@seja/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Motor de simulação: partida (lance a lance e estatística), competições, calendário e carreira.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "calibrate": "tsx scripts/calibrate.ts",
+    "real-teams": "tsx scripts/real-teams.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}
