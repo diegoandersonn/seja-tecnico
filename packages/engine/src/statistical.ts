@@ -1,7 +1,7 @@
 import { clamp, createRng, normal, poisson, randInt, weightedPick, type Rng } from "./rng";
 import { LINE_OF, overallAt } from "./ratings";
-import { buildReport, computeStrength, createTeamState, onPitch, type PlayerState, type TeamState } from "./state";
-import type { MatchEvent, MatchOptions, MatchResult, MatchSetup, Side, TeamStrength } from "./types";
+import { buildReport, computeStrength, createTeamState, energyFactor, MAX_SUBS, onPitch, subOptions, type PlayerState, type TeamState } from "./state";
+import type { MatchEvent, MatchOptions, MatchResult, MatchSetup, Position, Side, TeamStrength } from "./types";
 
 const BASE_GOALS = 1.12;
 
@@ -31,6 +31,58 @@ function pickAssister(rng: Rng, t: TeamState, scorer: PlayerState): PlayerState 
   return weightedPick(rng, onPitch(t).filter((p) => p !== scorer), (p) => w[LINE_OF[p.slot]] * (p.player.attributes.passing / 70) ** 3);
 }
 
+interface SubEvent {
+  minute: number;
+  side: Side;
+  out: PlayerState;
+  in: PlayerState;
+  reason: "lesão" | "cansaço";
+}
+
+/** Melhor reserva disponível para a vaga `slot`, descontando quem já entrou numa troca planejada. */
+function bestReplacement(t: TeamState, slot: Position, planned: SubEvent[]): PlayerState | undefined {
+  const options = subOptions(t).filter((b) => (slot === "GK") === (b.player.position === "GK") && !planned.some((s) => s.in === b));
+  if (!options.length) return undefined;
+  return options.reduce((a, b) => (overallAt(b.player, slot) * energyFactor(b.energy) > overallAt(a.player, slot) * energyFactor(a.energy) ? b : a));
+}
+
+/**
+ * Decide as trocas do time (sem simular minuto a minuto): lesão com a mesma taxa do modo lance a lance,
+ * e saída dos jogadores de linha com menos fôlego perto do fim do jogo, se houver reserva à altura.
+ */
+function planSubstitutions(rng: Rng, t: TeamState): SubEvent[] {
+  const subs: SubEvent[] = [];
+
+  if (rng() < 0.1) {
+    const hurt = weightedPick(rng, onPitch(t), () => 1);
+    hurt.injured = true;
+    const repl = bestReplacement(t, hurt.slot, subs);
+    if (repl) subs.push({ minute: randInt(rng, 5, 88), side: t.side, out: hurt, in: repl, reason: "lesão" });
+    // sem reserva à altura: o time segue com um a menos, como no modo lance a lance
+  }
+
+  const tiredness = (p: PlayerState) => 1 - p.player.attributes.stamina / 100;
+  const candidates = onPitch(t)
+    .filter((p) => p.slot !== "GK" && !subs.some((s) => s.out === p) && tiredness(p) >= 0.18)
+    .sort((a, b) => tiredness(b) - tiredness(a));
+  const windows = [randInt(rng, 58, 66), randInt(rng, 69, 77), randInt(rng, 80, 88)];
+  for (let i = 0; i < candidates.length && subs.length < MAX_SUBS && i < windows.length; i++) {
+    const repl = bestReplacement(t, candidates[i].slot, subs);
+    if (!repl) continue;
+    subs.push({ minute: windows[i], side: t.side, out: candidates[i], in: repl, reason: "cansaço" });
+  }
+
+  return subs.sort((a, b) => a.minute - b.minute);
+}
+
+function applySub(s: SubEvent) {
+  s.out.onPitch = false;
+  s.out.minuteOut = Math.floor(s.minute);
+  s.in.onPitch = true;
+  s.in.slot = s.out.slot;
+  s.in.minuteIn = Math.floor(s.minute);
+}
+
 export function simulateStatistical(homeSetup: MatchSetup, awaySetup: MatchSetup, seed: number, options: MatchOptions = {}): MatchResult {
   const homeAdvantage = options.homeAdvantage ?? true;
   const rng = createRng(seed);
@@ -38,10 +90,27 @@ export function simulateStatistical(homeSetup: MatchSetup, awaySetup: MatchSetup
   const away = createTeamState("away", awaySetup, options.condition);
   const hs = computeStrength(home);
   const as = computeStrength(away);
+  // decide lesões e trocas por cansaço antes dos gols, pra já valer na escolha de quem marca
+  const subsTimeline = [...planSubstitutions(rng, home), ...planSubstitutions(rng, away)].sort((a, b) => a.minute - b.minute);
+  let subPtr = 0;
+  const events: MatchEvent[] = [{ minute: 0, type: "kickoff", text: "Bola rolando!" }];
+  const applySubsUpTo = (minute: number) => {
+    while (subPtr < subsTimeline.length && subsTimeline[subPtr].minute <= minute) {
+      const s = subsTimeline[subPtr++];
+      applySub(s);
+      const team = s.side === "home" ? home : away;
+      if (s.reason === "lesão") events.push({ minute: s.minute, type: "injury", side: s.side, text: `${s.out.player.name} sai lesionado` });
+      events.push({
+        minute: s.minute,
+        type: "sub",
+        side: s.side,
+        text: `Substituição no ${team.team.shortName}: sai ${s.out.player.name}, entra ${s.in.player.name} (${s.reason})`,
+      });
+    }
+  };
 
   const lh = expectedGoals(home, away, hs, as, homeAdvantage);
   const la = expectedGoals(away, home, as, hs, false);
-  const events: MatchEvent[] = [{ minute: 0, type: "kickoff", text: "Bola rolando!" }];
 
   const ctrl = (t: TeamState, s: TeamStrength) =>
     s.midfield * (1 + (t.tactics.pressing - 3) * 0.035) * (t.tactics.passingStyle === "short" ? 1.07 : t.tactics.passingStyle === "direct" ? 0.92 : 1);
@@ -87,6 +156,7 @@ export function simulateStatistical(homeSetup: MatchSetup, awaySetup: MatchSetup
   goalsList.sort((a, b) => a.minute - b.minute);
   const score: [number, number] = [0, 0];
   for (const g of goalsList) {
+    applySubsUpTo(g.minute);
     const t = g.side === "home" ? home : away;
     const scorer = pickScorer(rng, t);
     scorer.goals++;
@@ -109,13 +179,9 @@ export function simulateStatistical(homeSetup: MatchSetup, awaySetup: MatchSetup
     });
   }
 
+  applySubsUpTo(999); // garante que as trocas sem gol depois já estejam valendo pra cartões e notas
+
   for (const t of [home, away]) {
-    // lesão: ~1 a cada 10 jogos por time, mesma taxa do modo lance a lance
-    if (rng() < 0.1) {
-      const p = weightedPick(rng, onPitch(t), () => 1);
-      p.injured = true;
-      events.push({ minute: randInt(rng, 5, 88), type: "injury", side: t.side, text: `${p.player.name} sai lesionado` });
-    }
     const cards = poisson(rng, 1.9 * (1 + (t.tactics.pressing - 3) * 0.12));
     for (let i = 0; i < cards; i++) {
       const p = weightedPick(rng, onPitch(t).filter((x) => x.slot !== "GK"), (x) => 110 - x.player.attributes.defending);
