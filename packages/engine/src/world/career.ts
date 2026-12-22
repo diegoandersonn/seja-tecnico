@@ -428,9 +428,12 @@ export interface Offer {
 
 export function marketList(world: WorldData, c: WorldCareer, filter: { maxPrice?: number; position?: string; search?: string } = {}): Offer[] {
   const out: Offer[] = [];
+  // Clubes de técnicos humanos não entram no mercado: negociação entre humanos
+  // exige proposta/aceite (ainda não implementado) — sem compra unilateral.
+  const humans = new Set(c.humanClubIds ?? [c.userClubId]);
   const ids = new Set([...Object.keys(world.squads), ...Object.keys(c.squads)]);
   for (const id of ids) {
-    if (id === c.userClubId) continue;
+    if (humans.has(id)) continue;
     for (const p of squadOf(world, c, id).players) {
       const price = Math.round(playerValue(p) * 1.3 * 10) / 10;
       if (filter.maxPrice !== undefined && price > filter.maxPrice) continue;
@@ -443,6 +446,7 @@ export function marketList(world: WorldData, c: WorldCareer, filter: { maxPrice?
 }
 
 export function buy(world: WorldData, c: WorldCareer, offer: Offer): string | null {
+  if ((c.humanClubIds ?? []).includes(offer.clubId)) return "Clube de outro técnico não negocia jogadores";
   const mine = squadOf(world, c, c.userClubId);
   if (offer.price > c.budget) return "Orçamento insuficiente";
   if (mine.players.length >= 32) return "Elenco cheio (máximo 32)";
@@ -469,7 +473,8 @@ export function sell(world: WorldData, c: WorldCareer, playerId: string): string
   if (mine.players.length <= 18) return "Elenco mínimo de 18 jogadores";
   if (p.position === "GK" && mine.players.filter((x) => x.position === "GK").length <= 2) return "Você precisa de pelo menos 2 goleiros";
   const rng = seasonRng(c);
-  const buyers = Object.keys(world.squads).filter((id) => id !== c.userClubId && world.clubs[id]?.country === "BRA");
+  const humans = new Set(c.humanClubIds ?? [c.userClubId]);
+  const buyers = Object.keys(world.squads).filter((id) => !humans.has(id) && world.clubs[id]?.country === "BRA");
   const buyer = buyers[Math.floor(rng() * buyers.length)];
   const price = Math.round(playerValue(p) * 0.9 * 10) / 10;
   c.budget = Math.round((c.budget + price) * 10) / 10;
