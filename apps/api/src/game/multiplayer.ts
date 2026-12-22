@@ -1,6 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
-import { serieAClubs } from "@seja/data";
+import { brazilianLeagueClubs } from "@seja/data";
 import { db } from "../db";
 import { career, careerInvite, careerMember, user } from "../db/schema";
 import { GameError } from "./validate";
@@ -24,7 +24,7 @@ export async function multiplayerInfo(userId: string, careerId: string) {
     role: row.role,
     lobby: row.state.multiplayer,
     members,
-    availableClubs: serieAClubs(row.state.startYear).filter((clubId) => !taken.has(clubId)),
+    availableClubs: brazilianLeagueClubs(row.state.startYear).filter((clubId) => !taken.has(clubId)),
   };
 }
 
@@ -56,7 +56,7 @@ export async function startMultiplayerCareer(userId: string, careerId: string) {
 export async function selectLobbyClub(userId: string, careerId: string, clubId: string) {
   const row = await loadCareer(userId, careerId);
   if (!row.state.multiplayer || row.state.multiplayer.started || !isPendingClub(row.clubId)) throw new GameError("Seu clube não pode mais ser alterado");
-  if (!serieAClubs(row.state.startYear).includes(clubId)) throw new GameError("Clube inválido para esta temporada");
+  if (!brazilianLeagueClubs(row.state.startYear).includes(clubId)) throw new GameError("Clube inválido para esta temporada");
   try {
     await db.update(careerMember).set({ clubId }).where(and(eq(careerMember.careerId, careerId), eq(careerMember.userId, userId)));
   } catch {
@@ -96,7 +96,7 @@ export async function inviteInfo(token: string) {
   }
   const members = await db.select({ clubId: careerMember.clubId }).from(careerMember).where(eq(careerMember.careerId, invite.careerId));
   const taken = new Set(members.map((member) => member.clubId).filter((clubId) => !isPendingClub(clubId)));
-  return { careerId: invite.careerId, availableClubs: serieAClubs(row.startYear).filter((clubId) => !taken.has(clubId)) };
+  return { careerId: invite.careerId, availableClubs: brazilianLeagueClubs(row.startYear).filter((clubId) => !taken.has(clubId)) };
 }
 
 export async function joinInvite(userId: string, token: string) {

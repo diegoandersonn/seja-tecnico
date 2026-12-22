@@ -346,18 +346,40 @@ export function deriveSeason(world: WorldData, c: WorldCareer, template: SeasonD
     d.phases = d.phases.map((p) => ({ ...p, window: [shiftYear(p.window[0], shift), shiftYear(p.window[1], shift)] as [string, string] }));
     return d;
   });
+  // Sobe/queda entre Série A, B e C pela tabela da temporada encerrada.
+  // A Série C ainda não tem rebaixamento (Série D não existe): os últimos ficam.
+  const tableOrder = (compId: string): string[] => {
+    const comp = c.comps.find((x) => x.id === compId);
+    const table = comp?.phases.map((p) => p.table).find((t) => t?.length);
+    return table ? sortRows(table).map((r) => r.id) : [];
+  };
+  const [orderA, orderB, orderC] = [tableOrder("brasileirao-a"), tableOrder("brasileirao-b"), tableOrder("brasileirao-c")];
+  if (orderA.length >= 8 && orderB.length >= 8 && orderC.length >= 8) {
+    const swapDivision = (compId: string, clubs: string[]) => {
+      const d = competitions.find((x) => x.id === compId);
+      if (!d) return;
+      d.phases = d.phases.map((p) => (p.type === "league" ? { ...p, clubs } : p));
+    };
+    swapDivision("brasileirao-a", [...orderA.slice(0, -4), ...orderB.slice(0, 4)]);
+    swapDivision("brasileirao-b", [...orderA.slice(-4), ...orderB.slice(4, -4), ...orderC.slice(0, 4)]);
+    swapDivision("brasileirao-c", [...orderB.slice(-4), ...orderC.slice(4)]);
+  }
   return { year, competitions };
 }
 
 export function endSeason(world: WorldData, c: WorldCareer, templateSeason: SeasonDef) {
   const rng = seasonRng(c);
-  const league = c.comps.find((x) => x.def.kind === "national-league");
-  const pos = league ? sortRows(league.phases[league.phases.length - 1].table ?? []).findIndex((r) => r.id === c.userClubId) + 1 : 0;
+  const league = c.comps
+    .filter((x) => x.def.kind === "national-league")
+    .find((x) => x.phases.some((p) => p.table?.some((r) => r.id === c.userClubId)));
+  const table = league?.phases.map((p) => p.table).find((t) => t?.some((r) => r.id === c.userClubId));
+  const pos = table ? sortRows(table).findIndex((r) => r.id === c.userClubId) + 1 : 0;
   const titles = c.comps.filter((x) => x.champion === c.userClubId).map((x) => x.def.name);
   c.history.unshift({ year: c.year, titles, leaguePos: pos });
-  const prize = pos ? Math.max(2, 40 - pos * 1.8) : 5;
+  const prizeFactor = league?.def.id === "brasileirao-b" ? 0.4 : league?.def.id === "brasileirao-c" ? 0.2 : 1;
+  const prize = pos ? Math.max(1, (40 - pos * 1.8) * prizeFactor) : 5 * prizeFactor;
   c.budget = Math.round((c.budget + prize) * 10) / 10;
-  news(c, `Temporada ${c.year} encerrada${pos ? `: ${pos}º no Brasileirão` : ""}. Premiação de ${prize.toFixed(1)} mi.`);
+  news(c, `Temporada ${c.year} encerrada${pos ? `: ${pos}º no ${league?.def.short ?? "Brasileirão"}` : ""}. Premiação de ${prize.toFixed(1)} mi.`);
 
   // a evolução acontece mês a mês (development.ts); aqui só as aposentadorias
   const ids = new Set([...Object.keys(world.squads), ...Object.keys(c.squads)]);

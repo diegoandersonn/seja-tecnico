@@ -1120,5 +1120,17 @@
     "name": "União-TO",
     "state": "TO",
     "tier": "state"
+  },
+  {
+    "id": "inter-limeira",
+    "name": "Inter de Limeira",
+    "state": "SP",
+    "tier": "C"
+  },
+  {
+    "id": "ituano",
+    "name": "Ituano",
+    "state": "SP",
+    "tier": "C"
   }
 ]

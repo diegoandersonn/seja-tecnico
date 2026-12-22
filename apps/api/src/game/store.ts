@@ -2,7 +2,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import type { WorldCareer } from "@seja/engine/world/types";
 import { createWorldCareer, managerState } from "@seja/engine/world/career";
-import { WORLD, serieAClubs } from "@seja/data";
+import { WORLD, brazilianLeagueClubs, serieAClubs } from "@seja/data";
 import { db } from "../db";
 import { career, careerMember } from "../db/schema";
 import { GameError } from "./validate";
@@ -52,8 +52,8 @@ export async function listCareers(userId: string) {
 
 export async function createCareer(userId: string, startYear: number, clubId: string | undefined, multiplayer = false): Promise<CareerRow> {
   if (startYear !== 2026 && startYear !== 2027) throw new GameError("Temporada inválida");
-  if (!multiplayer && (!clubId || !serieAClubs(startYear).includes(clubId))) throw new GameError("Clube inválido para essa temporada");
-  const initialClubId = clubId && serieAClubs(startYear).includes(clubId) ? clubId : serieAClubs(startYear)[0]!;
+  if (!multiplayer && (!clubId || !brazilianLeagueClubs(startYear).includes(clubId))) throw new GameError("Clube inválido para essa temporada");
+  const initialClubId = clubId && brazilianLeagueClubs(startYear).includes(clubId) ? clubId : serieAClubs(startYear)[0]!;
   const seed = Math.floor(Math.random() * 2 ** 31);
   const state = createWorldCareer(WORLD, startYear, initialClubId, seed);
   if (multiplayer) {

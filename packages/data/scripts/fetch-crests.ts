@@ -5,7 +5,9 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
+const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const ROOT = join(__dirname, "..");
 const OUT_DIR = join(ROOT, "..", "..", "apps", "web", "public", "crests");
 const LIST = join(ROOT, "dist", "crests.json");
@@ -14,7 +16,7 @@ const world = JSON.parse(readFileSync(join(ROOT, "dist", "world.json"), "utf8"))
 };
 
 const LEAGUES = [
-  "bra.1", "bra.2", "bra.copa_do_brazil", "bra.camp.paulista", "bra.camp.carioca", "bra.camp.mineiro", "bra.camp.gaucho",
+  "bra.1", "bra.2", "bra.3", "bra.copa_do_brazil", "bra.camp.paulista", "bra.camp.carioca", "bra.camp.mineiro", "bra.camp.gaucho",
   "conmebol.libertadores", "conmebol.sudamericana", "fifa.cwc",
   "arg.1", "uru.1", "par.1", "chi.1", "col.1", "ecu.1", "per.1", "bol.1", "ven.1", "mex.1", "fra.1", "ksa.1", "rsa.1",
 ];

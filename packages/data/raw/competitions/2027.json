@@ -183,6 +183,349 @@
       "notes": "16 primeiros de 2026 + Novorizontino, Juventude, Vila Nova e Fortaleza (promovidos da Série B 2026)"
     },
     {
+      "id": "brasileirao-b",
+      "name": "Campeonato Brasileiro Série B",
+      "type": "league",
+      "startDate": "2027-03-20",
+      "endDate": "2027-11-28",
+      "format": {
+        "phases": [
+          {
+            "name": "Pontos corridos",
+            "type": "league",
+            "legs": 2,
+            "rounds": 38,
+            "clubs": 20
+          }
+        ],
+        "qualification": {
+          "promotion": "4 primeiros para a Série A",
+          "relegation": "4 últimos para a Série C"
+        }
+      },
+      "participants": [
+        {
+          "id": "america-mineiro",
+          "name": "América Mineiro",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "B"
+        },
+        {
+          "id": "athletic",
+          "name": "Athletic",
+          "country": "BRA",
+          "state": "MG",
+          "tier": "B"
+        },
+        {
+          "id": "atletico-goianiense",
+          "name": "Atlético Goianiense",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "B"
+        },
+        {
+          "id": "avai",
+          "name": "Avaí",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "B"
+        },
+        {
+          "id": "botafogo-sp",
+          "name": "Botafogo-SP",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "B"
+        },
+        {
+          "id": "ceara",
+          "name": "Ceará",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "B"
+        },
+        {
+          "id": "crb",
+          "name": "CRB",
+          "country": "BRA",
+          "state": "AL",
+          "tier": "B"
+        },
+        {
+          "id": "criciuma",
+          "name": "Criciúma",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "B"
+        },
+        {
+          "id": "cuiaba",
+          "name": "Cuiabá",
+          "country": "BRA",
+          "state": "MT",
+          "tier": "B"
+        },
+        {
+          "id": "goias",
+          "name": "Goiás",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "B"
+        },
+        {
+          "id": "londrina",
+          "name": "Londrina",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "B"
+        },
+        {
+          "id": "nautico",
+          "name": "Náutico",
+          "country": "BRA",
+          "state": "PE",
+          "tier": "B"
+        },
+        {
+          "id": "operario-ferroviario",
+          "name": "Operário Ferroviário",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "B"
+        },
+        {
+          "id": "ponte-preta",
+          "name": "Ponte Preta",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "B"
+        },
+        {
+          "id": "sao-bernardo",
+          "name": "São Bernardo",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "B"
+        },
+        {
+          "id": "sport",
+          "name": "Sport",
+          "country": "BRA",
+          "state": "PE",
+          "tier": "B"
+        },
+        {
+          "id": "botafogo",
+          "name": "Botafogo",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "A"
+        },
+        {
+          "id": "internacional",
+          "name": "Internacional",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "A"
+        },
+        {
+          "id": "remo",
+          "name": "Remo",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "A"
+        },
+        {
+          "id": "chapecoense",
+          "name": "Chapecoense",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "A"
+        }
+      ]
+    },
+    {
+      "id": "brasileirao-c",
+      "name": "Campeonato Brasileiro Série C",
+      "type": "league",
+      "startDate": "2027-04-04",
+      "endDate": "2027-10-24",
+      "format": {
+        "phases": [
+          {
+            "name": "Primeira fase",
+            "type": "league",
+            "legs": 1,
+            "rounds": 19,
+            "clubs": 20
+          },
+          {
+            "name": "Quartas de final",
+            "type": "knockout",
+            "legs": 2
+          },
+          {
+            "name": "Semifinal",
+            "type": "knockout",
+            "legs": 2
+          },
+          {
+            "name": "Final",
+            "type": "knockout",
+            "legs": 2
+          }
+        ],
+        "qualification": {
+          "promotion": "4 primeiros da tabela da primeira fase para a Série B (simplificado)",
+          "relegation": "sem rebaixamento na v1 (Série D ainda não existe)"
+        }
+      },
+      "participants": [
+        {
+          "id": "amazonas",
+          "name": "Amazonas",
+          "country": "BRA",
+          "state": "AM",
+          "tier": "C"
+        },
+        {
+          "id": "anapolis",
+          "name": "Anápolis",
+          "country": "BRA",
+          "state": "GO",
+          "tier": "C"
+        },
+        {
+          "id": "barra",
+          "name": "Barra",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "C"
+        },
+        {
+          "id": "botafogo-pb",
+          "name": "Botafogo-PB",
+          "country": "BRA",
+          "state": "PB",
+          "tier": "C"
+        },
+        {
+          "id": "brusque",
+          "name": "Brusque",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "C"
+        },
+        {
+          "id": "caxias",
+          "name": "Caxias",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "C"
+        },
+        {
+          "id": "confianca",
+          "name": "Confiança",
+          "country": "BRA",
+          "state": "SE",
+          "tier": "C"
+        },
+        {
+          "id": "ferroviaria",
+          "name": "Ferroviária",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "C"
+        },
+        {
+          "id": "figueirense",
+          "name": "Figueirense",
+          "country": "BRA",
+          "state": "SC",
+          "tier": "C"
+        },
+        {
+          "id": "floresta",
+          "name": "Floresta",
+          "country": "BRA",
+          "state": "CE",
+          "tier": "C"
+        },
+        {
+          "id": "guarani",
+          "name": "Guarani",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "C"
+        },
+        {
+          "id": "inter-limeira",
+          "name": "Inter de Limeira",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "C"
+        },
+        {
+          "id": "itabaiana",
+          "name": "Itabaiana",
+          "country": "BRA",
+          "state": "SE",
+          "tier": "C"
+        },
+        {
+          "id": "ituano",
+          "name": "Ituano",
+          "country": "BRA",
+          "state": "SP",
+          "tier": "C"
+        },
+        {
+          "id": "maranhao",
+          "name": "Maranhão",
+          "country": "BRA",
+          "state": "MA",
+          "tier": "C"
+        },
+        {
+          "id": "maringa",
+          "name": "Maringá",
+          "country": "BRA",
+          "state": "PR",
+          "tier": "C"
+        },
+        {
+          "id": "paysandu",
+          "name": "Paysandu",
+          "country": "BRA",
+          "state": "PA",
+          "tier": "C"
+        },
+        {
+          "id": "santa-cruz-pe",
+          "name": "Santa Cruz-PE",
+          "country": "BRA",
+          "state": "PE",
+          "tier": "C"
+        },
+        {
+          "id": "volta-redonda",
+          "name": "Volta Redonda",
+          "country": "BRA",
+          "state": "RJ",
+          "tier": "C"
+        },
+        {
+          "id": "ypiranga",
+          "name": "Ypiranga",
+          "country": "BRA",
+          "state": "RS",
+          "tier": "C"
+        }
+      ]
+    },
+    {
       "id": "copa-do-brasil",
       "name": "Copa do Brasil",
       "type": "cup",

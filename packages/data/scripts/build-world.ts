@@ -561,6 +561,8 @@ function drawGroups(clubs: EntrantRef[], count: number, seed: string): { name: s
 
 const PRIZES: Record<string, CompDef["prize"]> = {
   "brasileirao-a": { participation: 0, perWin: 0.4, champion: 10 },
+  "brasileirao-b": { participation: 0, perWin: 0.2, champion: 5 },
+  "brasileirao-c": { participation: 0, perWin: 0.1, champion: 2 },
   "copa-do-brasil": { participation: 0.5, perWin: 0.8, champion: 15 },
   libertadores: { participation: 3, perWin: 0.9, champion: 22 },
   "sul-americana": { participation: 1, perWin: 0.4, champion: 7 },
@@ -587,12 +589,12 @@ function normalizeSeason(year: number, prev?: { raw: RawComp[]; year: number }):
     };
     const parts = c.participants.map((p) => p.id);
     const kind: CompDef["kind"] =
-      c.id === "brasileirao-a" ? "national-league" : c.id === "copa-do-brasil" ? "national-cup" : ["libertadores", "sul-americana", "recopa"].includes(c.id) ? "continental" : c.id === "supercopa" ? "super" : c.id === "intercontinental" ? "world" : "state";
-    const short: Record<string, string> = { "brasileirao-a": "Brasileirão", "copa-do-brasil": "Copa do Brasil", libertadores: "Libertadores", "sul-americana": "Sul-Americana", supercopa: "Supercopa", recopa: "Recopa", intercontinental: "Intercontinental" };
+      ["brasileirao-a", "brasileirao-b", "brasileirao-c"].includes(c.id) ? "national-league" : c.id === "copa-do-brasil" ? "national-cup" : ["libertadores", "sul-americana", "recopa"].includes(c.id) ? "continental" : c.id === "supercopa" ? "super" : c.id === "intercontinental" ? "world" : "state";
+    const short: Record<string, string> = { "brasileirao-a": "Brasileirão", "brasileirao-b": "Série B", "brasileirao-c": "Série C", "copa-do-brasil": "Copa do Brasil", libertadores: "Libertadores", "sul-americana": "Sul-Americana", supercopa: "Supercopa", recopa: "Recopa", intercontinental: "Intercontinental" };
     const rawPhases = c.format?.phases ?? [];
     let phases: PhaseDef[] = [];
 
-    if (c.id === "brasileirao-a") {
+    if (c.id === "brasileirao-a" || c.id === "brasileirao-b") {
       phases = [{ type: "league", name: "Pontos corridos", clubs: parts, double: true, window: [c.startDate ?? `${year}-01-28`, c.endDate ?? `${year}-12-02`], days: [0, 3, 6] }];
     } else if (c.id === "supercopa") {
       const d = c.startDate ?? `${year}-02-01`;

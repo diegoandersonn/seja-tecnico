@@ -9,7 +9,7 @@ import { START_TODAY, avgStrength, compName, marketList, nextUserFixture, type O
 import { fmtDate } from "@seja/engine/world/dates";
 import { sortRows } from "@seja/engine/world/competition";
 import type { CompState, Fixture, WorldCareer } from "@seja/engine/world/types";
-import { WORLD, competitionsOf, serieAClubs } from "@seja/data";
+import { WORLD, brazilianLeagueClubs, competitionsOf, leagueClubs, serieAClubs } from "@seja/data";
 import MatchReport from "../MatchReport";
 import { ovrClass } from "../format";
 import CompetitionView from "./CompetitionView";
@@ -40,11 +40,11 @@ export default function CareerHome({ career, onCreate, onAction, onReady, onStar
 
 function StartScreen({ onStart, creationMode = "solo" }: { onStart: (year: 2026 | 2027, clubId: string) => Promise<void>; creationMode?: "solo" | "multiplayer" }) {
   const [year, setYear] = useState<2026 | 2027>(2026);
+  const [division, setDivision] = useState<"brasileirao-a" | "brasileirao-b" | "brasileirao-c">("brasileirao-a");
   const [club, setClub] = useState("");
-  const clubs = serieAClubs(year);
   const ranked = useMemo(
-    () => clubs.map((id) => ({ id, strength: avgStrength(squadOf(WORLD, null, id)) })).sort((a, b) => b.strength - a.strength),
-    [clubs],
+    () => leagueClubs(year, division).map((id) => ({ id, strength: avgStrength(squadOf(WORLD, null, id)) })).sort((a, b) => b.strength - a.strength),
+    [year, division],
   );
 
   return (
@@ -53,7 +53,7 @@ function StartScreen({ onStart, creationMode = "solo" }: { onStart: (year: 2026 
       <p className="muted">
             {creationMode === "multiplayer"
               ? "Escolha seu clube. Depois de criar, convide amigos para comandarem outros clubes da mesma temporada."
-              : "Assuma um clube da Série A e dispute todas as competições da temporada: estadual, Brasileirão, Copa do Brasil, Libertadores, Sul-Americana, Supercopa, Recopa e Intercontinental."}
+              : "Assuma um clube da Série A, B ou C e dispute todas as competições da temporada: estadual, Brasileirão, Copa do Brasil, Libertadores, Sul-Americana, Supercopa, Recopa e Intercontinental — com acesso e rebaixamento entre as divisões."}
       </p>
       <h4>1. Quando começar</h4>
       <div className="start-options">
@@ -67,6 +67,17 @@ function StartScreen({ onStart, creationMode = "solo" }: { onStart: (year: 2026 
         </button>
       </div>
       <h4>2. Escolha o clube</h4>
+      <div className="segmented" style={{ maxWidth: 360, marginBottom: 12, gridTemplateColumns: "repeat(3, 1fr)" }}>
+        {(
+          [
+            ["brasileirao-a", "Série A"],
+            ["brasileirao-b", "Série B"],
+            ["brasileirao-c", "Série C"],
+          ] as const
+        ).map(([id, label]) => (
+          <button key={id} className={division === id ? "active" : ""} onClick={() => { setDivision(id); setClub(""); }}>{label}</button>
+        ))}
+      </div>
       <div className="club-grid">
         {ranked.map(({ id, strength }) => {
           const meta = WORLD.clubs[id];
@@ -596,7 +607,7 @@ function Dashboard({
             <h3>Adversários e técnicos</h3>
             <table className="data">
               <tbody>
-                {serieAClubs(career.startYear)
+                {brazilianLeagueClubs(career.startYear)
                   .filter((id) => id !== career.userClubId)
                   .map((id) => (
                     <tr key={id}>
