@@ -7,11 +7,15 @@
     "packages/*",
     "apps/*"
   ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "npm run dev -w @seja/web",
     "dev:api": "npm run dev -w @seja/api",
     "build": "npm run build -w @seja/web",
     "start": "npm run start -w @seja/web",
+    "start:api": "npm run start -w @seja/api",
     "lint": "eslint",
     "typecheck": "npm run typecheck --workspaces",
     "test": "npm test --workspaces",

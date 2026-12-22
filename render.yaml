@@ -1,0 +1,18 @@
+# Blueprint do Render para a API (apps/api). Ver DEPLOY.md.
+services:
+  - type: web
+    name: seja-tecnico-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run start:api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      - key: WEB_URL
+        sync: false
