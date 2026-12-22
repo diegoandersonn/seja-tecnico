@@ -40,11 +40,23 @@ export default function CareerHome({ career, onCreate, onAction, onReady, onStar
 
 function StartScreen({ onStart, creationMode = "solo" }: { onStart: (year: 2026 | 2027, clubId: string) => Promise<void>; creationMode?: "solo" | "multiplayer" }) {
   const [year, setYear] = useState<2026 | 2027>(2026);
-  const [division, setDivision] = useState<"brasileirao-a" | "brasileirao-b" | "brasileirao-c">("brasileirao-a");
   const [club, setClub] = useState("");
-  const ranked = useMemo(
-    () => leagueClubs(year, division).map((id) => ({ id, strength: avgStrength(squadOf(WORLD, null, id)) })).sort((a, b) => b.strength - a.strength),
-    [year, division],
+  const byDivision = useMemo(
+    () =>
+      (
+        [
+          ["brasileirao-a", "Série A"],
+          ["brasileirao-b", "Série B"],
+          ["brasileirao-c", "Série C"],
+        ] as const
+      ).map(([compId, label]) => ({
+        compId,
+        label,
+        clubs: leagueClubs(year, compId)
+          .map((id) => ({ id, strength: avgStrength(squadOf(WORLD, null, id)) }))
+          .sort((a, b) => b.strength - a.strength),
+      })),
+    [year],
   );
 
   return (
@@ -67,33 +79,27 @@ function StartScreen({ onStart, creationMode = "solo" }: { onStart: (year: 2026 
         </button>
       </div>
       <h4>2. Escolha o clube</h4>
-      <div className="segmented" style={{ maxWidth: 360, marginBottom: 12, gridTemplateColumns: "repeat(3, 1fr)" }}>
-        {(
-          [
-            ["brasileirao-a", "Série A"],
-            ["brasileirao-b", "Série B"],
-            ["brasileirao-c", "Série C"],
-          ] as const
-        ).map(([id, label]) => (
-          <button key={id} className={division === id ? "active" : ""} onClick={() => { setDivision(id); setClub(""); }}>{label}</button>
-        ))}
-      </div>
-      <div className="club-grid">
-        {ranked.map(({ id, strength }) => {
-          const meta = WORLD.clubs[id];
-          return (
-            <button key={id} className={`club-card ${club === id ? "active" : ""}`} onClick={() => setClub(id)} style={{ borderTopColor: meta.colors.primary }}>
-              <div className="club-top">
-                <Crest id={id} size="small" />
-                <b>{meta.name}</b>
-                <span className="force"><span className={ovrClass(Math.round(strength))}>{strength.toFixed(1)}</span></span>
-              </div>
-              <span className="muted small">Técnico: {meta.coach ?? "—"}{meta.stadium ? ` · ${meta.stadium}` : ""}</span>
-              <span className="small" style={{ color: "var(--text-2)" }}>{competitionsOf(year, id).join(" · ")}</span>
-            </button>
-          );
-        })}
-      </div>
+      {byDivision.map(({ compId, label, clubs }) => (
+        <div key={compId}>
+          <h5 style={{ margin: "14px 0 8px" }}>{label}</h5>
+          <div className="club-grid">
+            {clubs.map(({ id, strength }) => {
+              const meta = WORLD.clubs[id];
+              return (
+                <button key={id} className={`club-card ${club === id ? "active" : ""}`} onClick={() => setClub(id)} style={{ borderTopColor: meta.colors.primary }}>
+                  <div className="club-top">
+                    <Crest id={id} size="small" />
+                    <b>{meta.name}</b>
+                    <span className="force"><span className={ovrClass(Math.round(strength))}>{strength.toFixed(1)}</span></span>
+                  </div>
+                  <span className="muted small">Técnico: {meta.coach ?? "—"}{meta.stadium ? ` · ${meta.stadium}` : ""}</span>
+                  <span className="small" style={{ color: "var(--text-2)" }}>{competitionsOf(year, id).join(" · ")}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
       <div className="controls">
         <button className="btn-primary" disabled={!club} onClick={() => void onStart(year, club)}>
           {club ? `Começar carreira no ${WORLD.clubs[club].name}` : "Escolha um clube"}

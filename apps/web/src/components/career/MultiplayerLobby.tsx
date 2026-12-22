@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { WORLD } from "@seja/data";
+import { WORLD, leagueClubs } from "@seja/data";
 import { careerApi } from "@/lib/career-api";
 import Crest from "./Crest";
 
@@ -11,6 +11,7 @@ export default function MultiplayerLobby({ careerId, onStarted }: { careerId: st
   const [clubId, setClubId] = useState("");
   const [inviteLink, setInviteLink] = useState("");
   const [message, setMessage] = useState("");
+  const [startYear, setStartYear] = useState<number | null>(null);
   const load = () =>
     careerApi
       .multiplayer(careerId)
@@ -28,6 +29,12 @@ export default function MultiplayerLobby({ careerId, onStarted }: { careerId: st
     void load();
     const timer = window.setInterval(load, 3_000);
     return () => window.clearInterval(timer);
+  }, [careerId]);
+  useEffect(() => {
+    careerApi
+      .get(careerId)
+      .then((c) => setStartYear(c.state.startYear))
+      .catch(() => undefined);
   }, [careerId]);
   const invite = async () => {
     try {
@@ -100,22 +107,37 @@ export default function MultiplayerLobby({ careerId, onStarted }: { careerId: st
       {mePending && (
         <div className="card">
           <div className="card-title"><h3>Escolha seu clube</h3><span className="muted small">Clubes já escolhidos não aparecem aqui.</span></div>
-          <div className="club-grid">
-            {info?.availableClubs.map((id) => {
-              const club = WORLD.clubs[id];
-              return (
-                <button
-                  key={id}
-                  className={`club-card ${clubId === id ? "active" : ""}`}
-                  onClick={() => setClubId(id)}
-                  style={{ borderTopColor: club?.colors.primary }}
-                >
-                  <div className="club-top"><Crest id={id} size="small" /><b>{club?.name ?? id}</b></div>
-                  <span className="muted small">{club?.state ?? club?.country}</span>
-                </button>
-              );
-            })}
-          </div>
+          {(
+            [
+              ["brasileirao-a", "Série A"],
+              ["brasileirao-b", "Série B"],
+              ["brasileirao-c", "Série C"],
+            ] as const
+          ).map(([compId, label]) => {
+            const clubs = startYear ? leagueClubs(startYear, compId).filter((id) => info?.availableClubs.includes(id)) : [];
+            if (!clubs.length) return null;
+            return (
+              <div key={compId}>
+                <h5 style={{ margin: "14px 0 8px" }}>{label}</h5>
+                <div className="club-grid">
+                  {clubs.map((id) => {
+                    const club = WORLD.clubs[id];
+                    return (
+                      <button
+                        key={id}
+                        className={`club-card ${clubId === id ? "active" : ""}`}
+                        onClick={() => setClubId(id)}
+                        style={{ borderTopColor: club?.colors.primary }}
+                      >
+                        <div className="club-top"><Crest id={id} size="small" /><b>{club?.name ?? id}</b></div>
+                        <span className="muted small">{club?.state ?? club?.country}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
           <div className="controls">
             <button className="btn-primary" disabled={!clubId} onClick={() => void chooseClub()}>
               {clubId ? `Confirmar ${WORLD.clubs[clubId]?.name ?? clubId}` : "Escolha um clube"}
