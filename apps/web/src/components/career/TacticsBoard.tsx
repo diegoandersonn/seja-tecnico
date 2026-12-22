@@ -270,8 +270,16 @@ export default function TacticsBoard({ career, onAction }: Props) {
     selSlot !== null
       ? team.players
           .filter((p) => p.id !== lineup[selSlot])
-          .sort((a, b) => Number(out.has(a.id)) - Number(out.has(b.id)) || overallAt(b, slots[selSlot]) - overallAt(a, slots[selSlot]))
+          .sort((a, b) => Number(out.has(a.id)) - Number(out.has(b.id)) || Number(b.position === slots[selSlot]) - Number(a.position === slots[selSlot]) || overallAt(b, slots[selSlot]) - overallAt(a, slots[selSlot]))
       : [];
+
+  /** Primeiro toque escolhe a vaga; tocar em outra troca os dois de lugar. */
+  const tapSlot = (i: number) => {
+    if (selSlot === null || selSlot === i) return setSelSlot(selSlot === i ? null : i);
+    const moving = lineup[selSlot];
+    if (moving) place(moving, i);
+    else setSelSlot(i);
+  };
 
   return (
     <div className="tb">
@@ -309,10 +317,10 @@ export default function TacticsBoard({ career, onAction }: Props) {
                   <div
                     key={i}
                     className="tb-slot"
-                    style={{ left: `${(b.y / 68) * 100}%`, top: `${100 - Math.min(92, (b.x / 76) * 100) - 4}%` }}
+                    style={{ left: `${(b.y / 68) * 100}%`, top: `${Math.max(9, Math.min(91, 100 - Math.min(92, (b.x / 76) * 100) - 4))}%` }}
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={() => dragId.current && place(dragId.current, i)}
-                    onClick={() => setSelSlot(selSlot === i ? null : i)}
+                    onClick={() => tapSlot(i)}
                   >
                     <span className="tb-pos">
                       {POSITION_LABEL[pos]}
@@ -324,7 +332,7 @@ export default function TacticsBoard({ career, onAction }: Props) {
               })}
             </div>
             <p className="muted small" style={{ margin: "8px 0 0" }}>
-              Arraste jogadores entre as vagas e o banco, ou clique numa vaga para ver os candidatos. Cores: verde = posição de origem · amarelo = parecida · vermelho = improvisado.
+              Toque numa vaga para ver os jogadores da posição; toque em outra vaga para trocar os dois de lugar. Cores: verde = posição de origem · amarelo = parecida · vermelho = improvisado.
             </p>
           </div>
 

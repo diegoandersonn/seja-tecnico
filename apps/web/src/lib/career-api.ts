@@ -1,4 +1,4 @@
-import type { MatchResult, SetPieceTakers, SimulationMode, Tactics } from "@seja/engine";
+import type { MatchResult, Position, SetPieceTakers, SimulationMode, Tactics } from "@seja/engine";
 import type { WorldCareer } from "@seja/engine/world/types";
 
 export interface ServerCareer {
@@ -50,7 +50,7 @@ export const careerApi = {
   live: (id: string) =>
     request<{
       id: string; state: "lobby" | "live" | "paused" | "finished"; step: number; snapshot: MatchResult; pausedByUserId: string | null; canResume: boolean;
-      manager: { tactics: Tactics; players: { id: string; name: string; onPitch: boolean; available: boolean; energy: number }[] };
+      manager: { tactics: Tactics; subsUsed: number; players: { id: string; name: string; position: Position; slot: Position; onPitch: boolean; available: boolean; energy: number; ovr: number }[] };
       presence: Record<string, { lastSeenAt: string; disconnectedAt?: string }>;
     }>(`/live/${id}`),
   pollLive: (id: string, from: number, minutes = 1) =>

@@ -99,6 +99,23 @@ export default function LineupBoard({ team, tactics, lineup, onChange, out = new
     setPick(pick && "bench" in pick && pick.bench === id ? null : { bench: id });
   };
 
+  const picked = pick && "slot" in pick ? pick.slot : null;
+  const candidates =
+    picked === null
+      ? []
+      : team.players
+          .filter((p) => p.id !== lineup[picked] && !out.has(p.id))
+          .sort((a, b) => Number(b.position === slots[picked]) - Number(a.position === slots[picked]) || overallAt(b, slots[picked]) - overallAt(a, slots[picked]));
+  const choose = (id: string) => {
+    if (picked === null) return;
+    const next = [...lineup];
+    const from = next.indexOf(id);
+    if (from >= 0) next[from] = next[picked];
+    next[picked] = id;
+    setLineup(next);
+    setPick(null);
+  };
+
   const problems = lineup.filter((id) => out.has(id)).map((id) => byId.get(id)?.name);
   const tired = condition ? lineup.filter((id) => !out.has(id) && cond(id) < 72).map((id) => byId.get(id)?.name) : [];
 
@@ -137,6 +154,24 @@ export default function LineupBoard({ team, tactics, lineup, onChange, out = new
               );
             })}
           </div>
+          {picked !== null && (
+            <div className="pm-cands">
+              <div className="card-title">
+                <h4>Jogadores para {POSITION_LABEL[slots[picked]]}</h4>
+                <button className="btn-link small" onClick={() => setPick(null)}>fechar</button>
+              </div>
+              <div className="tb-cands">
+                {candidates.map((p) => (
+                  <button key={p.id} className="tb-cand" onClick={() => choose(p.id)}>
+                    <span className={ovrClass(overallAt(p, slots[picked]))}>{overallAt(p, slots[picked])}</span>
+                    <span className="tb-cand-name">{p.name}</span>
+                    <span className="muted small">{POSITION_LABEL[p.position]}{condition ? ` · ${cond(p.id)}%` : ""}</span>
+                    <span className="muted small">{lineup.includes(p.id) ? "titular" : "banco"}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           {(problems.length > 0 || tired.length > 0) && (
             <div className="pm-warnings">
               {problems.length > 0 && <span className="tag red">🚑 indisponível: {problems.join(", ")} (será substituído)</span>}

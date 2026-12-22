@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import type { MatchResult } from "@seja/engine";
 import { careerApi } from "@/lib/career-api";
 import MatchReport from "../MatchReport";
+import SubPicker from "../SubPicker";
 
 export default function MultiplayerLiveMatch({ liveId, onFinished }: { liveId: string; onFinished: (result: MatchResult) => void }) {
   const [live, setLive] = useState<Awaited<ReturnType<typeof careerApi.live>> | null>(null);
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
   useEffect(() => {
     let active = true;
     let plays = 0;
@@ -34,8 +36,14 @@ export default function MultiplayerLiveMatch({ liveId, onFinished }: { liveId: s
   if (error) return <div className="card"><p className="error">{error}</p></div>;
   if (!live) return <div className="card"><p className="muted">Conectando à partida…</p></div>;
   const result = live.snapshot;
-  const starters = live.manager.players.filter((player) => player.onPitch);
-  const reserves = live.manager.players.filter((player) => !player.onPitch && player.available);
+  const toSubPlayer = (player: (typeof live.manager.players)[number]) => ({ ...player, ovr: () => player.ovr });
+  const starters = live.manager.players.filter((player) => player.onPitch).map(toSubPlayer);
+  const reserves = live.manager.players.filter((player) => !player.onPitch && player.available).map(toSubPlayer);
+  const substitute = (outId: string, inId: string) =>
+    void careerApi
+      .liveSubstitute(liveId, outId, inId)
+      .then(() => setMessage("Substituição feita"))
+      .catch((reason: unknown) => setMessage(reason instanceof Error ? reason.message : "Não foi possível substituir"));
   return (
     <div>
       <div className="card controls">
@@ -50,11 +58,8 @@ export default function MultiplayerLiveMatch({ liveId, onFinished }: { liveId: s
           <span className="muted small">Tática</span>
           <button className="btn-secondary" onClick={() => void careerApi.liveTactics(liveId, { mentality: Math.max(-2, live.manager.tactics.mentality - 1) as -2 | -1 | 0 | 1 | 2 })}>Mais defensivo</button>
           <button className="btn-secondary" onClick={() => void careerApi.liveTactics(liveId, { mentality: Math.min(2, live.manager.tactics.mentality + 1) as -2 | -1 | 0 | 1 | 2 })}>Mais ofensivo</button>
-          {starters.slice(0, 1).map((out) => reserves.slice(0, 1).map((inn) => (
-            <button key={`${out.id}-${inn.id}`} className="btn-secondary" onClick={() => void careerApi.liveSubstitute(liveId, out.id, inn.id)}>
-              Substituir {out.name} por {inn.name}
-            </button>
-          )))}
+          {message && <span className="muted small">{message}</span>}
+          <SubPicker onField={starters} bench={reserves} disabled={live.manager.subsUsed >= 5} onSub={substitute} />
         </div>
       )}
       <MatchReport result={result} summary />

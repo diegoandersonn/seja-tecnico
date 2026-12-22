@@ -1,6 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
-import { DetailedMatch, type MatchOptions, type MatchResult, type MatchSetup, type Side, type Tactics } from "@seja/engine";
+import { DetailedMatch, overall, type MatchOptions, type MatchResult, type MatchSetup, type Side, type Tactics } from "@seja/engine";
 import { subOptions } from "@seja/engine/state";
 import { prepareMatch, recordResult } from "@seja/engine/world/career";
 import { WORLD } from "@seja/data";
@@ -47,6 +47,7 @@ function managerView(engine: DetailedMatch, side: Side) {
       onPitch: player.onPitch,
       available: bench.has(player.player.id),
       energy: Math.round(player.energy),
+      ovr: overall(player.player),
       rating: Math.round(player.rating * 10) / 10,
     })),
   };

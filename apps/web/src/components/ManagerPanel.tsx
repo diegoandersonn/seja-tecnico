@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { subOptions } from "@seja/engine/state";
-import { MENTALITY_LABEL, POSITION_LABEL, overallAt, type DetailedMatch, type Side, type Tactics } from "@seja/engine";
+import { MENTALITY_LABEL, overallAt, type DetailedMatch, type Side, type Tactics } from "@seja/engine";
+import SubPicker from "./SubPicker";
 
 const STYLES: Record<string, string> = {
   balanced: "Equilibrado",
@@ -16,8 +17,6 @@ const STYLES: Record<string, string> = {
 export default function ManagerPanel({ engine, minute }: { engine: DetailedMatch; minute: number }) {
   const sides = (["home", "away"] as const).filter((s) => engine.options.manual?.[s]);
   const [side, setSide] = useState<Side>(sides[0] ?? "home");
-  const [outId, setOutId] = useState("");
-  const [inId, setInId] = useState("");
   const [msg, setMsg] = useState("");
   const [, force] = useState(0);
 
@@ -32,14 +31,18 @@ export default function ManagerPanel({ engine, minute }: { engine: DetailedMatch
     force((n) => n + 1);
   };
 
-  const sub = () => {
+  const sub = (outId: string, inId: string) => {
     const err = engine.userSubstitute(side, outId, inId);
     setMsg(err ?? "Substituição feita");
-    if (!err) {
-      setOutId("");
-      setInId("");
-    }
   };
+  const toSubPlayer = (p: (typeof onField)[number]) => ({
+    id: p.player.id,
+    name: p.player.name,
+    position: p.player.position,
+    slot: p.slot,
+    energy: p.energy,
+    ovr: (slot: typeof p.slot) => overallAt(p.player, slot),
+  });
 
   return (
     <div className="card manager">
@@ -90,31 +93,8 @@ export default function ManagerPanel({ engine, minute }: { engine: DetailedMatch
           </select>
         </label>
       </div>
-      <div className="manager-sub">
-        <select value={outId} onChange={(e) => setOutId(e.target.value)}>
-          <option value="">Sai…</option>
-          {onField.map((p) => (
-            <option key={p.player.id} value={p.player.id}>
-              {POSITION_LABEL[p.slot]} {p.player.name} · {Math.round(p.energy)}% · nota {p.rating.toFixed(1)}
-            </option>
-          ))}
-        </select>
-        <select value={inId} onChange={(e) => setInId(e.target.value)}>
-          <option value="">Entra…</option>
-          {benchPlayers.map((p) => {
-            const slot = onField.find((x) => x.player.id === outId)?.slot ?? p.player.position;
-            return (
-              <option key={p.player.id} value={p.player.id}>
-                {POSITION_LABEL[p.player.position]} {p.player.name} · OVR {overallAt(p.player, slot)}
-              </option>
-            );
-          })}
-        </select>
-        <button className="btn-primary" disabled={!outId || !inId || t.subsUsed >= 5} onClick={sub}>
-          🔁 Substituir
-        </button>
-        {msg && <span className="muted small">{msg}</span>}
-      </div>
+      <SubPicker key={side} onField={onField.map(toSubPlayer)} bench={benchPlayers.map(toSubPlayer)} disabled={t.subsUsed >= 5} onSub={sub} />
+      {msg && <span className="muted small">{msg}</span>}
       <p className="muted small">As mudanças valem a partir do próximo lance simulado.</p>
     </div>
   );

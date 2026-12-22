@@ -665,6 +665,31 @@ details summary { cursor: pointer; color: var(--text-2); font-weight: 600; margi
 .toast-error { color: #fee2e2; background: #7f1d1d; border: 1px solid #ef4444; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .tb-tabs { margin-bottom: 12px; }
+.pm-cands { margin-top: 12px; }
+.sub-picker { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.sub-field { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 640px) {
+  .tb-grid, .pm-grid { grid-template-columns: minmax(0, 1fr); }
+  .tb-pitch-card, .pm-pitch-card { padding: 8px; }
+  .tb-pitch, .pm-pitch { width: 100%; aspect-ratio: 68 / 104; max-height: none; }
+  .tb-card { width: 58px; padding: 3px 2px 4px; gap: 1px; border-radius: 8px; }
+  .tb-card:hover { transform: none; }
+  .tb-card.tb-empty { height: 58px; }
+  .tb-shirt { width: 24px; height: 24px; font-size: 11px; }
+  .tb-name { max-width: 54px; font-size: 10px; }
+  .tb-meta, .tb-meta .ovr { font-size: 10px; }
+  .tb-meta .ovr, .pm-tags .ovr { min-width: 22px; height: 15px; }
+  .tb-cond { width: 40px; height: 3px; }
+  .tb-pos { max-width: 62px; overflow: hidden; text-overflow: ellipsis; font-size: 8.5px; }
+  .pm-player { width: 64px; padding: 2px; gap: 1px; }
+  .pm-player:hover { transform: translate(-50%, -50%); }
+  .pm-shirt { width: 28px; height: 28px; font-size: 12px; }
+  .pm-name { max-width: 62px; font-size: 10px; }
+  .pm-pos { font-size: 8.5px; padding: 0 2px; }
+  .pm-tags .ovr { font-size: 10px; }
+  .pm-energy { width: 30px; height: 3px; }
+  .tb-cand { grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 6px; }
+}
 .tb-tabs button { padding: 7px 10px; font-size: 13px; }
 .tb-styles { display: grid; gap: 8px; }
 .tb-style { display: grid; grid-template-columns: 36px 1fr; grid-template-rows: auto auto; column-gap: 10px; text-align: left; padding: 10px 12px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border); }
