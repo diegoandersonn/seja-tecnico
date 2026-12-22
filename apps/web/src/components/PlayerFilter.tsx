@@ -49,6 +49,18 @@ const strip = (s: string) =>
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 
+/** Cache dos valores derivados do jogador (overall, valor e nome sem acento):
+ *  os objetos do estado são imutáveis entre renders, então não precisa recalcular a cada tecla. */
+const derivedCache = new WeakMap<Player, { ovr: number; value: number; name: string }>();
+function derived(p: Player) {
+  let d = derivedCache.get(p);
+  if (!d) {
+    d = { ovr: overall(p), value: playerValue(p), name: strip(p.name) };
+    derivedCache.set(p, d);
+  }
+  return d;
+}
+
 /** Filtra e ordena uma lista de itens que contêm um jogador. Valores extras (preço, condição) via `get`. */
 export function usePlayerFilter<T>(
   items: T[],
@@ -64,7 +76,7 @@ export function usePlayerFilter<T>(
     const [ageMin, ageMax, vMin, vMax, oMin, n, pMin] = [num(f.ageMin), num(f.ageMax), num(f.valueMin), num(f.valueMax), num(f.ovrMin), num(f.number), num(f.potMin)];
     const out = items.filter((it) => {
       const p = player(it);
-      if (q && !strip(p.name).includes(q)) return false;
+      if (q && !derived(p).name.includes(q)) return false;
       if (f.position) {
         const isLine = ["GK", "DEF", "MID", "ATT"].includes(f.position);
         if (isLine ? LINE_OF[p.position] !== f.position : p.position !== f.position) return false;
@@ -73,11 +85,11 @@ export function usePlayerFilter<T>(
       const age = p.age ?? 0;
       if (ageMin !== undefined && age < ageMin) return false;
       if (ageMax !== undefined && age > ageMax) return false;
-      const value = get.price ? get.price(it) : playerValue(p);
+      const value = get.price ? get.price(it) : derived(p).value;
       if (vMin !== undefined && value < vMin) return false;
       if (vMax !== undefined && value > vMax) return false;
-      if (oMin !== undefined && overall(p) < oMin) return false;
-      if (pMin !== undefined && Math.max(overall(p), p.potential ?? 0) < pMin) return false;
+      if (oMin !== undefined && derived(p).ovr < oMin) return false;
+      if (pMin !== undefined && Math.max(derived(p).ovr, p.potential ?? 0) < pMin) return false;
       return true;
     });
     const key = (it: T): number | string => {
@@ -86,33 +98,33 @@ export function usePlayerFilter<T>(
         case "number":
           return p.number;
         case "name":
-          return strip(p.name);
+          return derived(p).name;
         case "position":
           return POS_ORDER.indexOf(p.position);
         case "age":
           return p.age ?? 0;
         case "value":
-          return playerValue(p);
+          return derived(p).value;
         case "price":
-          return get.price ? get.price(it) : playerValue(p);
+          return get.price ? get.price(it) : derived(p).value;
         case "condition":
           return get.condition ? get.condition(it) : 100;
         case "potential":
-          return Math.max(overall(p), p.potential ?? 0);
+          return Math.max(derived(p).ovr, p.potential ?? 0);
         case "bargain": {
           // custo-benefício: overall acima de 60 por milhão gasto
-          const price = get.price ? get.price(it) : playerValue(p);
-          return (overall(p) - 60) / Math.max(0.3, price);
+          const price = get.price ? get.price(it) : derived(p).value;
+          return (derived(p).ovr - 60) / Math.max(0.3, price);
         }
         default:
-          return overall(p);
+          return derived(p).ovr;
       }
     };
     const sign = f.dir === "asc" ? 1 : -1;
     return out.sort((a, b) => {
       const ka = key(a);
       const kb = key(b);
-      return (ka < kb ? -1 : ka > kb ? 1 : 0) * sign || overall(player(b)) - overall(player(a));
+      return (ka < kb ? -1 : ka > kb ? 1 : 0) * sign || derived(player(b)).ovr - derived(player(a)).ovr;
     });
   }, [items, player, get, f]);
 
