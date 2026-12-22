@@ -60,6 +60,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const careerApi = {
   list: () => request<{ careers: CareerListItem[] }>("/careers"),
   get: (id: string) => request<ServerCareer>(`/careers/${id}`),
+  /** undefined quando nada mudou desde `version` */
+  changes: (id: string, version: number) => request<ServerCareer | undefined>(`/careers/${id}?since=${version}`),
   create: (startYear: 2026 | 2027, clubId: string | undefined, multiplayer = false) => request<ServerCareer>("/careers", { method: "POST", body: JSON.stringify({ startYear, clubId, multiplayer }) }),
   remove: (id: string) => request<void>(`/careers/${id}`, { method: "DELETE" }),
   multiplayer: (id: string) =>

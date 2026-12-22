@@ -3,7 +3,7 @@ import { Hono } from "hono";
 import { auth } from "./auth";
 import { applyAction, type Action } from "./game/actions";
 import { finishLive, getLive, heartbeatLive, liveSubstitute, liveTactics, pauseLive, pollLive, resumeLive, startLive } from "./game/live";
-import { careerView, createCareer, deleteCareer, loadCareer, saveCareer, withCareerLock } from "./game/store";
+import { careerHead, careerView, createCareer, deleteCareer, loadCareer, saveCareer, withCareerLock } from "./game/store";
 import { listCareers } from "./game/summary";
 import { GameError } from "./game/validate";
 import { assertAdminCanAdvance, createInvite, inviteInfo, joinInvite, multiplayerInfo, removeLobbyMember, selectLobbyClub, setReady, startMultiplayerCareer } from "./game/multiplayer";
@@ -36,8 +36,10 @@ gameRoutes.post("/careers", async (c) => {
 });
 
 gameRoutes.get("/careers/:id", async (c) => {
-  const row = await loadCareer(c.get("user").id, idSchema.parse(c.req.param("id")));
-  return c.json(careerView(row));
+  const id = idSchema.parse(c.req.param("id"));
+  const since = Number(c.req.query("since"));
+  if (since && (await careerHead(c.get("user").id, id)).version === since) return c.body(null, 204);
+  return c.json(careerView(await loadCareer(c.get("user").id, id)));
 });
 
 gameRoutes.delete("/careers/:id", async (c) => {

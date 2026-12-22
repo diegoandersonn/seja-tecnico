@@ -156,10 +156,10 @@ export default function App() {
   // sem precisar atualizar manualmente o navegador.
   useEffect(() => {
     if (!career?.id || !career.state.multiplayer?.started) return;
-    const refresh = () => careerApi.get(career.id).then(setCareer).catch(() => undefined);
-    const timer = window.setInterval(refresh, 2_000);
+    const refresh = () => careerApi.changes(career.id, career.version).then((next) => next && setCareer(next)).catch(() => undefined);
+    const timer = window.setInterval(refresh, 3_000);
     return () => window.clearInterval(timer);
-  }, [career?.id, career?.state.multiplayer?.started]);
+  }, [career?.id, career?.version, career?.state.multiplayer?.started]);
 
   const createCareer = async (year: 2026 | 2027, clubId: string, mode = creationMode) => {
     const multiplayer = mode === "multiplayer";

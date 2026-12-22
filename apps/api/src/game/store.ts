@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import type { WorldCareer } from "@seja/engine/world/types";
 import { createWorldCareer, managerState } from "@seja/engine/world/career";
@@ -66,25 +66,51 @@ export async function createCareer(userId: string, startYear: number, clubId: st
   return { id, version: 1, state, ownerId: userId, clubId: memberClubId, role: "owner" };
 }
 
-export async function loadCareer(userId: string, id: string): Promise<CareerRow> {
+/**
+ * O estado pesa centenas de KB e é a maior parte do tráfego do banco: fica em memória
+ * e só é lido de novo quando a versão muda. Quem usa recebe sempre uma cópia.
+ */
+const stateCache = new Map<string, { version: number; state: WorldCareer }>();
+function remember(id: string, version: number, state: WorldCareer) {
+  stateCache.delete(id);
+  stateCache.set(id, { version, state: structuredClone(state) });
+  if (stateCache.size > 20) stateCache.delete(stateCache.keys().next().value!);
+}
+
+/** Versão atual e papel do membro, sem trazer o estado. */
+export async function careerHead(userId: string, id: string) {
   const [row] = await db
-    .select({ id: career.id, version: career.version, state: career.state, ownerId: career.userId, clubId: careerMember.clubId, role: careerMember.role })
+    .select({ id: career.id, version: career.version, ownerId: career.userId, clubId: careerMember.clubId, role: careerMember.role })
     .from(career)
     .innerJoin(careerMember, eq(careerMember.careerId, career.id))
     .where(and(eq(career.id, id), eq(careerMember.userId, userId)));
   if (!row) throw new GameError("Carreira não encontrada");
-  return { id: row.id, version: row.version, state: row.state as WorldCareer, ownerId: row.ownerId, clubId: row.clubId, role: row.role as "owner" | "member" };
+  return { ...row, role: row.role as "owner" | "member" };
+}
+
+export async function loadCareer(userId: string, id: string): Promise<CareerRow> {
+  const head = await careerHead(userId, id);
+  const cached = stateCache.get(id);
+  if (cached?.version === head.version) return { ...head, state: structuredClone(cached.state) };
+  const [row] = await db.select({ version: career.version, state: career.state }).from(career).where(eq(career.id, id));
+  if (!row) throw new GameError("Carreira não encontrada");
+  const state = row.state as WorldCareer;
+  remember(id, row.version, state);
+  return { ...head, version: row.version, state };
 }
 
 export async function saveCareer(userId: string, row: CareerRow) {
-  const version = row.version + 1;
-  await db
+  const [saved] = await db
     .update(career)
-    .set({ state: row.state, version, year: row.state.year, date: row.state.date, clubId: row.state.userClubId })
-    .where(eq(career.id, row.id));
-  row.version = version;
+    .set({ state: row.state, version: sql`${career.version} + 1`, year: row.state.year, date: row.state.date, clubId: row.state.userClubId })
+    .where(eq(career.id, row.id))
+    .returning({ version: career.version });
+  if (!saved) return;
+  row.version = saved.version;
+  remember(row.id, row.version, row.state);
 }
 
 export async function deleteCareer(userId: string, id: string) {
   await db.delete(career).where(and(eq(career.id, id), eq(career.userId, userId)));
+  stateCache.delete(id);
 }
