@@ -89,7 +89,7 @@ export default function MultiplayerLobby({ careerId, onStarted }: { careerId: st
             <tbody>
               {info.members.map((member) => (
                 <tr key={member.userId}>
-                  <td>{member.name}</td>
+                  <td><span className={`presence-dot${member.online ? " on" : ""}`} title={member.online ? "Online" : "Offline"} />{member.name}</td>
                   <td>
                     {member.clubId.startsWith("__pending__") ? (
                       <span className="muted">Aguardando escolha</span>

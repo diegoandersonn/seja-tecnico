@@ -123,6 +123,9 @@ input[type="color"] { width: 40px; height: 30px; padding: 2px; border: 1px solid
 .sb-mp-row .tag { flex: none; padding: 2px 6px; font-size: 10px; }
 .sb-mp-invite { display: flex; flex-direction: column; gap: 4px; }
 .sb-mp-invite input { width: 100%; font-size: 11px; }
+.sb-mp-remove { flex: none; color: #fca5a5; }
+.presence-dot { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #64748b; vertical-align: 1px; }
+.presence-dot.on { background: #34d399; }
 .segmented { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
 .segmented button { background: none; border: 0; padding: 6px 4px; border-radius: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
 .segmented button.active { background: var(--card-3); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }

@@ -39,6 +39,8 @@ export const careerMember = pgTable(
     clubId: text("club_id").notNull(),
     role: text("role").notNull().default("member"),
     readyFixtureId: text("ready_fixture_id"),
+    /** Último heartbeat (polling do painel/lobby): vazio/sem sinal = offline. */
+    lastSeenAt: timestamp("last_seen_at"),
     joinedAt: timestamp("joined_at").defaultNow().notNull(),
   },
   (t) => [primaryKey({ columns: [t.careerId, t.userId] }), uniqueIndex("career_member_club_unique").on(t.careerId, t.clubId), index("career_member_user_idx").on(t.userId)],

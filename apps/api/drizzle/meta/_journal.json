@@ -29,6 +29,13 @@
       "when": 1797958912933,
       "tag": "0003_persist_live_matches",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797972449138,
+      "tag": "0004_clear_starhawk",
+      "breakpoints": true
     }
   ]
 }

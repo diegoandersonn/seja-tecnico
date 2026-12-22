@@ -16,6 +16,15 @@ export default function MultiplayerPanel({ careerId, owner }: { careerId: string
     const timer = window.setInterval(load, 10_000);
     return () => window.clearInterval(timer);
   }, [careerId]);
+  const remove = async (memberId: string, name: string) => {
+    try {
+      await careerApi.removeLobbyMember(careerId, memberId);
+      setMessage(`${name} removido da carreira.`);
+      await load();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Não foi possível remover o participante");
+    }
+  };
   const invite = async () => {
     try {
       const { token } = await careerApi.createInvite(careerId);
@@ -44,7 +53,16 @@ export default function MultiplayerPanel({ careerId, owner }: { careerId: string
                   <b>{WORLD.clubs[member.clubId]?.name ?? member.clubId}</b>
                   <span>{member.name}</span>
                 </div>
-                <span className={`tag ${member.readyFixtureId ? "green" : ""}`}>{member.readyFixtureId ? "Pronto" : "Ajustando"}</span>
+                <span className={`tag ${member.online && member.readyFixtureId ? "green" : ""}`}>{!member.online ? "Offline" : member.readyFixtureId ? "Pronto" : "Ajustando"}</span>
+                {owner && member.userId !== info.ownerId && (
+                  <button
+                    className="btn-link small sb-mp-remove"
+                    title={`Remover ${member.name} da carreira`}
+                    onClick={() => confirm(`Remover ${member.name} da carreira? Ele perde o acesso e o clube volta para a IA.`) && void remove(member.userId, member.name)}
+                  >
+                    ✕
+                  </button>
+                )}
               </div>
             ))}
           </div>

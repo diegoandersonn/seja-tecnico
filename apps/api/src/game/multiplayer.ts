@@ -10,10 +10,18 @@ import { managerState } from "@seja/engine/world/career";
 const tokenHash = (token: string) => createHash("sha256").update(token).digest("hex");
 const isPendingClub = (clubId: string) => clubId.startsWith("__pending__");
 
+/** Online = heartbeat recente (polling do painel/lobby atualiza lastSeenAt a cada chamada). */
+const ONLINE_WINDOW_MS = 30_000;
+
 export async function multiplayerInfo(userId: string, careerId: string) {
   const row = await loadCareer(userId, careerId);
+  const now = new Date();
+  await db
+    .update(careerMember)
+    .set({ lastSeenAt: now })
+    .where(and(eq(careerMember.careerId, careerId), eq(careerMember.userId, userId)));
   const members = await db
-    .select({ userId: careerMember.userId, clubId: careerMember.clubId, role: careerMember.role, readyFixtureId: careerMember.readyFixtureId, name: user.name })
+    .select({ userId: careerMember.userId, clubId: careerMember.clubId, role: careerMember.role, readyFixtureId: careerMember.readyFixtureId, lastSeenAt: careerMember.lastSeenAt, name: user.name })
     .from(careerMember)
     .innerJoin(user, eq(user.id, careerMember.userId))
     .where(eq(careerMember.careerId, careerId));
@@ -23,7 +31,10 @@ export async function multiplayerInfo(userId: string, careerId: string) {
     clubId: row.clubId,
     role: row.role,
     lobby: row.state.multiplayer,
-    members,
+    members: members.map((member) => ({
+      ...member,
+      online: member.lastSeenAt !== null && now.getTime() - new Date(member.lastSeenAt).getTime() < ONLINE_WINDOW_MS,
+    })),
     availableClubs: brazilianLeagueClubs(row.state.startYear).filter((clubId) => !taken.has(clubId)),
   };
 }
@@ -71,7 +82,6 @@ export async function selectLobbyClub(userId: string, careerId: string, clubId: 
 export async function removeLobbyMember(ownerId: string, careerId: string, memberId: string) {
   const row = await loadCareer(ownerId, careerId);
   if (row.role !== "owner") throw new GameError("Somente o administrador pode remover participantes");
-  if (!row.state.multiplayer || row.state.multiplayer.started) throw new GameError("Participantes só podem ser removidos no lobby");
   if (memberId === ownerId) throw new GameError("O administrador não pode remover a si mesmo");
   const [member] = await db
     .select({ clubId: careerMember.clubId })
@@ -142,10 +152,18 @@ export async function assertAdminCanAdvance(userId: string, row: CareerRow) {
   if (waiting.length) {
     throw new GameError(`Aguarde a finalização da partida de ${waiting.map((member) => member.name).join(", ")} antes de avançar.`);
   }
-  const next = row.state.fixtures.filter((fixture) => !fixture.s).sort((a, b) => a.date.localeCompare(b.date))[0];
-  if (!next) return;
-  const required = membersWithNames.filter((member) => member.clubId === next.home || member.clubId === next.away);
-  if (required.length > 1 && required.some((member) => member.readyFixtureId !== next.id)) {
-    throw new GameError("Aguarde todos os técnicos envolvidos confirmarem que estão prontos");
+  // Todos os técnicos com próximo jogo entre humanos precisam estar prontos
+  // para o seu próprio jogo antes de o administrador avançar o calendário.
+  const pending = row.state.fixtures.filter((fixture) => !fixture.s).sort((a, b) => a.date.localeCompare(b.date));
+  const humanClubs = new Set(membersWithNames.map((member) => member.clubId));
+  const notReady: string[] = [];
+  for (const member of membersWithNames) {
+    const mine = pending.find((fixture) => fixture.home === member.clubId || fixture.away === member.clubId);
+    if (!mine) continue;
+    const bothHuman = humanClubs.has(mine.home) && humanClubs.has(mine.away);
+    if (bothHuman && member.readyFixtureId !== mine.id) notReady.push(member.name);
+  }
+  if (notReady.length) {
+    throw new GameError(`Aguarde ${notReady.join(", ")} confirmar que está pronto para a próxima partida.`);
   }
 }
