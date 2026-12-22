@@ -25,6 +25,14 @@ export function careerView(row: CareerRow): CareerRow {
   state.tacticSets = manager.tacticSets;
   state.activeSet = manager.activeSet;
   state.matchPlan = manager.matchPlan;
+  // a notícia de boas-vindas nasce com o clube provisório do lobby
+  if (state.multiplayer) {
+    const club = WORLD.clubs[row.clubId]?.name;
+    state.news = state.news.flatMap((item) => {
+      if (!item.text.startsWith("Você assumiu o comando do ")) return [item];
+      return club ? [{ ...item, text: `Você assumiu o comando do ${club} para a temporada ${state.startYear}.` }] : [];
+    });
+  }
   return { ...row, state };
 }
 

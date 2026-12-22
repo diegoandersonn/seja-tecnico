@@ -76,6 +76,10 @@ export default function App() {
   const routeCareerId = careerRoute?.[1];
   const routeLobby = careerRoute?.[2] === "lobby";
   const [tab, setTab] = usePersisted<Tab>("tab3", () => "career");
+  // um link de carreira abre na carreira, não na última aba usada
+  useEffect(() => {
+    if (window.location.pathname.startsWith("/carreiras")) setTab("career");
+  }, [setTab]);
   const [mode, setMode] = usePersisted<SimulationMode>("mode", () => "detailed");
   const [setups, setSetups] = usePersisted<MatchSetup[]>("setups", initialSetups);
   const [career, setCareer] = useState<ServerCareer | null>(null);
