@@ -279,7 +279,7 @@ function PlayersTable({ team }: { team: TeamMatchReport }) {
   return (
     <div className="table-wrap">
       <h4>{team.name}</h4>
-      <table className="data">
+      <table className="data player-stats">
         <thead>
           <tr>
             <th>Pos</th>

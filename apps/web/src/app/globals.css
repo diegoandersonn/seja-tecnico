@@ -780,4 +780,48 @@ details summary { cursor: pointer; color: var(--text-2); font-weight: 600; margi
   .cal-team { white-space: normal; }
 
   .tie { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; padding: 8px; }
+
+  .sidebar { gap: 4px; }
+  .brand span { display: none; }
+  .nav-item { gap: 6px; padding: 6px 8px; font-size: 13px; }
+  .sb-mp-list { flex-direction: row; flex-wrap: wrap; max-height: none; }
+  .sb-mp-row { flex: 1 1 190px; }
+  .up-row .opp span { white-space: normal; }
+
+  .tb .data td { white-space: normal; }
+  .tb .data select { width: 100%; max-width: 160px; }
+
+  .lobby-table th:nth-child(3), .lobby-table td:nth-child(3) { display: none; }
+  .lobby-table td { white-space: normal; overflow-wrap: anywhere; }
+
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .strength { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .player-stats th:nth-child(n+8), .player-stats td:nth-child(n+8) { display: none; }
+  .player-stats td:nth-child(2) { white-space: normal; }
+
+  .pm-versus { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
+  .pm-team { min-width: 0; }
+  .pm-team b { font-size: 15px; }
+  .pm-team .crest.lg { width: 56px; height: 56px; }
+  .pm-vs { font-size: 24px; }
+  .fr-select { width: 100%; min-width: 0; font-size: 13px; }
+
+  .live-roster { grid-template-columns: minmax(0, 1fr); }
+
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .sidebar-multiplayer { min-width: 0; }
+  .sb-mp-list { min-width: 0; }
+
+  .match-screen-bar { position: static; gap: 8px; padding: 10px; }
+  .match-screen-bar .msb-info { order: -1; flex: 1 0 100%; flex-wrap: wrap; justify-content: center; gap: 6px; text-align: center; }
+  .match-screen-bar > button { flex: 1 1 0; }
+
+  .report > :not(.scoreboard-wrap) { margin-left: 10px; margin-right: 10px; }
+  .scoreboard { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); padding: 16px 8px 6px; gap: 6px; }
+  .score { font-size: 40px; }
+  .score .small, .score div { font-size: 10px; letter-spacing: 0; }
+  .strength-row { padding: 8px 10px; }
+}
+@media (max-width: 400px) {
+  .squad-table th:nth-child(10), .squad-table td:nth-child(10) { display: none; }
 }
