@@ -498,6 +498,7 @@ select.warn { border-color: var(--danger); color: #fca5a5; }
 .competition-logo.fallback { text-align: center; line-height: 1; font-size: 16px; }
 .competition-logo.fallback.xs { font-size: 11px; }
 .competition-logo.fallback.lg { font-size: 28px; }
+.country-flag { display: inline-block; width: 22px; height: auto; border-radius: 2px; vertical-align: middle; }
 .competition-title { display: flex; align-items: center; gap: 8px; }
 .cal-chip .crest { flex: none; width: 30px; height: 30px; font-size: 9px; border-width: 1px; }
 .cal-team { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }

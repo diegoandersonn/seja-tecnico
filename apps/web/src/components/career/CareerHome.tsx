@@ -18,6 +18,7 @@ import TacticsBoard from "./TacticsBoard";
 import CalendarView from "./CalendarView";
 import CareerHistory from "./CareerHistory";
 import Crest from "./Crest";
+import CompetitionLogo from "./CompetitionLogo";
 import { EMPTY_FILTER, PlayerFilterBar, SortTh, usePlayerFilter, type PlayerFilterState } from "../PlayerFilter";
 import PlayerDetail from "./PlayerDetail";
 import type { CareerAction, PreparedMatch } from "@/lib/career-api";
@@ -58,23 +59,27 @@ function StartScreen({
   const [year, setYear] = useState<2026 | 2027>(2026);
   const [club, setClub] = useState("");
   const [search, setSearch] = useState("");
-  const byDivision = useMemo(
+  /** Divisão em foco em cada país com mais de uma (hoje só o Brasil); evita listar Série A/B/C juntas. */
+  const [division, setDivision] = useState<Record<string, string>>({});
+  const byCountry = useMemo(
     () =>
       (
         [
-          ["brasileirao-a", "Série A"],
-          ["brasileirao-b", "Série B"],
-          ["brasileirao-c", "Série C"],
-          ["premier-league", "Premier League"],
-          ["laliga", "LaLiga"],
-          ["liga-portugal", "Liga Portugal"],
+          { country: "Brasil", flag: "br", divisions: [["brasileirao-a", "Série A"], ["brasileirao-b", "Série B"], ["brasileirao-c", "Série C"]] },
+          { country: "Inglaterra", flag: "gb-eng", divisions: [["premier-league", "Premier League"]] },
+          { country: "Espanha", flag: "es", divisions: [["laliga", "LaLiga"]] },
+          { country: "Portugal", flag: "pt", divisions: [["liga-portugal", "Liga Portugal"]] },
         ] as const
-      ).map(([compId, label]) => ({
-        compId,
-        label,
-        clubs: leagueClubs(year, compId)
-          .map((id) => ({ id, strength: avgStrength(squadOf(WORLD, null, id)) }))
-          .sort((a, b) => b.strength - a.strength),
+      ).map(({ country, flag, divisions }) => ({
+        country,
+        flag,
+        divisions: divisions.map(([compId, label]) => ({
+          compId,
+          label,
+          clubs: leagueClubs(year, compId)
+            .map((id) => ({ id, strength: avgStrength(squadOf(WORLD, null, id)) }))
+            .sort((a, b) => b.strength - a.strength),
+        })),
       })),
     [year],
   );
@@ -83,12 +88,12 @@ function StartScreen({
   const matches = useMemo(
     () =>
       query
-        ? byDivision
-            .flatMap(({ clubs }) => clubs)
+        ? byCountry
+            .flatMap(({ divisions }) => divisions.flatMap(({ clubs }) => clubs))
             .filter(({ id }) => stripAccents(WORLD.clubs[id].name).includes(query))
             .sort((a, b) => WORLD.clubs[a.id].name.localeCompare(WORLD.clubs[b.id].name))
         : [],
-    [byDivision, query],
+    [byCountry, query],
   );
 
   const clubCard = (id: string, strength: number) => {
@@ -135,12 +140,31 @@ function StartScreen({
           <p className="muted small">Nenhum clube encontrado para &quot;{search}&quot;.</p>
         )
       ) : (
-        byDivision.map(({ compId, label, clubs }) => (
-          <details key={compId}>
-            <summary>{label} <span className="muted small">({clubs.length} clubes)</span></summary>
-            <div className="club-grid">{clubs.map(({ id, strength }) => clubCard(id, strength))}</div>
-          </details>
-        ))
+        byCountry.map(({ country, flag, divisions }) => {
+          const current = divisions.find((d) => d.compId === division[country]) ?? divisions[0];
+          return (
+            <details key={country}>
+              <summary>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="country-flag" src={`/flags/${flag}.png`} alt="" /> {country} <span className="muted small">({divisions.reduce((n, d) => n + d.clubs.length, 0)} clubes)</span>
+              </summary>
+              {divisions.length > 1 ? (
+                <div className="chips" style={{ margin: "10px 0" }}>
+                  {divisions.map((d) => (
+                    <button key={d.compId} className={`chip ${d.compId === current.compId ? "active" : ""}`} onClick={() => setDivision((s) => ({ ...s, [country]: d.compId }))}>
+                      <CompetitionLogo id={d.compId} name={d.label} /> {d.label}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <h5 style={{ margin: "10px 0 8px", display: "flex", alignItems: "center", gap: 8 }}>
+                  <CompetitionLogo id={current.compId} name={current.label} size="lg" /> {current.label}
+                </h5>
+              )}
+              <div className="club-grid">{current.clubs.map(({ id, strength }) => clubCard(id, strength))}</div>
+            </details>
+          );
+        })
       )}
       <div className="controls">
         <button className="btn-primary" disabled={!club} onClick={() => void onStart(year, club)}>
