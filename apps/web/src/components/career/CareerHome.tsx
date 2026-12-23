@@ -708,6 +708,7 @@ function SquadTable({
   const getters = useMemo(() => ({ condition: cond }), [cond]);
   const { filter, setFilter, list, sortBy } = usePlayerFilter(squad.players, identity, getters, { sort: "position", dir: "asc" });
   const [view, setView] = useState<"squad" | "season">("squad");
+  const [seasonOrder, setSeasonOrder] = useState<{ key: "games" | "goals" | "assists" | "rating"; dir: "asc" | "desc" }>({ key: "games", dir: "desc" });
   const [detailId, setDetailId] = useState<string | null>(null);
   const detail = detailId ? squad.players.find((p) => p.id === detailId) : undefined;
   const seasonStats = useCallback(
@@ -721,6 +722,20 @@ function SquadTable({
       ) ?? [0, 0, 0, 0],
     [career],
   );
+  const seasonList = useMemo(() => {
+    if (view !== "season") return list;
+    const statIndex = { goals: 0, assists: 1, games: 2, rating: 3 }[seasonOrder.key];
+    const sign = seasonOrder.dir === "asc" ? 1 : -1;
+    return [...list].sort((a, b) => {
+      const sa = seasonStats(a.id);
+      const sb = seasonStats(b.id);
+      const aValue = seasonOrder.key === "rating" ? sa[3] / Math.max(1, sa[2]) : sa[statIndex];
+      const bValue = seasonOrder.key === "rating" ? sb[3] / Math.max(1, sb[2]) : sb[statIndex];
+      return (aValue - bValue) * sign || overall(b) - overall(a);
+    });
+  }, [list, seasonOrder, seasonStats, view]);
+  const sortSeasonBy = (key: typeof seasonOrder.key) =>
+    setSeasonOrder((current) => ({ key, dir: current.key === key && current.dir === "desc" ? "asc" : "desc" }));
   const situation = (p: Player) =>
     status?.injured[p.id]
       ? `🚑 lesionado (${status.injured[p.id]} jogo(s))`
@@ -768,10 +783,10 @@ function SquadTable({
                 </>
               ) : (
                 <>
-                  <th title="Jogos disputados nesta temporada">J</th>
-                  <th>G</th>
-                  <th>A</th>
-                  <th title="Média das notas nesta temporada">Nota</th>
+                  <SeasonSortTh label="J" sort="games" order={seasonOrder} onSort={sortSeasonBy} title="Jogos disputados nesta temporada" />
+                  <SeasonSortTh label="G" sort="goals" order={seasonOrder} onSort={sortSeasonBy} title="Gols nesta temporada" />
+                  <SeasonSortTh label="A" sort="assists" order={seasonOrder} onSort={sortSeasonBy} title="Assistências nesta temporada" />
+                  <SeasonSortTh label="Nota" sort="rating" order={seasonOrder} onSort={sortSeasonBy} title="Média das notas nesta temporada" />
                   <th title="Variação do overall nesta temporada">Temp.</th>
                   <th title="Forma recente (média das últimas atuações)">Forma</th>
                 </>
@@ -781,7 +796,7 @@ function SquadTable({
             </tr>
           </thead>
           <tbody>
-            {list.map((p) => (
+            {seasonList.map((p) => (
               <SquadRow
                 key={p.id}
                 player={p}
@@ -818,6 +833,22 @@ function SquadTable({
       )}
     </div>
   );
+}
+
+function SeasonSortTh({
+  label,
+  sort,
+  order,
+  onSort,
+  title,
+}: {
+  label: string;
+  sort: "games" | "goals" | "assists" | "rating";
+  order: { key: "games" | "goals" | "assists" | "rating"; dir: "asc" | "desc" };
+  onSort: (key: "games" | "goals" | "assists" | "rating") => void;
+  title: string;
+}) {
+  return <th className="sortable" onClick={() => onSort(sort)} title={title}>{label}{order.key === sort ? (order.dir === "asc" ? " ▲" : " ▼") : ""}</th>;
 }
 
 function SquadRow({
