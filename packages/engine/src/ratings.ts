@@ -118,9 +118,9 @@ export function rawOverall(attrs: Attributes, pos: Position): number {
   return sum;
 }
 
-/** Overall exibido na posição: reflete apenas os atributos relevantes para ela. */
+/** Overall exibido na posição: reflete os atributos relevantes para ela e a penalidade por improviso. */
 export function overallAt(player: Player, slot: Position = player.position): number {
-  return Math.round(rawOverall(player.attributes, slot));
+  return Math.round(rawOverall(player.attributes, slot) * familiarity(player.position, slot));
 }
 
 export function overall(player: Player): number {
