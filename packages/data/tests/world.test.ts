@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { WORLD, serieAClubs } from "@seja/data";
+import { WORLD, leagueClubs, serieAClubs } from "@seja/data";
 import { advance, createWorldCareer, endSeason, simulateUserFixture } from "@seja/engine/world/career";
 import { overallAt, simulateMatch } from "@seja/engine";
 
@@ -24,6 +24,26 @@ describe("mundo real", () => {
         expect(new Set(t.lineup).size).toBe(11);
         expect(t.lineup.every((pid) => t.players.some((p) => p.id === pid))).toBe(true);
         expect(WORLD.clubs[id].coach).toBeTruthy();
+      }
+    }
+  });
+
+  it("tem Premier League, LaLiga e Liga Portugal jogáveis", () => {
+    const leagues = [
+      ["premier-league", 20],
+      ["laliga", 20],
+      ["liga-portugal", 18],
+    ] as const;
+    for (const year of [2026, 2027]) {
+      for (const [competitionId, clubCount] of leagues) {
+        const clubs = leagueClubs(year, competitionId);
+        expect(clubs, `${competitionId} ${year}`).toHaveLength(clubCount);
+        for (const id of clubs) {
+          const team = WORLD.squads[id];
+          expect(team, id).toBeDefined();
+          expect(team.players.length, id).toBeGreaterThanOrEqual(18);
+          expect(new Set(team.lineup).size, id).toBe(11);
+        }
       }
     }
   });
