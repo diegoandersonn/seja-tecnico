@@ -3798,6 +3798,235 @@
       "participants": []
     },
     {
+      "id": "champions-league",
+      "name": "UEFA Champions League",
+      "type": "cup",
+      "startDate": "2027-02-15",
+      "endDate": "2027-11-15",
+      "format": {
+        "summary": "36 clubes em 4 potes de 9 por força; fase de liga única (8 jogos, 2 por pote, 1 casa/1 fora); 1º-8º direto às oitavas, 9º-24º na repescagem (ida e volta), 25º-36º eliminados; oitavas, quartas, semifinal (ida e volta) e final em jogo único."
+      },
+      "notes": "Elencos EA SPORTS FC 26 quando disponíveis; edição 2026/27 adaptada ao calendário anual do simulador.",
+      "participants": [
+        {
+          "id": "psg",
+          "name": "Paris Saint-Germain",
+          "country": "FRA",
+          "tier": "foreign"
+        },
+        {
+          "id": "bayern-munchen",
+          "name": "Bayern München",
+          "country": "GER",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-real-madrid",
+          "name": "Real Madrid",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-liverpool",
+          "name": "Liverpool",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "inter",
+          "name": "Inter",
+          "country": "ITA",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-manchester-city",
+          "name": "Manchester City",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-arsenal",
+          "name": "Arsenal",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-fc-barcelona",
+          "name": "FC Barcelona",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-atletico-de-madrid",
+          "name": "Atlético de Madrid",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "borussia-dortmund",
+          "name": "Borussia Dortmund",
+          "country": "GER",
+          "tier": "foreign"
+        },
+        {
+          "id": "as-roma",
+          "name": "Roma",
+          "country": "ITA",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-sporting-cp",
+          "name": "Sporting CP",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-aston-villa",
+          "name": "Aston Villa",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-fc-porto",
+          "name": "FC Porto",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-man-utd",
+          "name": "Man Utd",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "club-brugge",
+          "name": "Club Brugge",
+          "country": "BEL",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-real-betis",
+          "name": "Real Betis",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "psv-eindhoven",
+          "name": "PSV Eindhoven",
+          "country": "NED",
+          "tier": "foreign"
+        },
+        {
+          "id": "feyenoord",
+          "name": "Feyenoord",
+          "country": "NED",
+          "tier": "foreign"
+        },
+        {
+          "id": "lille",
+          "name": "Lille",
+          "country": "FRA",
+          "tier": "foreign"
+        },
+        {
+          "id": "bodo-glimt",
+          "name": "Bodø/Glimt",
+          "country": "NOR",
+          "tier": "foreign"
+        },
+        {
+          "id": "napoli",
+          "name": "Napoli",
+          "country": "ITA",
+          "tier": "foreign"
+        },
+        {
+          "id": "rb-leipzig",
+          "name": "RB Leipzig",
+          "country": "GER",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-villarreal-cf",
+          "name": "Villarreal CF",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "fenerbahce",
+          "name": "Fenerbahçe",
+          "country": "TUR",
+          "tier": "foreign"
+        },
+        {
+          "id": "shakhtar-donetsk",
+          "name": "Shakhtar Donetsk",
+          "country": "UKR",
+          "tier": "foreign"
+        },
+        {
+          "id": "galatasaray",
+          "name": "Galatasaray",
+          "country": "TUR",
+          "tier": "foreign"
+        },
+        {
+          "id": "slavia-praha",
+          "name": "Slavia Praha",
+          "country": "CZE",
+          "tier": "foreign"
+        },
+        {
+          "id": "slovan-bratislava",
+          "name": "Slovan Bratislava",
+          "country": "SVK",
+          "tier": "foreign"
+        },
+        {
+          "id": "vfb-stuttgart",
+          "name": "VfB Stuttgart",
+          "country": "GER",
+          "tier": "foreign"
+        },
+        {
+          "id": "aek-athens",
+          "name": "AEK Athens",
+          "country": "GRE",
+          "tier": "foreign"
+        },
+        {
+          "id": "lask",
+          "name": "LASK",
+          "country": "AUT",
+          "tier": "foreign"
+        },
+        {
+          "id": "como",
+          "name": "Como",
+          "country": "ITA",
+          "tier": "foreign"
+        },
+        {
+          "id": "lens",
+          "name": "Lens",
+          "country": "FRA",
+          "tier": "foreign"
+        },
+        {
+          "id": "viking",
+          "name": "Viking",
+          "country": "NOR",
+          "tier": "foreign"
+        },
+        {
+          "id": "sabah",
+          "name": "Sabah",
+          "country": "AZE",
+          "tier": "foreign"
+        }
+      ]
+    },
+    {
       "id": "premier-league",
       "name": "Premier League",
       "type": "league",

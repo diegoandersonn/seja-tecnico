@@ -53,11 +53,33 @@ export interface KnockoutPhaseDef extends PhaseBase {
   fromPrevious?: boolean;
   /** participantes que entram diretamente nesta fase */
   entrants?: EntrantRef[];
+  /**
+   * `entrants` são cabeças de chave: enfrentam os classificados da fase anterior
+   * (metade de cima x metade de baixo), nunca se cruzando entre si. Ex.: os 8
+   * classificados direto da fase de liga x os 8 vencedores da repescagem.
+   */
+  seedEntrants?: boolean;
   /** confrontos definidos (ex.: Supercopa, Recopa) */
   fixedTies?: [EntrantRef, EntrantRef][];
 }
 
-export type PhaseDef = LeaguePhaseDef | GroupsPhaseDef | KnockoutPhaseDef;
+/**
+ * Fase de liga única por potes de força (formato da Champions League desde 2024/25):
+ * cada clube joga `gamesPerClub` jogos (2 por pote), sem todos-contra-todos.
+ * `clubs` já vem ordenado por pote (os primeiros `clubs.length / (gamesPerClub / 2)`
+ * formam o pote 1, e assim por diante).
+ */
+export interface SwissPhaseDef extends PhaseBase {
+  type: "swiss";
+  clubs: EntrantRef[];
+  gamesPerClub: number;
+  /** quantos classificam direto (1º..N) para a fase seguinte */
+  advanceDirect: number;
+  /** quantos disputam a repescagem (N+1..N+playoffPool), precisa ser par */
+  playoffPool: number;
+}
+
+export type PhaseDef = LeaguePhaseDef | GroupsPhaseDef | KnockoutPhaseDef | SwissPhaseDef;
 
 export type CompKind = "national-league" | "national-cup" | "continental" | "state" | "super" | "world";
 

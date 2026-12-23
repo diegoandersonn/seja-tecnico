@@ -1,5 +1,6 @@
 import { roundRobin } from "../league";
 import { addDays, daysBetween, maxDate, spreadDates } from "./dates";
+import { assignRounds, swissPairing } from "./swiss";
 import type { CompDef, CompState, EntrantRef, Fixture, PhaseState, Row, Tie, WorldCareer } from "./types";
 import type { Rng } from "../rng";
 
@@ -27,6 +28,7 @@ export function qualifiers(comp: CompState, phaseIdx: number): string[] | null {
   const def = comp.def.phases[phaseIdx];
   if (!ph?.done) return null;
   if (def.type === "league") return sortRows(ph.table ?? []).slice(0, def.advance ?? ph.clubs.length).map((r) => r.id);
+  if (def.type === "swiss") return sortRows(ph.table ?? []).slice(0, def.advanceDirect).map((r) => r.id);
   if (def.type === "groups") {
     const out: string[] = [];
     for (let rank = 0; rank < def.advance; rank++) for (const g of ph.groups ?? []) {
@@ -49,7 +51,7 @@ function resolveRef(c: WorldCareer, ref: EntrantRef, cursors: Map<string, number
   const key = `${ref.comp}:${ref.phase}:${ref.rank ?? ""}:${ref.pick ?? ""}`;
   let list: string[] = [];
   if (ref.rank !== undefined) {
-    if (def.type === "league") list = [sortRows(ph.table ?? [])[ref.rank - 1]?.id].filter(Boolean);
+    if (def.type === "league" || def.type === "swiss") list = [sortRows(ph.table ?? [])[ref.rank - 1]?.id].filter(Boolean);
     else if (def.type === "groups") list = (ph.groups ?? []).map((g) => sortRows(g.table)[ref.rank! - 1]?.id).filter(Boolean);
   } else if (ref.pick === "losers") {
     list = (ph.ties ?? []).filter((t) => t.b && t.winner).map((t) => (t.winner === t.a ? t.b! : t.a));
@@ -75,7 +77,7 @@ let fixtureSeq = 0;
 const fid = (comp: string, phase: number) => `${comp}-${phase}-${Date.now().toString(36)}-${(fixtureSeq++).toString(36)}`;
 
 /** Inicia uma fase: resolve participantes, sorteia confrontos e marca as datas. Retorna false se ainda não dá. */
-export function startPhase(c: WorldCareer, comp: CompState, idx: number, rng: Rng): boolean {
+export function startPhase(c: WorldCareer, comp: CompState, idx: number, rng: Rng, countryOf: (id: string) => string | undefined = () => undefined): boolean {
   const def = comp.def.phases[idx];
   const ph = comp.phases[idx];
   if (ph.started) return true;
@@ -91,6 +93,15 @@ export function startPhase(c: WorldCareer, comp: CompState, idx: number, rng: Rn
     const rounds = roundRobin(shuffle(clubs, rng), def.double);
     const dates = spreadDates(rounds.length, start, end, def.days);
     rounds.forEach((r, ri) => r.forEach(([h, a]) => fixtures.push({ id: fid(comp.id, idx), comp: comp.id, phase: idx, round: ri + 1, date: dates[ri], home: h, away: a })));
+    ph.clubs = clubs;
+    ph.table = clubs.map(emptyRow);
+  } else if (def.type === "swiss") {
+    const clubs = resolveAll(c, def.clubs, cursors);
+    if (!clubs) return false;
+    const games = swissPairing(clubs, def.gamesPerClub, countryOf, rng);
+    const round = assignRounds(games, rng);
+    const dates = spreadDates(Math.max(...round) + 1, start, end, def.days);
+    games.forEach(([h, a], i) => fixtures.push({ id: fid(comp.id, idx), comp: comp.id, phase: idx, round: round[i] + 1, date: dates[round[i]], home: h, away: a }));
     ph.clubs = clubs;
     ph.table = clubs.map(emptyRow);
   } else if (def.type === "groups") {
@@ -125,7 +136,8 @@ export function startPhase(c: WorldCareer, comp: CompState, idx: number, rng: Rn
       const direct = resolveAll(c, def.entrants ?? [], cursors);
       if (!direct) return false;
       const prevDef = idx > 0 ? comp.def.phases[idx - 1] : undefined;
-      pairs = pairUp([...prev, ...direct.filter((x) => !prev.includes(x))], prevDef?.type === "groups" ? "seeded" : "random", rng);
+      const merged = def.seedEntrants ? [...direct, ...prev.filter((x) => !direct.includes(x))] : [...prev, ...direct.filter((x) => !prev.includes(x))];
+      pairs = pairUp(merged, def.seedEntrants || prevDef?.type === "groups" ? "seeded" : "random", rng);
     }
     const ties: Tie[] = pairs.map(([a, b]) => ({ a, b, fixtures: [], winner: b ? undefined : a }));
     const d1 = spreadDates(1, start, end, def.days)[0];

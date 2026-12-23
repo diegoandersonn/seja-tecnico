@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { WORLD, leagueClubs, serieAClubs } from "@seja/data";
 import { advance, createWorldCareer, endSeason, simulateUserFixture } from "@seja/engine/world/career";
+import { squadOf } from "@seja/engine/world/clubs";
 import { overallAt, simulateMatch } from "@seja/engine";
 
 function playSeason(c: ReturnType<typeof createWorldCareer>) {
@@ -78,6 +79,27 @@ describe("mundo real", () => {
     }
     expect(aged).toBeGreaterThan(500);
     expect(changed).toBeGreaterThan(300);
+  });
+
+  it("tem a Champions League com 36 clubes em 4 potes de 9, com elenco válido", () => {
+    for (const year of [2026, 2027]) {
+      const comp = WORLD.seasons[year].competitions.find((c) => c.id === "champions-league")!;
+      expect(comp, `champions-league ${year}`).toBeDefined();
+      const swiss = comp.phases[0];
+      expect(swiss.type, `${year}`).toBe("swiss");
+      if (swiss.type !== "swiss") return;
+      expect(swiss.clubs).toHaveLength(36);
+      expect(swiss.gamesPerClub).toBe(8);
+      expect(swiss.advanceDirect).toBe(8);
+      expect(swiss.playoffPool).toBe(16);
+      for (const ref of swiss.clubs) {
+        const id = ref as string;
+        // a maioria tem elenco real (base EA); clubes sem elenco na EA caem no gerado (squadOf nunca falha)
+        const t = squadOf(WORLD, null, id);
+        expect(t.players.length, id).toBeGreaterThanOrEqual(18);
+        expect(new Set(t.lineup).size, id).toBe(11);
+      }
+    }
   });
 
   it.each([2026, 2027])("joga uma temporada completa começando em %i", (year) => {

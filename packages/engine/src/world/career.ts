@@ -61,7 +61,7 @@ export function createWorldCareer(world: WorldData, startYear: number, userClubI
   c.managers![userClubId] = { clubId: userClubId, budget: c.budget };
   c.ovrBase = Object.fromEntries(c.squads[userClubId].players.map((p) => [p.id, overall(p)]));
   news(c, `Você assumiu o comando do ${world.clubs[userClubId]?.name ?? userClubId} para a temporada ${startYear}.`);
-  startReadyPhases(c);
+  startReadyPhases(world, c);
   return c;
 }
 
@@ -137,15 +137,16 @@ function statusOf(world: WorldData, c: WorldCareer, id: string) {
   return (c.status[id] ??= emptyStatus(squadOf(world, c, id)));
 }
 
-function startReadyPhases(c: WorldCareer) {
+function startReadyPhases(world: WorldData, c: WorldCareer) {
   const rng = seasonRng(c);
+  const countryOf = (id: string) => world.clubs[id]?.country;
   let progress = true;
   while (progress) {
     progress = false;
     for (const comp of c.comps) {
       if (comp.done) continue;
       const ph = comp.phases[comp.phase];
-      if (ph && !ph.started && startPhase(c, comp, comp.phase, rng)) progress = true;
+      if (ph && !ph.started && startPhase(c, comp, comp.phase, rng, countryOf)) progress = true;
     }
   }
 }
@@ -234,7 +235,7 @@ export function recordResult(world: WorldData, c: WorldCareer, f: Fixture, r: Ma
   const wasDone = comp.done;
   applyFixture(c, f, r.winner ?? null);
   if (!wasDone && comp.done) onCompDone(world, c, comp);
-  startReadyPhases(c);
+  startReadyPhases(world, c);
 }
 
 function onCompDone(world: WorldData, c: WorldCareer, comp: CompState) {
@@ -264,7 +265,7 @@ export function advance(world: WorldData, c: WorldCareer, opts: { untilDate?: st
   }
   let guard = 0;
   while (guard++ < 5000) {
-    startReadyPhases(c);
+    startReadyPhases(world, c);
     const pending = c.fixtures.filter((f) => !f.s).sort((a, b) => a.date.localeCompare(b.date));
     if (!pending.length) {
       if (c.comps.every((x) => x.done)) return { seasonOver: true };
@@ -329,7 +330,7 @@ export function deriveSeason(world: WorldData, c: WorldCareer, template: SeasonD
       const p = phases[i];
       if (p.type === "league") p.clubs = p.clubs.map(mapRef);
       else if (p.type === "groups") p.groups = p.groups.map((g) => ({ ...g, clubs: g.clubs.map(mapRef) }));
-      else p.entrants = p.entrants?.map(mapRef);
+      else if (p.type === "knockout") p.entrants = p.entrants?.map(mapRef);
     }
     return { ...comp, phases };
   };
@@ -461,7 +462,7 @@ export function endSeason(world: WorldData, c: WorldCareer, templateSeason: Seas
   c.comps = def.competitions.map((d) => newCompState(d, nextYear));
   c.fixtures = [];
   c.status = {};
-  startReadyPhases(c);
+  startReadyPhases(world, c);
 }
 
 // ---------- mercado ----------

@@ -25,6 +25,7 @@ const LOGOS = new Set([
   "premier-league",
   "laliga",
   "liga-portugal",
+  "champions-league",
 ]);
 
 interface Props {

@@ -1164,6 +1164,18 @@ const COUNTRY_INFO: Record<string, { name: string; flag: string }> = {
   KSA: { name: "Arábia Saudita", flag: "sa" },
   RSA: { name: "África do Sul", flag: "za" },
   NZL: { name: "Nova Zelândia", flag: "nz" },
+  GER: { name: "Alemanha", flag: "de" },
+  ITA: { name: "Itália", flag: "it" },
+  NED: { name: "Holanda", flag: "nl" },
+  BEL: { name: "Bélgica", flag: "be" },
+  NOR: { name: "Noruega", flag: "no" },
+  TUR: { name: "Turquia", flag: "tr" },
+  UKR: { name: "Ucrânia", flag: "ua" },
+  CZE: { name: "Tchéquia", flag: "cz" },
+  SVK: { name: "Eslováquia", flag: "sk" },
+  GRE: { name: "Grécia", flag: "gr" },
+  AUT: { name: "Áustria", flag: "at" },
+  AZE: { name: "Azerbaijão", flag: "az" },
 };
 
 /** Prioridade dos campeonatos dentro de um país: as ligas e copas nacionais antes dos estaduais. */

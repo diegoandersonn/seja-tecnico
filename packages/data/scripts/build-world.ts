@@ -384,7 +384,10 @@ const minor: RawParticipant[] = JSON.parse(readFileSync("raw/competitions/brazil
 const foreign: RawParticipant[] = JSON.parse(readFileSync("raw/competitions/foreign-clubs.json", "utf8"));
 
 const STRENGTH: Record<string, number> = { B: 65, C: 61, D: 57, state: 55 };
-const COUNTRY_STRENGTH: Record<string, number> = { ARG: 69, URU: 66, COL: 66, CHI: 65, PAR: 65, ECU: 66, PER: 63, BOL: 61, VEN: 61, MEX: 70, ENG: 82, ESP: 80, POR: 74 };
+const COUNTRY_STRENGTH: Record<string, number> = {
+  ARG: 69, URU: 66, COL: 66, CHI: 65, PAR: 65, ECU: 66, PER: 63, BOL: 61, VEN: 61, MEX: 70,
+  ENG: 82, ESP: 80, POR: 74, GER: 80, ITA: 78, FRA: 77, NED: 72, BEL: 70, NOR: 62, TUR: 69, UKR: 65, CZE: 60, SVK: 56, GRE: 61, AUT: 61, AZE: 50,
+};
 
 function palette(id: string) {
   const colors = ["#1d4ed8", "#b91c1c", "#15803d", "#7c3aed", "#0f766e", "#c2410c", "#334155", "#a16207", "#be185d", "#0369a1"];
@@ -442,6 +445,8 @@ const TEAM_ALIASES: Record<string, string> = {
   "boston-river": "Boston River",
   "once-caldas": "Once Caldas",
   "al-ahli": "Al Ahli",
+  inter: "Lombardia FC", // Inter sem licença na EA
+  "bodo-glimt": "FK Bodø/Glimt",
 };
 
 // ligas da EA onde cada país pode aparecer (evita casar o Liverpool do Uruguai com o da Inglaterra)
@@ -454,6 +459,16 @@ const COUNTRY_LEAGUES: Record<string, string[]> = {
   POR: ["Liga Portugal"],
   KSA: ["ROSHN Saudi League"],
   NZL: ["A-League"],
+  GER: ["Bundesliga"],
+  ITA: ["Serie A Enilive"],
+  UKR: ["Ukrayina Liha"],
+  TUR: ["Trendyol Süper Lig"],
+  CZE: ["Česká Liga"],
+  GRE: ["Hellas Liga"],
+  AUT: ["Ö. Bundesliga"],
+  NOR: ["Eliteserien"],
+  BEL: ["1A Pro League"],
+  NED: ["Eredivisie"],
 };
 const teamLeagues = new Map<string, Set<string>>();
 for (const p of ea) if (p.team && p.league) (teamLeagues.get(p.team) ?? teamLeagues.set(p.team, new Set()).get(p.team)!).add(p.league);
@@ -575,6 +590,7 @@ const PRIZES: Record<string, CompDef["prize"]> = {
   supercopa: { participation: 1, perWin: 0, champion: 3 },
   recopa: { participation: 1, perWin: 0, champion: 2 },
   intercontinental: { participation: 3, perWin: 3, champion: 10 },
+  "champions-league": { participation: 2, perWin: 1.2, champion: 20 },
 };
 
 function normalizeSeason(year: number, prev?: { raw: RawComp[]; year: number }): SeasonDef {
@@ -596,8 +612,8 @@ function normalizeSeason(year: number, prev?: { raw: RawComp[]; year: number }):
     const parts = c.participants.map((p) => p.id);
     const nationalLeagues = new Set(["brasileirao-a", "brasileirao-b", "brasileirao-c", "premier-league", "laliga", "liga-portugal"]);
     const kind: CompDef["kind"] =
-      nationalLeagues.has(c.id) ? "national-league" : c.id === "copa-do-brasil" ? "national-cup" : ["libertadores", "sul-americana", "recopa"].includes(c.id) ? "continental" : c.id === "supercopa" ? "super" : c.id === "intercontinental" ? "world" : "state";
-    const short: Record<string, string> = { "brasileirao-a": "Brasileirão", "brasileirao-b": "Série B", "brasileirao-c": "Série C", "premier-league": "Premier League", laliga: "LaLiga", "liga-portugal": "Liga Portugal", "copa-do-brasil": "Copa do Brasil", libertadores: "Libertadores", "sul-americana": "Sul-Americana", supercopa: "Supercopa", recopa: "Recopa", intercontinental: "Intercontinental" };
+      nationalLeagues.has(c.id) ? "national-league" : c.id === "copa-do-brasil" ? "national-cup" : ["libertadores", "sul-americana", "recopa", "champions-league"].includes(c.id) ? "continental" : c.id === "supercopa" ? "super" : c.id === "intercontinental" ? "world" : "state";
+    const short: Record<string, string> = { "brasileirao-a": "Brasileirão", "brasileirao-b": "Série B", "brasileirao-c": "Série C", "premier-league": "Premier League", laliga: "LaLiga", "liga-portugal": "Liga Portugal", "copa-do-brasil": "Copa do Brasil", libertadores: "Libertadores", "sul-americana": "Sul-Americana", supercopa: "Supercopa", recopa: "Recopa", intercontinental: "Intercontinental", "champions-league": "Champions League" };
     const rawPhases = c.format?.phases ?? [];
     let phases: PhaseDef[] = [];
 
@@ -634,6 +650,23 @@ function normalizeSeason(year: number, prev?: { raw: RawComp[]; year: number }):
         { type: "knockout", name: "Derby das Américas", legs: 1, fixedTies: [[liberta, role("CONCACAF")!]], window: win(2), days: [] },
         { type: "knockout", name: "Challenger Cup", legs: 1, fixedTies: [[w(2), w(1)]], window: win(3), days: [] },
         { type: "knockout", name: "Final", legs: 1, fixedTies: [[role("UEFA")!, w(3)]], window: win(4), days: [] },
+      ];
+    } else if (c.id === "champions-league") {
+      // participantes já vêm na ordem dos potes (9 por pote); fase de liga + repescagem + mata-mata
+      phases = [
+        { type: "swiss", name: "Fase de liga", clubs: parts, gamesPerClub: 8, advanceDirect: 8, playoffPool: 16, window: [c.startDate ?? `${year}-02-15`, `${year}-07-15`], days: MIDWEEK },
+        {
+          type: "knockout",
+          name: "Repescagem",
+          legs: 2,
+          fixedTies: Array.from({ length: 8 }, (_, i) => [{ comp: c.id, phase: 0, rank: 9 + i }, { comp: c.id, phase: 0, rank: 24 - i }]) as [EntrantRef, EntrantRef][],
+          window: [`${year}-07-25`, `${year}-08-10`],
+          days: MIDWEEK,
+        },
+        { type: "knockout", name: "Oitavas de final", legs: 2, entrants: [{ comp: c.id, phase: 0 }], seedEntrants: true, window: [`${year}-08-20`, `${year}-09-10`], days: MIDWEEK },
+        { type: "knockout", name: "Quartas de final", legs: 2, window: [`${year}-09-20`, `${year}-10-05`], days: MIDWEEK },
+        { type: "knockout", name: "Semifinal", legs: 2, window: [`${year}-10-15`, `${year}-10-30`], days: MIDWEEK },
+        { type: "knockout", name: "Final", legs: 1, window: [`${year}-11-15`, `${year}-11-15`], days: [] },
       ];
     } else if (c.id === "libertadores" || c.id === "sul-americana") {
       const earlier = new Map<string, number>();

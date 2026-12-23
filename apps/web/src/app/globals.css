@@ -281,6 +281,7 @@ tr.mine td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
 tr.qualify td:first-child { box-shadow: inset 3px 0 0 var(--info); }
 tr.preLibertadores td:first-child { box-shadow: inset 3px 0 0 var(--pre); }
 tr.sula td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
+tr.playoff td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
 tr.relegate td:first-child { box-shadow: inset 3px 0 0 var(--danger); }
 tr.mine.relegate td:first-child { box-shadow: inset 3px 0 0 var(--accent), inset 6px 0 0 var(--danger); }
 tr.gap-row td { text-align: center; color: var(--muted); padding: 2px; line-height: 1; }
@@ -554,6 +555,9 @@ select.warn { border-color: var(--danger); color: var(--danger-fg); }
 .competition-logo.fallback { text-align: center; line-height: 1; font-size: 16px; }
 .competition-logo.fallback.xs { font-size: 11px; }
 .competition-logo.fallback.lg { font-size: 28px; }
+/* o logo oficial da Champions é azul-marinho sobre fundo transparente: some no card escuro do tema padrão */
+.competition-logo[src$="/champions-league.png"] { filter: invert(1); }
+:root[data-theme="light"] .competition-logo[src$="/champions-league.png"] { filter: none; }
 .country-flag { display: inline-block; width: 22px; height: auto; border-radius: 2px; vertical-align: middle; }
 .competition-title { display: flex; align-items: center; gap: 8px; }
 .cal-chip .crest { flex: none; width: 30px; height: 30px; font-size: 9px; border-width: 1px; }

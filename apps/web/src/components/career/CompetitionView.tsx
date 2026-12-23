@@ -7,7 +7,7 @@ import { sortRows } from "@seja/engine/world/competition";
 import CompetitionLogo from "./CompetitionLogo";
 import Crest from "./Crest";
 import { fmtDate } from "@seja/engine/world/dates";
-import { BRASILEIRAO_A_ZONES, leagueZone, type LeagueZone } from "./leagueZones";
+import { BRASILEIRAO_A_ZONES, CHAMPIONS_LEAGUE_ZONES, championsLeagueZone, leagueZone, type LeagueZone } from "./leagueZones";
 import type { CompState, Fixture, Row, WorldCareer } from "@seja/engine/world/types";
 
 interface Props {
@@ -58,6 +58,7 @@ export default function CompetitionView({ world, career, comp, onOpenFixture }: 
   };
   // só a Série A tem vagas de Libertadores/Sul-Americana; as demais mostram só a linha de corte simples
   const isBrasileiraoA = comp.id === "brasileirao-a" && def.type === "league";
+  const isChampionsSwiss = comp.id === "champions-league" && def.type === "swiss";
   const simpleZone = (cutoff: number) => (pos: number): LeagueZone => (pos <= cutoff ? "qualify" : "");
 
   return (
@@ -77,11 +78,29 @@ export default function CompetitionView({ world, career, comp, onOpenFixture }: 
       {!ph.started && <p className="muted">Fase ainda não começou ({fmtDate(def.window[0], false)}).</p>}
 
       {ph.table &&
-        table(ph.table, isBrasileiraoA ? leagueZone : simpleZone(def.type === "league" ? def.advance ?? (comp.def.kind === "national-league" ? 6 : 0) : 0))}
+        table(
+          ph.table,
+          isBrasileiraoA
+            ? leagueZone
+            : isChampionsSwiss
+              ? championsLeagueZone
+              : simpleZone(def.type === "league" ? def.advance ?? (comp.def.kind === "national-league" ? 6 : 0) : def.type === "swiss" ? def.advanceDirect : 0),
+        )}
 
       {isBrasileiraoA && (
         <div className="table-legend">
           {BRASILEIRAO_A_ZONES.map(({ zone, label, dot }) => (
+            <span key={zone} className="table-legend-item">
+              <i style={{ background: dot }} />
+              {label}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {isChampionsSwiss && (
+        <div className="table-legend">
+          {CHAMPIONS_LEAGUE_ZONES.map(({ zone, label, dot }) => (
             <span key={zone} className="table-legend-item">
               <i style={{ background: dot }} />
               {label}
