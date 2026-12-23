@@ -8,7 +8,7 @@ import { squadOf } from "@seja/engine/world/clubs";
 import { START_TODAY, avgStrength, compName, isTransferWindowOpen, marketList, nextUserFixture, type Offer } from "@seja/engine/world/career";
 import { fmtDate } from "@seja/engine/world/dates";
 import { sortRows } from "@seja/engine/world/competition";
-import type { CompState, Fixture, WorldCareer } from "@seja/engine/world/types";
+import type { CompKind, CompState, Fixture, WorldCareer } from "@seja/engine/world/types";
 import { WORLD, brazilianLeagueClubs, competitionsOf, leagueClubs, serieAClubs } from "@seja/data";
 import MatchReport from "../MatchReport";
 import { ovrClass } from "../format";
@@ -304,51 +304,7 @@ function Dashboard({
   const shortComp = (id: string) => career.comps.find((x) => x.id === id)?.def.short ?? id;
 
   // tabela da competição do jogo atual (o próximo; sem próximo, o último disputado)
-  const focusFixture = next ?? played[played.length - 1];
-  const focus = (() => {
-    const f = focusFixture;
-    const comp = f && career.comps.find((x) => x.id === f.comp);
-    if (!f || !comp) return null;
-    const ph = comp.phases[f.phase];
-    const def = comp.def.phases[f.phase];
-    const base = { compId: comp.id, title: comp.def.short, subtitle: def.name, zone: (): string => "" };
-    if (ph.table) {
-      const sorted = sortRows(ph.table);
-      const mine = sorted.findIndex((r) => r.id === career.userClubId) + 1;
-      const all = sorted.map((r, i) => ({ r, pos: i + 1 }));
-      const national = comp.def.kind === "national-league";
-      const adv = def.type === "league" ? def.advance ?? 0 : 0;
-      return {
-        ...base,
-        subtitle: national ? `${def.name} · rodada ${Math.max(0, ...sorted.map((r) => r.p))}` : def.name,
-        rows: all.length > 12 ? all.filter(({ pos }) => pos <= 6 || Math.abs(pos - mine) <= 1 || (national && pos > all.length - 2)) : all,
-        zone: (pos: number) => (national ? leagueZone(pos, sorted.length) : pos <= adv ? "qualify" : ""),
-      };
-    }
-    if (ph.groups && f.group !== undefined) {
-      const g = ph.groups[f.group];
-      const adv = def.type === "groups" ? def.advance : 0;
-      return {
-        ...base,
-        subtitle: `${def.name} · grupo ${g.name}`,
-        rows: sortRows(g.table).map((r, i) => ({ r, pos: i + 1 })),
-        zone: (pos: number) => (pos <= adv ? "qualify" : ""),
-      };
-    }
-    if (ph.ties) {
-      // mata-mata: o confronto do usuário primeiro, depois os demais da fase
-      const ties = [...ph.ties].sort((x, y) => Number(y.a === career.userClubId || y.b === career.userClubId) - Number(x.a === career.userClubId || x.b === career.userClubId));
-      return { ...base, ties: ties.slice(0, 8) };
-    }
-    return null;
-  })() as null | {
-    compId: string;
-    title: string;
-    subtitle: string;
-    zone: (pos: number) => string;
-    rows?: { r: ReturnType<typeof sortRows>[number]; pos: number }[];
-    ties?: NonNullable<CompState["phases"][number]["ties"]>;
-  };
+  const focus = clubFocus(career, career.userClubId);
   const focusPosition = focus?.rows?.find(({ r }) => r.id === career.userClubId)?.pos;
   const isActiveComp = (id: string) => career.comps.some((x) => x.id === id && !x.done);
   const alerts: { icon: string; text: string; tag: string; tone: string }[] = [];
@@ -581,54 +537,7 @@ function Dashboard({
 
             <div>
               {focus && (
-                <div className="card mini-table">
-                  <div className="card-title">
-                    <div>
-                      <h3>{focus.title}</h3>
-                      <span className="muted small">{focus.subtitle}</span>
-                    </div>
-                    <button className="btn-link small" onClick={() => { setCompId(focus.compId); setTab("comps"); }}>ver completo</button>
-                  </div>
-                  {focus.rows ? (
-                    <table className="data">
-                      <thead><tr><th>#</th><th>Clube</th><th>J</th><th>SG</th><th>P</th></tr></thead>
-                      <tbody>
-                        {focus.rows.map(({ r, pos }, i) => (
-                          <Fragment key={r.id}>
-                            {i > 0 && pos - focus.rows![i - 1].pos > 1 && (
-                              <tr className="gap-row"><td colSpan={5}>⋯</td></tr>
-                            )}
-                            <tr className={`${r.id === career.userClubId ? "mine" : ""} ${focus.zone(pos)}`}>
-                              <td>{pos}</td>
-                              <td><span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><Crest id={r.id} size="xs" />{world.clubs[r.id]?.name}</span></td>
-                              <td>{r.p}</td>
-                              <td>{r.gf - r.ga}</td>
-                              <td><b>{r.pts}</b></td>
-                            </tr>
-                          </Fragment>
-                        ))}
-                      </tbody>
-                    </table>
-                  ) : (
-                    <div className="ties">
-                      {focus.ties!.map((t, i) => {
-                        const legs = t.fixtures.map((id) => career.fixtures.find((f) => f.id === id)).filter(Boolean) as Fixture[];
-                        return (
-                          <div key={i} className={`tie ${t.a === career.userClubId || t.b === career.userClubId ? "mine" : ""}`}>
-                            <div className={`club-cell ${t.winner === t.a ? "win" : ""}`}><Crest id={t.a} size="xs" />{world.clubs[t.a]?.shortName}</div>
-                            <div className="tie-score">
-                              {legs.map((l) => (
-                                <span key={l.id} className="small">{l.s ? `${l.s.h}-${l.s.a}` : fmtDate(l.date, false).split(" ").slice(0, 2).join(" ")}</span>
-                              ))}
-                              {t.pens && <span className="muted small">pên. {t.pens[0]}-{t.pens[1]}</span>}
-                            </div>
-                            <div className={`club-cell end ${t.winner === t.b ? "win" : ""}`}>{t.b ? world.clubs[t.b]?.shortName : "folga"}{t.b && <Crest id={t.b} size="xs" />}</div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
+                <FocusCard career={career} focus={focus} highlightId={career.userClubId} onSeeAll={() => { setCompId(focus.compId); setTab("comps"); }} />
               )}
 
               <div className="card">
@@ -702,7 +611,14 @@ function Dashboard({
           />
       )}
 
-      {tab === "others" && <OtherSquads career={career} compShort={shortComp} isActiveComp={isActiveComp} />}
+      {tab === "others" && (
+        <OtherSquads
+          career={career}
+          compShort={shortComp}
+          isActiveComp={isActiveComp}
+          onOpenComp={(id) => { setCompId(id); setTab("comps"); }}
+        />
+      )}
 
       {tab === "market" && <Market career={career} onBuy={(offer) => void act({ type: "buy", playerId: offer.player.id, clubId: offer.clubId })} />}
 
@@ -746,6 +662,115 @@ function Dashboard({
       )}
 
       {tab === "history" && <CareerHistory career={career} />}
+    </div>
+  );
+}
+
+type Focus = {
+  compId: string;
+  title: string;
+  subtitle: string;
+  zone: (pos: number) => string;
+  rows?: { r: ReturnType<typeof sortRows>[number]; pos: number }[];
+  ties?: NonNullable<CompState["phases"][number]["ties"]>;
+};
+
+/** Tabela ou chaveamento de um clube numa competição: a fase mais recente em que ele apareceu. */
+function compFocus(comp: CompState, clubId: string): Focus | null {
+  const idx = [...comp.phases.keys()].reverse().find((i) => comp.phases[i].clubs.includes(clubId));
+  if (idx === undefined) return null;
+  const ph = comp.phases[idx];
+  const def = comp.def.phases[idx];
+  const base = { compId: comp.id, title: comp.def.short, subtitle: def.name, zone: (): string => "" };
+  if (ph.table) {
+    const sorted = sortRows(ph.table);
+    const mine = sorted.findIndex((r) => r.id === clubId) + 1;
+    const all = sorted.map((r, i) => ({ r, pos: i + 1 }));
+    const national = comp.def.kind === "national-league";
+    const adv = def.type === "league" ? def.advance ?? 0 : 0;
+    return {
+      ...base,
+      subtitle: national ? `${def.name} · rodada ${Math.max(0, ...sorted.map((r) => r.p))}` : def.name,
+      rows: all.length > 12 ? all.filter(({ pos }) => pos <= 6 || Math.abs(pos - mine) <= 1 || (national && pos > all.length - 2)) : all,
+      zone: (pos: number) => (national ? leagueZone(pos, sorted.length) : pos <= adv ? "qualify" : ""),
+    };
+  }
+  if (ph.groups) {
+    const g = ph.groups.find((x) => x.clubs.includes(clubId));
+    if (!g) return null;
+    const adv = def.type === "groups" ? def.advance : 0;
+    return {
+      ...base,
+      subtitle: `${def.name} · grupo ${g.name}`,
+      rows: sortRows(g.table).map((r, i) => ({ r, pos: i + 1 })),
+      zone: (pos: number) => (pos <= adv ? "qualify" : ""),
+    };
+  }
+  if (ph.ties) {
+    // mata-mata: o confronto do clube em foco primeiro, depois os demais da fase
+    const ties = [...ph.ties].sort((x, y) => Number(y.a === clubId || y.b === clubId) - Number(x.a === clubId || x.b === clubId));
+    return { ...base, ties: ties.slice(0, 8) };
+  }
+  return null;
+}
+
+/** Competição em foco de um clube: a do seu próximo jogo, ou a do último disputado. */
+function clubFocus(career: WorldCareer, clubId: string): Focus | null {
+  const fixtures = career.fixtures.filter((x) => x.home === clubId || x.away === clubId).sort((a, b) => a.date.localeCompare(b.date));
+  const f = fixtures.find((x) => !x.s) ?? [...fixtures].reverse().find((x) => x.s);
+  const comp = f && career.comps.find((x) => x.id === f.comp);
+  return comp ? compFocus(comp, clubId) : null;
+}
+
+function FocusCard({ career, focus, highlightId, onSeeAll }: { career: WorldCareer; focus: Focus; highlightId: string; onSeeAll?: () => void }) {
+  return (
+    <div className="card mini-table">
+      <div className="card-title">
+        <div>
+          <h3>{focus.title}</h3>
+          <span className="muted small">{focus.subtitle}</span>
+        </div>
+        {onSeeAll && <button className="btn-link small" onClick={onSeeAll}>ver completo</button>}
+      </div>
+      {focus.rows ? (
+        <table className="data">
+          <thead><tr><th>#</th><th>Clube</th><th>J</th><th>SG</th><th>P</th></tr></thead>
+          <tbody>
+            {focus.rows.map(({ r, pos }, i) => (
+              <Fragment key={r.id}>
+                {i > 0 && pos - focus.rows![i - 1].pos > 1 && (
+                  <tr className="gap-row"><td colSpan={5}>⋯</td></tr>
+                )}
+                <tr className={`${r.id === highlightId ? "mine" : ""} ${focus.zone(pos)}`}>
+                  <td>{pos}</td>
+                  <td><span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><Crest id={r.id} size="xs" />{WORLD.clubs[r.id]?.name}</span></td>
+                  <td>{r.p}</td>
+                  <td>{r.gf - r.ga}</td>
+                  <td><b>{r.pts}</b></td>
+                </tr>
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <div className="ties">
+          {focus.ties!.map((t, i) => {
+            const legs = t.fixtures.map((id) => career.fixtures.find((f) => f.id === id)).filter(Boolean) as Fixture[];
+            return (
+              <div key={i} className={`tie ${t.a === highlightId || t.b === highlightId ? "mine" : ""}`}>
+                <div className={`club-cell ${t.winner === t.a ? "win" : ""}`}><Crest id={t.a} size="xs" />{WORLD.clubs[t.a]?.shortName}</div>
+                <div className="tie-score">
+                  {legs.map((l) => (
+                    <span key={l.id} className="small">{l.s ? `${l.s.h}-${l.s.a}` : fmtDate(l.date, false).split(" ").slice(0, 2).join(" ")}</span>
+                  ))}
+                  {t.pens && <span className="muted small">pên. {t.pens[0]}-{t.pens[1]}</span>}
+                </div>
+                <div className={`club-cell end ${t.winner === t.b ? "win" : ""}`}>{t.b ? WORLD.clubs[t.b]?.shortName : "folga"}{t.b && <Crest id={t.b} size="xs" />}</div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
@@ -1026,44 +1051,225 @@ function SquadRow({
 
 const identity = (p: Player) => p;
 
-function OtherSquads({ career, compShort, isActiveComp }: { career: WorldCareer; compShort: (id: string) => string; isActiveComp: (id: string) => boolean }) {
-  const clubs = useMemo(() => {
-    const ids = new Set(career.comps.flatMap((c) => c.phases.flatMap((p) => p.clubs)));
-    ids.delete(career.userClubId);
-    return [...ids].sort((a, b) => (WORLD.clubs[a]?.name ?? a).localeCompare(WORLD.clubs[b]?.name ?? b, "pt-BR"));
-  }, [career.comps, career.userClubId]);
-  const [clubId, setClubId] = useState(clubs[0] ?? "");
+/** Nome em pt-BR e o código do arquivo em public/flags. */
+const COUNTRY_INFO: Record<string, { name: string; flag: string }> = {
+  BRA: { name: "Brasil", flag: "br" },
+  ENG: { name: "Inglaterra", flag: "gb-eng" },
+  ESP: { name: "Espanha", flag: "es" },
+  POR: { name: "Portugal", flag: "pt" },
+  ARG: { name: "Argentina", flag: "ar" },
+  URU: { name: "Uruguai", flag: "uy" },
+  PAR: { name: "Paraguai", flag: "py" },
+  CHI: { name: "Chile", flag: "cl" },
+  COL: { name: "Colômbia", flag: "co" },
+  ECU: { name: "Equador", flag: "ec" },
+  PER: { name: "Peru", flag: "pe" },
+  BOL: { name: "Bolívia", flag: "bo" },
+  VEN: { name: "Venezuela", flag: "ve" },
+  MEX: { name: "México", flag: "mx" },
+  FRA: { name: "França", flag: "fr" },
+  KSA: { name: "Arábia Saudita", flag: "sa" },
+  RSA: { name: "África do Sul", flag: "za" },
+  NZL: { name: "Nova Zelândia", flag: "nz" },
+};
+
+/** Prioridade dos campeonatos dentro de um país: as ligas e copas nacionais antes dos estaduais. */
+const KIND_ORDER: CompKind[] = ["national-league", "national-cup", "continental", "super", "world", "state"];
+
+function OtherSquads({
+  career,
+  compShort,
+  isActiveComp,
+  onOpenComp,
+}: {
+  career: WorldCareer;
+  compShort: (id: string) => string;
+  isActiveComp: (id: string) => boolean;
+  onOpenComp: (compId: string) => void;
+}) {
+  // país -> campeonato -> clubes (um clube aparece em todo campeonato em que joga nesta temporada)
+  const groups = useMemo(() => {
+    const byCountry = new Map<string, Map<string, { comp: CompState; ids: Set<string> }>>();
+    for (const comp of career.comps) {
+      for (const phase of comp.phases) {
+        for (const id of phase.clubs) {
+          if (id === career.userClubId || !WORLD.clubs[id]) continue;
+          const country = WORLD.clubs[id].country;
+          const comps = byCountry.get(country) ?? new Map();
+          byCountry.set(country, comps);
+          const entry = comps.get(comp.id) ?? { comp, ids: new Set<string>() };
+          entry.ids.add(id);
+          comps.set(comp.id, entry);
+        }
+      }
+    }
+    return [...byCountry.entries()]
+      .map(([country, comps]) => ({
+        country,
+        clubCount: new Set([...comps.values()].flatMap(({ ids }) => [...ids])).size,
+        comps: [...comps.values()]
+          .map(({ comp, ids }) => ({
+            comp,
+            clubs: [...ids].sort((a, b) => (WORLD.clubs[a]?.name ?? a).localeCompare(WORLD.clubs[b]?.name ?? b, "pt-BR")),
+          }))
+          .sort((a, b) => KIND_ORDER.indexOf(a.comp.def.kind) - KIND_ORDER.indexOf(b.comp.def.kind) || b.clubs.length - a.clubs.length),
+      }))
+      .sort((a, b) => (a.country === "BRA" ? -1 : b.country === "BRA" ? 1 : (COUNTRY_INFO[a.country]?.name ?? a.country).localeCompare(COUNTRY_INFO[b.country]?.name ?? b.country, "pt-BR")));
+  }, [career]);
+  const allClubs = useMemo(
+    () => groups.flatMap(({ comps }) => comps.flatMap(({ clubs }) => clubs)).filter((id, i, all) => all.indexOf(id) === i),
+    [groups],
+  );
+  const strength = useMemo(
+    () => Object.fromEntries(allClubs.map((id) => [id, avgStrength(squadOf(WORLD, career, id))])),
+    [allClubs, career],
+  );
+
+  const [clubId, setClubId] = useState("");
+  const [pickerOpen, setPickerOpen] = useState(true);
+  const [search, setSearch] = useState("");
+  const [activeCountry, setActiveCountry] = useState(() => groups[0]?.country ?? "");
+  const [compByCountry, setCompByCountry] = useState<Record<string, string>>({});
+  const query = stripAccents(search.trim());
+  const matches = query ? allClubs.filter((id) => stripAccents(WORLD.clubs[id]?.name ?? id).includes(query)) : [];
+  const countryGroup = groups.find((g) => g.country === activeCountry) ?? groups[0];
+  const currentCompId = countryGroup && (compByCountry[countryGroup.country] ?? countryGroup.comps[0]?.comp.id);
+  const currentComp = countryGroup?.comps.find(({ comp }) => comp.id === currentCompId) ?? countryGroup?.comps[0];
+
+  const meta = clubId ? WORLD.clubs[clubId] : undefined;
   const squad = clubId ? squadOf(WORLD, career, clubId) : null;
   const status = career.status[clubId];
+  const defaultFocus = clubId ? clubFocus(career, clubId) : null;
+  const focusPosition = defaultFocus?.rows?.find(({ r }) => r.id === clubId)?.pos;
+  const fixture = clubId ? nextUserFixture(career, clubId) : undefined;
+  const fixtureOpp = fixture && WORLD.clubs[fixture.home === clubId ? fixture.away : fixture.home];
+
+  // todas as competições em que o clube selecionado joga nesta temporada, para alternar a tabela/chaveamento em foco
+  const [focusCompByClub, setFocusCompByClub] = useState<Record<string, string>>({});
+  const clubComps = useMemo(
+    () =>
+      clubId
+        ? career.comps
+            .filter((c) => c.phases.some((p) => p.clubs.includes(clubId)))
+            .sort((a, b) => KIND_ORDER.indexOf(a.def.kind) - KIND_ORDER.indexOf(b.def.kind))
+        : [],
+    [career, clubId],
+  );
+  const focusCompId = clubId ? (focusCompByClub[clubId] ?? defaultFocus?.compId ?? clubComps[0]?.id) : undefined;
+  const focusComp = clubComps.find((c) => c.id === focusCompId);
+  const focus = focusComp ? compFocus(focusComp, clubId) : defaultFocus;
+
+  const pick = (id: string) => {
+    setClubId(id);
+    setPickerOpen(false);
+  };
+  const clubCard = (id: string) => (
+    <button key={id} className={`club-card ${clubId === id ? "active" : ""}`} onClick={() => pick(id)} style={{ borderTopColor: WORLD.clubs[id].colors.primary }}>
+      <div className="club-top">
+        <Crest id={id} size="small" />
+        <b>{WORLD.clubs[id].name}</b>
+        <span className="force"><span className={ovrClass(Math.round(strength[id]))}>{strength[id].toFixed(1)}</span></span>
+      </div>
+      <span className="muted small">Técnico: {WORLD.clubs[id].coach ?? "—"}</span>
+    </button>
+  );
+
   return (
     <>
-      <div className="card controls">
-        <label>
-          Clube
-          <select value={clubId} onChange={(e) => setClubId(e.target.value)}>
-            {clubs.map((id) => <option key={id} value={id}>{WORLD.clubs[id]?.name ?? id}</option>)}
-          </select>
-        </label>
-        {squad && (
-          <span className="muted small">
-            Força {avgStrength(squad).toFixed(1)}{WORLD.clubs[clubId]?.coach ? ` · técnico: ${WORLD.clubs[clubId].coach}` : ""}
-          </span>
+      <details className="card" open={pickerOpen} onToggle={(e) => setPickerOpen(e.currentTarget.open)}>
+        <summary>
+          🔎 Escolher clube{meta && <span className="muted small"> · selecionado: {meta.name}</span>}
+        </summary>
+        <input className="pf-search" placeholder="🔍 Buscar clube pelo nome" value={search} onChange={(e) => setSearch(e.target.value)} style={{ margin: "12px 0" }} />
+        {query ? (
+          matches.length > 0 ? (
+            <div className="club-grid">{matches.map(clubCard)}</div>
+          ) : (
+            <p className="muted small">Nenhum clube encontrado para &quot;{search}&quot;.</p>
+          )
+        ) : (
+          <>
+            <div className="chips" style={{ margin: "12px 0" }}>
+              {groups.map(({ country, clubCount }) => (
+                <button key={country} className={`chip ${activeCountry === country ? "active" : ""}`} onClick={() => setActiveCountry(country)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="country-flag" src={`/flags/${COUNTRY_INFO[country]?.flag ?? country.toLowerCase()}.png`} alt="" />
+                  {COUNTRY_INFO[country]?.name ?? country} <span className="muted small">({clubCount})</span>
+                </button>
+              ))}
+            </div>
+            {currentComp && (
+              <>
+                {countryGroup!.comps.length > 1 ? (
+                  <div className="chips" style={{ margin: "10px 0" }}>
+                    {countryGroup!.comps.map(({ comp }) => (
+                      <button
+                        key={comp.id}
+                        className={`chip ${comp.id === currentCompId ? "active" : ""}`}
+                        onClick={() => setCompByCountry((s) => ({ ...s, [countryGroup!.country]: comp.id }))}
+                      >
+                        <CompetitionLogo id={comp.id} name={comp.def.short} /> {comp.def.short}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <h5 style={{ margin: "10px 0 8px", display: "flex", alignItems: "center", gap: 8 }}>
+                    <CompetitionLogo id={currentComp.comp.id} name={currentComp.comp.def.short} size="lg" /> {currentComp.comp.def.short}
+                  </h5>
+                )}
+                <div className="club-grid">{currentComp.clubs.map(clubCard)}</div>
+              </>
+            )}
+          </>
         )}
-      </div>
-      {squad && (
-        <SquadTable
-          career={career}
-          clubId={clubId}
-          key={clubId}
-          title={`Elenco · ${squad.name}`}
-          squad={squad}
-          status={status}
-          out={unavailable(status)}
-          compShort={compShort}
-          isActiveComp={isActiveComp}
-          form={career.form ?? {}}
-          base={career.ovrBase ?? {}}
-        />
+      </details>
+      {squad && meta && (
+        <>
+          <div className="card career-hero" style={{ ["--club" as string]: meta.colors.primary, marginBottom: 16 }}>
+            <Crest id={clubId} size="lg" />
+            <div className="hero-info">
+              <h2>{meta.name}</h2>
+              <span className="muted">técnico: {meta.coach ?? "—"}{meta.stadium ? ` · ${meta.stadium}` : ""}</span>
+              <div className="hero-stats">
+                <div className="hero-stat"><span>Força do elenco</span><b>{avgStrength(squad).toFixed(1)}</b></div>
+                {defaultFocus && focusPosition && <div className="hero-stat"><span>{defaultFocus.title}</span><b>{focusPosition}º lugar</b></div>}
+                {fixture && fixtureOpp && (
+                  <div className="hero-stat">
+                    <span>Próximo jogo</span>
+                    <b>{fixture.home === clubId ? "x" : "@"} {fixtureOpp.shortName} · {fmtDate(fixture.date, false)}</b>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+          {clubComps.length > 1 && (
+            <div className="chips" style={{ margin: "0 0 10px" }}>
+              {clubComps.map((c) => (
+                <button
+                  key={c.id}
+                  className={`chip ${c.id === focusCompId ? "active" : ""}`}
+                  onClick={() => setFocusCompByClub((s) => ({ ...s, [clubId]: c.id }))}
+                >
+                  <CompetitionLogo id={c.id} name={c.def.short} /> {c.def.short}
+                </button>
+              ))}
+            </div>
+          )}
+          {focus && <FocusCard career={career} focus={focus} highlightId={clubId} onSeeAll={() => onOpenComp(focus.compId)} />}
+          <SquadTable
+            career={career}
+            clubId={clubId}
+            key={clubId}
+            title={`Elenco · ${squad.name}`}
+            squad={squad}
+            status={status}
+            out={unavailable(status)}
+            compShort={compShort}
+            isActiveComp={isActiveComp}
+            form={career.form ?? {}}
+            base={career.ovrBase ?? {}}
+          />
+        </>
       )}
     </>
   );
