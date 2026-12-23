@@ -379,7 +379,7 @@ const minor: RawParticipant[] = JSON.parse(readFileSync("raw/competitions/brazil
 const foreign: RawParticipant[] = JSON.parse(readFileSync("raw/competitions/foreign-clubs.json", "utf8"));
 
 const STRENGTH: Record<string, number> = { B: 65, C: 61, D: 57, state: 55 };
-const COUNTRY_STRENGTH: Record<string, number> = { ARG: 69, URU: 66, COL: 66, CHI: 65, PAR: 65, ECU: 66, PER: 63, BOL: 61, VEN: 61, MEX: 70 };
+const COUNTRY_STRENGTH: Record<string, number> = { ARG: 69, URU: 66, COL: 66, CHI: 65, PAR: 65, ECU: 66, PER: 63, BOL: 61, VEN: 61, MEX: 70, ENG: 82, ESP: 80, POR: 74 };
 
 function palette(id: string) {
   const colors = ["#1d4ed8", "#b91c1c", "#15803d", "#7c3aed", "#0f766e", "#c2410c", "#334155", "#a16207", "#be185d", "#0369a1"];
@@ -446,6 +446,7 @@ const COUNTRY_LEAGUES: Record<string, string[]> = {
   FRA: ["Ligue 1 McDonald's"],
   ENG: ["Premier League"],
   ESP: ["LALIGA EA SPORTS"],
+  POR: ["Liga Portugal"],
   KSA: ["ROSHN Saudi League"],
   NZL: ["A-League"],
 };
@@ -588,13 +589,14 @@ function normalizeSeason(year: number, prev?: { raw: RawComp[]; year: number }):
       format: c0.format?.phases?.length ? c0.format : p0?.format ?? c0.format,
     };
     const parts = c.participants.map((p) => p.id);
+    const nationalLeagues = new Set(["brasileirao-a", "brasileirao-b", "brasileirao-c", "premier-league", "laliga", "liga-portugal"]);
     const kind: CompDef["kind"] =
-      ["brasileirao-a", "brasileirao-b", "brasileirao-c"].includes(c.id) ? "national-league" : c.id === "copa-do-brasil" ? "national-cup" : ["libertadores", "sul-americana", "recopa"].includes(c.id) ? "continental" : c.id === "supercopa" ? "super" : c.id === "intercontinental" ? "world" : "state";
-    const short: Record<string, string> = { "brasileirao-a": "Brasileirão", "brasileirao-b": "Série B", "brasileirao-c": "Série C", "copa-do-brasil": "Copa do Brasil", libertadores: "Libertadores", "sul-americana": "Sul-Americana", supercopa: "Supercopa", recopa: "Recopa", intercontinental: "Intercontinental" };
+      nationalLeagues.has(c.id) ? "national-league" : c.id === "copa-do-brasil" ? "national-cup" : ["libertadores", "sul-americana", "recopa"].includes(c.id) ? "continental" : c.id === "supercopa" ? "super" : c.id === "intercontinental" ? "world" : "state";
+    const short: Record<string, string> = { "brasileirao-a": "Brasileirão", "brasileirao-b": "Série B", "brasileirao-c": "Série C", "premier-league": "Premier League", laliga: "LaLiga", "liga-portugal": "Liga Portugal", "copa-do-brasil": "Copa do Brasil", libertadores: "Libertadores", "sul-americana": "Sul-Americana", supercopa: "Supercopa", recopa: "Recopa", intercontinental: "Intercontinental" };
     const rawPhases = c.format?.phases ?? [];
     let phases: PhaseDef[] = [];
 
-    if (c.id === "brasileirao-a" || c.id === "brasileirao-b") {
+    if (nationalLeagues.has(c.id)) {
       phases = [{ type: "league", name: "Pontos corridos", clubs: parts, double: true, window: [c.startDate ?? `${year}-01-28`, c.endDate ?? `${year}-12-02`], days: [0, 3, 6] }];
     } else if (c.id === "supercopa") {
       const d = c.startDate ?? `${year}-02-01`;
@@ -773,6 +775,10 @@ for (const meta of Object.values(clubs)) {
     squads[meta.id] = eaSquad(meta, label);
     const top = squads[meta.id].players.map((p) => overallAt(p)).sort((a, b) => b - a).slice(0, 14);
     meta.strength = Math.round(top.reduce((a, b) => a + b, 0) / top.length);
+  } else if (["ENG", "ESP", "POR"].includes(meta.country)) {
+    // AVS e Tondela não constam na base FC 26, mas precisam de elenco para a Liga Portugal ficar jogável.
+    squads[meta.id] = generateSquad(meta);
+    unmatchedForeign.push(`${meta.id} (${meta.name}, ${meta.country}; elenco gerado)`);
   } else unmatchedForeign.push(`${meta.id} (${meta.name}, ${meta.country})`);
 }
 

@@ -20,7 +20,8 @@
     "https://en.wikipedia.org/wiki/2026_Campeonato_Catarinense",
     "https://en.wikipedia.org/wiki/2026_Campeonato_Paraense",
     "https://en.wikipedia.org/wiki/2026_Campeonato_Goiano",
-    "https://en.wikipedia.org/wiki/2026_Campeonato_Cearense"
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Cearense",
+    "https://www.ea.com/games/ea-sports-fc/ratings"
   ],
   "competitions": [
     {
@@ -4479,6 +4480,417 @@
           "tier": "A"
         }
       ]
+    },
+    {
+      "id": "premier-league",
+      "name": "Premier League",
+      "type": "league",
+      "startDate": "2026-02-01",
+      "endDate": "2026-12-15",
+      "format": {
+        "phases": [
+          {
+            "name": "Pontos corridos",
+            "type": "league",
+            "legs": 2,
+            "rounds": 38,
+            "clubs": 20
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "premier-league-afc-bournemouth",
+          "name": "AFC Bournemouth",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-arsenal",
+          "name": "Arsenal",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-aston-villa",
+          "name": "Aston Villa",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-brentford",
+          "name": "Brentford",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-brighton",
+          "name": "Brighton",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-burnley",
+          "name": "Burnley",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-chelsea",
+          "name": "Chelsea",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-crystal-palace",
+          "name": "Crystal Palace",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-everton",
+          "name": "Everton",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-fulham",
+          "name": "Fulham",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-leeds-united",
+          "name": "Leeds United",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-liverpool",
+          "name": "Liverpool",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-man-utd",
+          "name": "Man Utd",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-manchester-city",
+          "name": "Manchester City",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-newcastle-utd",
+          "name": "Newcastle Utd",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-nott-m-forest",
+          "name": "Nott'm Forest",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-spurs",
+          "name": "Spurs",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-sunderland",
+          "name": "Sunderland",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-west-ham",
+          "name": "West Ham",
+          "country": "ENG",
+          "tier": "foreign"
+        },
+        {
+          "id": "premier-league-wolves",
+          "name": "Wolves",
+          "country": "ENG",
+          "tier": "foreign"
+        }
+      ],
+      "notes": "Elencos EA SPORTS FC 26; edição de 2026 adaptada ao calendário anual do simulador."
+    },
+    {
+      "id": "laliga",
+      "name": "LaLiga EA SPORTS",
+      "type": "league",
+      "startDate": "2026-02-01",
+      "endDate": "2026-12-15",
+      "format": {
+        "phases": [
+          {
+            "name": "Pontos corridos",
+            "type": "league",
+            "legs": 2,
+            "rounds": 38,
+            "clubs": 20
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "laliga-athletic-club",
+          "name": "Athletic Club",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-atletico-de-madrid",
+          "name": "Atlético de Madrid",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-ca-osasuna",
+          "name": "CA Osasuna",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-celta",
+          "name": "Celta",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-d-alaves",
+          "name": "D. Alavés",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-elche-cf",
+          "name": "Elche CF",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-fc-barcelona",
+          "name": "FC Barcelona",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-getafe-cf",
+          "name": "Getafe CF",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-girona-fc",
+          "name": "Girona FC",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-levante-ud",
+          "name": "Levante UD",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-r-oviedo",
+          "name": "R. Oviedo",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-rcd-espanyol",
+          "name": "RCD Espanyol",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-rcd-mallorca",
+          "name": "RCD Mallorca",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-rayo-vallecano",
+          "name": "Rayo Vallecano",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-real-betis",
+          "name": "Real Betis",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-real-madrid",
+          "name": "Real Madrid",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-real-sociedad",
+          "name": "Real Sociedad",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-sevilla-fc",
+          "name": "Sevilla FC",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-valencia-cf",
+          "name": "Valencia CF",
+          "country": "ESP",
+          "tier": "foreign"
+        },
+        {
+          "id": "laliga-villarreal-cf",
+          "name": "Villarreal CF",
+          "country": "ESP",
+          "tier": "foreign"
+        }
+      ],
+      "notes": "Elencos EA SPORTS FC 26; edição de 2026 adaptada ao calendário anual do simulador."
+    },
+    {
+      "id": "liga-portugal",
+      "name": "Liga Portugal",
+      "type": "league",
+      "startDate": "2026-02-01",
+      "endDate": "2026-12-15",
+      "format": {
+        "phases": [
+          {
+            "name": "Pontos corridos",
+            "type": "league",
+            "legs": 2,
+            "rounds": 34,
+            "clubs": 18
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "liga-portugal-arouca",
+          "name": "Arouca",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-casa-pia-ac",
+          "name": "Casa Pia AC",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-estoril-praia",
+          "name": "Estoril Praia",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-estrela-amadora",
+          "name": "Estrela Amadora",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-fc-alverca",
+          "name": "FC Alverca",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-fc-famalicao",
+          "name": "FC Famalicão",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-fc-porto",
+          "name": "FC Porto",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-gil-vicente",
+          "name": "Gil Vicente",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-moreirense-fc",
+          "name": "Moreirense FC",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-nacional",
+          "name": "Nacional",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-rio-ave-fc",
+          "name": "Rio Ave FC",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-sc-braga",
+          "name": "SC Braga",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-sl-benfica",
+          "name": "SL Benfica",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-santa-clara",
+          "name": "Santa Clara",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-sporting-cp",
+          "name": "Sporting CP",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-vitoria-sc",
+          "name": "Vitória SC",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-avs-futebol-sad",
+          "name": "AVS Futebol SAD",
+          "country": "POR",
+          "tier": "foreign"
+        },
+        {
+          "id": "liga-portugal-cd-tondela",
+          "name": "CD Tondela",
+          "country": "POR",
+          "tier": "foreign"
+        }
+      ],
+      "notes": "Elencos EA SPORTS FC 26; edição de 2026 adaptada ao calendário anual do simulador."
     }
   ]
 }
