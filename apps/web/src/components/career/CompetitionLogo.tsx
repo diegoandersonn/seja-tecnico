@@ -22,6 +22,9 @@ const LOGOS = new Set([
   "supercopa",
   "recopa",
   "intercontinental",
+  "premier-league",
+  "laliga",
+  "liga-portugal",
 ]);
 
 interface Props {

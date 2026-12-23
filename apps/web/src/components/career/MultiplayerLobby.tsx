@@ -112,6 +112,9 @@ export default function MultiplayerLobby({ careerId, onStarted }: { careerId: st
               ["brasileirao-a", "Série A"],
               ["brasileirao-b", "Série B"],
               ["brasileirao-c", "Série C"],
+              ["premier-league", "Premier League"],
+              ["laliga", "LaLiga"],
+              ["liga-portugal", "Liga Portugal"],
             ] as const
           ).map(([compId, label]) => {
             const clubs = startYear ? leagueClubs(startYear, compId).filter((id) => info?.availableClubs.includes(id)) : [];
