@@ -13,6 +13,7 @@ import { careerApi, type CareerAction, type CareerListItem, type ServerCareer } 
 import MultiplayerLobby from "./career/MultiplayerLobby";
 import MultiplayerPanel, { MULTIPLAYER_REFRESH_EVENT } from "./career/MultiplayerPanel";
 import CareerCard from "./career/CareerCard";
+import ThemeToggle from "./ThemeToggle";
 
 const toSetup = (t: TeamData): MatchSetup => ({ team: t, tactics: { ...t.tactics }, lineup: [...t.lineup] });
 const KEY = "football-sim:v2:";
@@ -290,6 +291,7 @@ export default function App() {
         ))}
         {career?.state.multiplayer?.started && <MultiplayerPanel careerId={career.id} owner={career.role === "owner"} />}
         <div className="sidebar-foot">
+          <ThemeToggle />
           <div className="account-menu">
             <span title={session.user.email}>{session.user.name || session.user.email}</span>
             <button className="btn-link small" onClick={() => void signOut()}>Sair</button>

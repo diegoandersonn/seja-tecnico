@@ -17,10 +17,16 @@ export const metadata: Metadata = {
   description: "Simulação de futebol com overall, táticas e escalações",
 };
 
+// mesma chave e mesma lógica do ThemeToggle: lê a preferência salva ou cai para a do sistema
+const THEME_SCRIPT = `(function(){try{var k="seja-tecnico:theme";var t=localStorage.getItem(k);if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // extensões do navegador costumam injetar atributos em <html>/<body> antes da hidratação
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="pt-BR" data-theme="dark" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );
