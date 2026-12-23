@@ -7,6 +7,8 @@ import { db } from "../db";
 import { career, careerMember } from "../db/schema";
 import { GameError } from "./validate";
 
+export class CareerConflict extends Error {}
+
 export interface CareerRow {
   id: string;
   version: number;
@@ -25,6 +27,11 @@ export function careerView(row: CareerRow): CareerRow {
   state.tacticSets = manager.tacticSets;
   state.activeSet = manager.activeSet;
   state.matchPlan = manager.matchPlan;
+  state.managers = { [row.clubId]: manager };
+  state.transferOffers = state.transferOffers?.filter((offer) => offer.sellerClubId === row.clubId || offer.buyerClubId === row.clubId);
+  if (state.listings) state.listings = Object.fromEntries(Object.entries(state.listings).filter(([, listing]) => listing.clubId === row.clubId));
+  if (state.listingNotices) state.listingNotices = { [row.clubId]: state.listingNotices[row.clubId] };
+  delete state.transferOfferSequence;
   // a notícia de boas-vindas nasce com o clube provisório do lobby
   if (state.multiplayer) {
     const club = WORLD.clubs[row.clubId]?.name;
@@ -103,9 +110,9 @@ export async function saveCareer(userId: string, row: CareerRow) {
   const [saved] = await db
     .update(career)
     .set({ state: row.state, version: sql`${career.version} + 1`, year: row.state.year, date: row.state.date, clubId: row.state.userClubId })
-    .where(eq(career.id, row.id))
+    .where(and(eq(career.id, row.id), eq(career.version, row.version)))
     .returning({ version: career.version });
-  if (!saved) return;
+  if (!saved) throw new CareerConflict("A carreira foi alterada. Atualize os dados para continuar.");
   row.version = saved.version;
   remember(row.id, row.version, row.state);
 }

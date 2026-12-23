@@ -6,6 +6,7 @@ import { career, careerInvite, careerMember, user } from "../db/schema";
 import { GameError } from "./validate";
 import { loadCareer, saveCareer, type CareerRow } from "./store";
 import { managerState } from "@seja/engine/world/career";
+import { closeClubNegotiations } from "@seja/engine/world/transfers";
 
 const tokenHash = (token: string) => createHash("sha256").update(token).digest("hex");
 const isPendingClub = (clubId: string) => clubId.startsWith("__pending__");
@@ -103,6 +104,7 @@ export async function removeLobbyMember(ownerId: string, careerId: string, membe
   if (!member) throw new GameError("Participante não encontrado");
   await db.delete(careerMember).where(and(eq(careerMember.careerId, careerId), eq(careerMember.userId, memberId)));
   if (!isPendingClub(member.clubId)) {
+    closeClubNegotiations(row.state, member.clubId);
     row.state.humanClubIds = (row.state.humanClubIds ?? []).filter((clubId) => clubId !== member.clubId);
     delete row.state.managers?.[member.clubId];
     await saveCareer(ownerId, row);

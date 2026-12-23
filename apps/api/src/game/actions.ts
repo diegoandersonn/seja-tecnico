@@ -2,11 +2,14 @@ import type { MatchResult, MatchOptions, MatchSetup, SetPieceTakers, SimulationM
 import { squadOf } from "@seja/engine/world/clubs";
 import { advance, buy, endSeason, marketList, prepareMatch, recordResult, sell, simulateUserFixture, withManager } from "@seja/engine/world/career";
 import type { WorldCareer } from "@seja/engine/world/types";
+import { applyTransferAction, type TransferAction } from "@seja/engine/world/transfers";
 import { WORLD } from "@seja/data";
+import { z } from "zod";
 import { GameError, sanitizeSetPieces, sanitizeTeamChoice } from "./validate";
 
 /** Ações que o site pode pedir. Cada uma é executada e validada aqui, no servidor. */
 export type Action =
+  | TransferAction
   | { type: "advance" }
   | { type: "simulate"; fixtureId: string; mode?: SimulationMode }
   | { type: "endSeason" }
@@ -27,6 +30,7 @@ export interface PreparedMatch {
 }
 
 export interface ActionOutcome {
+  notice?: string;
   /** resultado de uma partida simulada (com os lances, para a animação) */
   result?: MatchResult;
   /** jogo do usuário que ficou pendente depois de avançar */
@@ -35,6 +39,21 @@ export interface ActionOutcome {
   /** setup para a animação ao vivo rodar no navegador (carreira solo contra a IA) */
   prepared?: PreparedMatch;
 }
+
+const playerId = z.string().min(1);
+const offerId = z.number().int().positive();
+const price = z.number().min(0).max(1_000_000);
+const playersIn = z.array(playerId).max(32).optional();
+const transferActionSchema = z.union([
+  z.object({ type: z.literal("listPlayer"), playerId, minPrice: price.optional() }),
+  z.object({ type: z.literal("unlistPlayer"), playerId }),
+  z.object({ type: z.literal("setNotForSale"), playerId, value: z.boolean() }),
+  z.object({ type: z.literal("proposeTransfer"), playerId, toClubId: z.string().min(1), price, playersIn }),
+  z.object({ type: z.literal("respondOffer"), offerId, action: z.enum(["accept", "reject"]) }),
+  z.object({ type: z.literal("respondTransfer"), offerId, action: z.enum(["accept", "reject"]) }),
+  z.object({ type: z.literal("respondTransfer"), offerId, action: z.literal("counter"), counterPrice: price, counterPlayersIn: playersIn }),
+  z.object({ type: z.literal("withdrawTransfer"), offerId }),
+]);
 
 /** Jogo do usuário marcado para hoje e ainda não disputado. */
 export function pendingTodayFixture(c: WorldCareer, fixtureId: string, clubId = c.userClubId) {
@@ -96,6 +115,17 @@ function applyManagerAction(c: WorldCareer, a: Action, me: string): ActionOutcom
       const err = sell(WORLD, c, a.playerId);
       if (err) throw new GameError(err);
       return {};
+    }
+    case "listPlayer":
+    case "unlistPlayer":
+    case "setNotForSale":
+    case "respondOffer":
+    case "proposeTransfer":
+    case "respondTransfer":
+    case "withdrawTransfer": {
+      const { error, notice } = applyTransferAction(WORLD, c, transferActionSchema.parse(a));
+      if (error) throw new GameError(error);
+      return { notice };
     }
     case "setTacticSets": {
       if (!Array.isArray(a.sets) || !a.sets.length || a.sets.length > 5) throw new GameError("Use de 1 a 5 planos");

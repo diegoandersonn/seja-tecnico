@@ -1,5 +1,6 @@
 import type { MatchOptions, MatchResult, MatchSetup, Position, SetPieceTakers, SimulationMode, Tactics } from "@seja/engine";
 import type { WorldCareer } from "@seja/engine/world/types";
+import type { TransferAction } from "@seja/engine/world/transfers";
 
 export interface PreparedMatch {
   home: MatchSetup;
@@ -45,6 +46,7 @@ export interface CareerListItem {
 }
 
 export type CareerAction =
+  | TransferAction
   | { type: "advance" }
   | { type: "simulate"; fixtureId: string; mode?: SimulationMode }
   | { type: "endSeason" }
@@ -57,11 +59,17 @@ export type CareerAction =
   | { type: "prepareLive"; fixtureId: string }
   | { type: "recordDetailedResult"; fixtureId: string; result: MatchResult };
 
+export class CareerApiError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+  }
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`/api${path}`, { ...init, headers: { "content-type": "application/json", ...init?.headers }, credentials: "include" });
   if (!res.ok) {
     const body = (await res.json().catch(() => null)) as { error?: string } | null;
-    throw new Error(body?.error ?? "Não foi possível comunicar com o servidor");
+    throw new CareerApiError(body?.error ?? "Não foi possível comunicar com o servidor", res.status);
   }
   return res.status === 204 ? (undefined as T) : (res.json() as Promise<T>);
 }
@@ -99,7 +107,7 @@ export const careerApi = {
   liveTactics: (id: string, tactics: Partial<Tactics>) => request<void>(`/live/${id}/tactics`, { method: "POST", body: JSON.stringify({ tactics }) }),
   liveSubstitute: (id: string, outId: string, inId: string) => request<void>(`/live/${id}/substitute`, { method: "POST", body: JSON.stringify({ outId, inId }) }),
   action: (career: ServerCareer, action: CareerAction) =>
-    request<{ state: WorldCareer; version: number; result?: MatchResult; userFixtureId?: string; seasonOver?: boolean; prepared?: PreparedMatch }>(`/careers/${career.id}/actions`, {
+    request<{ state: WorldCareer; version: number; result?: MatchResult; userFixtureId?: string; seasonOver?: boolean; prepared?: PreparedMatch; notice?: string }>(`/careers/${career.id}/actions`, {
       method: "POST",
       body: JSON.stringify({ type: action.type, action, version: career.version }),
     }),

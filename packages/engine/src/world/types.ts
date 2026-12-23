@@ -186,6 +186,31 @@ export interface SeasonHistory {
   }[];
 }
 
+export interface TransferListing {
+  clubId: string;
+  windowEnd: string;
+  minPrice?: number;
+}
+
+export interface TransferOffer {
+  id: number;
+  playerId: string;
+  playerName: string;
+  sellerClubId: string;
+  buyerClubId: string;
+  price: number;
+  playersIn: string[];
+  exchangeNames?: string[];
+  origin: "listing" | "unsolicited" | "human";
+  status: "pending" | "scheduled" | "completed" | "rejected" | "expired" | "withdrawn" | "cancelled";
+  round: number;
+  turnClubId: string;
+  date: string;
+  expiresDate: string;
+  scheduledDate?: string;
+  reason?: string;
+}
+
 export interface WorldCareer {
   version: 3;
   startYear: number;
@@ -214,7 +239,12 @@ export interface WorldCareer {
   trophies: { year: number; comp: string }[];
   news: { date: string; text: string }[];
   /** transferências registradas para o feed de mercado (IA-IA e do técnico humano) */
-  transfers?: { date: string; playerId: string; playerName: string; position: Position; from: string; to: string; price: number }[];
+  transfers?: { date: string; playerId: string; playerName: string; position: Position; from: string; to: string; price: number; exchange?: string[] }[];
+  listings?: Record<string, TransferListing>;
+  notForSale?: string[];
+  transferOffers?: TransferOffer[];
+  transferOfferSequence?: number;
+  listingNotices?: Record<string, string>;
   /** jogos do usuário em temporadas anteriores (sem o relatório completo) */
   archive?: (Fixture & { year: number; compName: string; phaseName: string })[];
   /** evolução: progresso fracionário de overall por jogador (soma até virar ±1) */

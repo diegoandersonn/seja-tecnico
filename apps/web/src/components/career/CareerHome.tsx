@@ -8,6 +8,7 @@ import { squadOf } from "@seja/engine/world/clubs";
 import { START_TODAY, avgStrength, compName, isTransferWindowOpen, marketList, nextUserFixture, type Offer } from "@seja/engine/world/career";
 import { fmtDate } from "@seja/engine/world/dates";
 import { sortRows } from "@seja/engine/world/competition";
+import { isCommitted, reservedBudget } from "@seja/engine/world/transfers";
 import type { CompKind, CompState, Fixture, WorldCareer } from "@seja/engine/world/types";
 import { WORLD, brazilianLeagueClubs, competitionsOf, leagueClubs, serieAClubs } from "@seja/data";
 import MatchReport from "../MatchReport";
@@ -25,11 +26,12 @@ import PlayerDetail from "./PlayerDetail";
 import type { CareerAction, PreparedMatch } from "@/lib/career-api";
 import MultiplayerLiveMatch from "./MultiplayerLiveMatch";
 import { LiveMatch } from "../LiveMatch";
+import { PlayerTransferActions, TransferInbox, type TransferControls } from "./Transfers";
 
 interface Props {
   career: WorldCareer | null;
   onCreate: (year: 2026 | 2027, clubId: string) => Promise<void>;
-  onAction: (action: CareerAction) => Promise<{ state: WorldCareer; version: number; result?: MatchResult; userFixtureId?: string; prepared?: PreparedMatch }>;
+  onAction: (action: CareerAction) => Promise<{ state: WorldCareer; version: number; result?: MatchResult; userFixtureId?: string; prepared?: PreparedMatch; notice?: string }>;
   onReady: (fixtureId: string, ready?: boolean) => Promise<void>;
   /** Partida em que este técnico já marcou "pronto" (multiplayer). */
   readyFixtureId?: string | null;
@@ -303,12 +305,15 @@ function Dashboard({
   const squad = squadOf(world, career, career.userClubId);
   const next = nextUserFixture(career);
   const seasonOver = career.comps.every((x) => x.done);
+  const pendingOffers = career.transferOffers?.filter((offer) => offer.status === "pending" && offer.turnClubId === career.userClubId).length ?? 0;
 
   const act = async (action: CareerAction) => {
     setBusy(true);
     setMsg("");
     try {
-      return await onAction(action);
+      const result = await onAction(action);
+      if (result.notice) setMsg(result.notice);
+      return result;
     } catch (error) {
       setMsg(error instanceof Error ? error.message : "Não foi possível salvar a ação");
       return undefined;
@@ -505,7 +510,7 @@ function Dashboard({
             ["tactics", "📋 Tática"],
             ["squad", "👥 Elenco"],
             ["others", "🔎 Outros elencos"],
-            ["market", "💰 Mercado"],
+            ["market", `💰 Mercado${pendingOffers ? ` (${pendingOffers})` : ""}`],
             ["club", "🏟️ Clube"],
             ["history", "📚 Histórico"],
           ] as const
@@ -699,7 +704,7 @@ function Dashboard({
             squad={squad}
             status={status}
             out={out}
-            onSell={(p) => confirm(`Vender ${p.name} por ${(playerValue(p) * 0.9).toFixed(1)} mi?`) && void act({ type: "sell", playerId: p.id })}
+            transferControls={{ busy, act }}
             onNumber={(p, n) => void act({ type: "setNumber", playerId: p.id, number: n })}
           />
       )}
@@ -707,13 +712,19 @@ function Dashboard({
       {tab === "others" && (
         <OtherSquads
           career={career}
+          transferControls={{ busy, act }}
           compShort={shortComp}
           isActiveComp={isActiveComp}
           onOpenComp={(id) => { setCompId(id); setTab("comps"); }}
         />
       )}
 
-      {tab === "market" && <Market career={career} onBuy={(offer) => void act({ type: "buy", playerId: offer.player.id, clubId: offer.clubId })} />}
+      {tab === "market" && (
+        <>
+          <TransferInbox career={career} busy={busy} act={act} />
+          <Market career={career} onBuy={(offer) => void act({ type: "buy", playerId: offer.player.id, clubId: offer.clubId })} />
+        </>
+      )}
 
       {tab === "club" && (
         <div className="two-cols">
@@ -872,7 +883,7 @@ function SquadTable({
   squad,
   status,
   out,
-  onSell,
+  transferControls,
   onNumber,
   title = "Elenco",
   compShort,
@@ -887,7 +898,7 @@ function SquadTable({
   squad: TeamData;
   status: SquadStatus | undefined;
   out: Set<string>;
-  onSell?: (p: Player) => void;
+  transferControls?: TransferControls;
   onNumber?: (p: Player, n: number) => void;
   title?: string;
   compShort: (id: string) => string;
@@ -997,7 +1008,7 @@ function SquadTable({
                 out={out}
                 starter={squad.lineup.includes(p.id)}
                 onNumber={onNumber}
-                onSell={onSell}
+                showTransfer={Boolean(transferControls)}
                 career={career}
                 clubId={clubId}
                 status={status}
@@ -1020,7 +1031,7 @@ function SquadTable({
           career={career}
           status={status}
           onClose={() => setDetailId(null)}
-          actions={onSell && <button className="btn-secondary" onClick={() => { setDetailId(null); onSell(detail); }}>Vender por {(playerValue(detail) * 0.9).toFixed(1)} mi</button>}
+          actions={transferControls && <PlayerTransferActions key={detail.id} career={career} player={detail} clubId={clubId} {...transferControls} />}
         />
       )}
     </div>
@@ -1050,7 +1061,7 @@ function SquadRow({
   out,
   starter,
   onNumber,
-  onSell,
+  showTransfer,
   career,
   clubId,
   status,
@@ -1068,7 +1079,7 @@ function SquadRow({
   out: Set<string>;
   starter: boolean;
   onNumber?: (p: Player, n: number) => void;
-  onSell?: (p: Player) => void;
+  showTransfer?: boolean;
   career?: WorldCareer;
   clubId?: string;
   status?: SquadStatus;
@@ -1137,7 +1148,11 @@ function SquadRow({
         </>
       )}
       <td className="small">{situation}</td>
-      <td>{onSell && <button className="btn-link" onClick={() => onSell(p)}>vender</button>}</td>
+      <td>{showTransfer && (
+        <button className="btn-link" onClick={onDetail}>
+          {career?.listings?.[p.id] ? "Listado" : career && isCommitted(career, p.id) ? "Agendado" : career?.notForSale?.includes(p.id) ? "Não vendável" : "Negociar"}
+        </button>
+      )}</td>
     </tr>
   );
 }
@@ -1183,11 +1198,13 @@ const KIND_ORDER: CompKind[] = ["national-league", "national-cup", "continental"
 
 function OtherSquads({
   career,
+  transferControls,
   compShort,
   isActiveComp,
   onOpenComp,
 }: {
   career: WorldCareer;
+  transferControls: TransferControls;
   compShort: (id: string) => string;
   isActiveComp: (id: string) => boolean;
   onOpenComp: (compId: string) => void;
@@ -1365,6 +1382,7 @@ function OtherSquads({
             career={career}
             clubId={clubId}
             key={clubId}
+            transferControls={career.humanClubIds?.includes(clubId) ? transferControls : undefined}
             title={`Elenco · ${squad.name}`}
             squad={squad}
             status={status}
@@ -1415,7 +1433,7 @@ function TransferFeed({ career, compact = false, singleColumn = false }: { caree
       <span className="muted">→</span>
       <Crest id={t.to} size="xs" />
       <span className="transfer-club">{WORLD.clubs[t.to]?.shortName ?? t.to}</span>
-      <span className="transfer-price">{t.price.toFixed(1)} mi</span>
+      <span className="transfer-price" title={t.exchange?.join(", ")}>{t.price.toFixed(1)} mi{t.exchange?.length ? ` + ${t.exchange.length} na troca` : ""}</span>
     </div>
   );
   return (
@@ -1446,9 +1464,10 @@ function Market({ career, onBuy }: { career: WorldCareer; onBuy: (offer: Offer) 
   const [limit, setLimit] = useState(100);
   const [detail, setDetail] = useState<Offer | null>(null);
   const windowOpen = isTransferWindowOpen(career.date);
+  const availableBudget = Math.round((career.budget - reservedBudget(career)) * 10) / 10;
   const serieA = useMemo(() => new Set(serieAClubs(career.startYear)), [career.startYear]);
   const all = useMemo(() => {
-    const list = marketList(WORLD, career, { maxPrice: onlyAffordable ? career.budget : undefined });
+    const list = marketList(WORLD, career, { maxPrice: onlyAffordable ? availableBudget : undefined });
     return list.filter((o) => {
       const meta = WORLD.clubs[o.clubId];
       if (scope === "all") return true;
@@ -1457,7 +1476,7 @@ function Market({ career, onBuy }: { career: WorldCareer; onBuy: (offer: Offer) 
       if (scope === "exterior") return meta?.country !== "BRA";
       return o.clubId === scope;
     });
-  }, [career, onlyAffordable, scope, serieA]);
+  }, [career, availableBudget, onlyAffordable, scope, serieA]);
   const getters = useMemo(() => ({ price: (o: Offer) => o.price }), []);
   const { filter, setFilter, list, sortBy } = usePlayerFilter(all, offerPlayer, getters);
   const clubs = useMemo(
@@ -1485,7 +1504,7 @@ function Market({ career, onBuy }: { career: WorldCareer; onBuy: (offer: Offer) 
       <div className="card-title nowrap">
         <h3>Mercado de transferências</h3>
         <span className={`tag ${windowOpen ? "green" : ""}`}>Janela de transferências {windowOpen ? "aberta" : "fechada"}</span>
-        <span className="tag gold">Orçamento: {career.budget.toFixed(1)} mi</span>
+        <span className="tag gold">Orçamento disponível: {availableBudget.toFixed(1)} mi</span>
       </div>
       <div className="chips">
         {PRESETS.map((p) => (
@@ -1566,7 +1585,7 @@ function Market({ career, onBuy }: { career: WorldCareer; onBuy: (offer: Offer) 
           career={career}
           onClose={() => setDetail(null)}
           actions={
-            <button className="btn-primary" disabled={!windowOpen || detail.price > career.budget} onClick={() => doBuy(detail)}>
+            <button className="btn-primary" disabled={!windowOpen || detail.price > availableBudget} onClick={() => doBuy(detail)}>
               {windowOpen ? `Contratar por ${detail.price.toFixed(1)} mi` : "Janela fechada"}
             </button>
           }

@@ -9,7 +9,7 @@ import TacticsLab from "./TacticsLab";
 import Friendly, { type FriendlyOptions } from "./Friendly";
 import CareerHome from "./career/CareerHome";
 import { authClient } from "@/lib/auth-client";
-import { careerApi, type CareerAction, type CareerListItem, type ServerCareer } from "@/lib/career-api";
+import { CareerApiError, careerApi, type CareerAction, type CareerListItem, type ServerCareer } from "@/lib/career-api";
 import MultiplayerLobby from "./career/MultiplayerLobby";
 import MultiplayerPanel, { MULTIPLAYER_REFRESH_EVENT } from "./career/MultiplayerPanel";
 import CareerCard from "./career/CareerCard";
@@ -193,7 +193,9 @@ export default function App() {
   // sem precisar atualizar manualmente o navegador.
   useEffect(() => {
     if (!career?.id || !career.state.multiplayer?.started) return;
-    const refresh = () => careerApi.changes(career.id, career.version).then((next) => next && setCareer(next)).catch(() => undefined);
+    const refresh = () => careerApi.changes(career.id, career.version).then((next) => {
+      if (next) setCareer((current) => current?.id === next.id && current.version < next.version ? next : current);
+    }).catch(() => undefined);
     const timer = window.setInterval(refresh, 3_000);
     return () => window.clearInterval(timer);
   }, [career?.id, career?.version, career?.state.multiplayer?.started]);
@@ -210,9 +212,19 @@ export default function App() {
   };
   const action = async (input: CareerAction) => {
     if (!career) throw new Error("Carreira não carregada");
-    const result = await careerApi.action(career, input);
-    setCareer({ ...career, state: result.state, version: result.version });
-    return result;
+    try {
+      const result = await careerApi.action(career, input);
+      setCareer((current) => current?.id === career.id && current.version < result.version
+        ? { ...current, state: result.state, version: result.version }
+        : current);
+      return result;
+    } catch (error) {
+      if (error instanceof CareerApiError && error.status === 409) {
+        const next = await careerApi.get(career.id);
+        setCareer((current) => current?.id === next.id && current.version < next.version ? next : current);
+      }
+      throw error;
+    }
   };
   const deleteCareerById = async (id: string) => {
     await careerApi.remove(id);

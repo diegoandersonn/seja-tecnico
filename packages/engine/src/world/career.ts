@@ -5,6 +5,7 @@ import { playerValue, youthPlayer } from "../career";
 import type { MatchOptions, MatchResult, MatchSetup, Player, Position, TeamData } from "../types";
 import { applyFixture, knockoutContext, newCompState, rescheduleAll, sortRows, startPhase } from "./competition";
 import { addDays, shiftYear } from "./dates";
+import { auctionPlayer, processTransferDays, reservedBudget } from "./transfers";
 import { squadOf, type WorldData } from "./clubs";
 import { ageOn, initializePotentialProfiles, passTime, trackPerformance, withForm } from "./development";
 import type { ClubManagerState, CompDef, CompState, EntrantRef, Fixture, SeasonDef, WorldCareer } from "./types";
@@ -119,15 +120,16 @@ function moveDate(world: WorldData, c: WorldCareer, to: string) {
   for (const b of birthdays) news(c, b);
   for (const ch of changes) news(c, `${ch.to > ch.from ? "📈" : "📉"} ${ch.name}: overall ${ch.from} → ${ch.to}`);
   for (const ch of potentialChanges) news(c, `🌟 ${ch.name}: projeção de potencial ${ch.from} → ${ch.to}`);
+  processTransferDays(world, c, from, to);
   simulateAiMarket(world, c);
 }
 
-function news(c: WorldCareer, text: string) {
-  c.news.unshift({ date: c.date, text });
+export function news(c: WorldCareer, text: string, date = c.date) {
+  c.news.unshift({ date, text });
   if (c.news.length > 200) c.news.length = 200;
 }
 
-function recordTransfer(c: WorldCareer, transfer: NonNullable<WorldCareer["transfers"]>[number]) {
+export function recordTransfer(c: WorldCareer, transfer: NonNullable<WorldCareer["transfers"]>[number]) {
   c.transfers ??= [];
   c.transfers.unshift(transfer);
   if (c.transfers.length > 100) c.transfers.length = 100;
@@ -270,12 +272,13 @@ export function advance(world: WorldData, c: WorldCareer, opts: { untilDate?: st
     if (!pending.length) {
       if (c.comps.every((x) => x.done)) return { seasonOver: true };
       // fase aguardando outra competição: avança um dia
-      c.date = addDays(c.date, 1);
+      if (opts.untilDate && c.date >= opts.untilDate) return {};
+      moveDate(world, c, addDays(c.date, 1));
       continue;
     }
     const day = pending[0].date;
     if (opts.untilDate && day > opts.untilDate) {
-      c.date = opts.untilDate;
+      if (opts.untilDate > c.date) moveDate(world, c, opts.untilDate);
       return {};
     }
     if (day > c.date) moveDate(world, c, day);
@@ -555,7 +558,7 @@ export function buy(world: WorldData, c: WorldCareer, offer: Offer): string | nu
   if ((c.humanClubIds ?? []).includes(offer.clubId)) return "Clube de outro técnico não negocia jogadores";
   if (!isTransferWindowOpen(c.date)) return "A janela de transferências está fechada";
   const mine = squadOf(world, c, c.userClubId);
-  if (offer.price > c.budget) return "Orçamento insuficiente";
+  if (Math.round(offer.price * 10) > Math.round((c.budget - reservedBudget(c)) * 10)) return "Orçamento disponível insuficiente";
   if (mine.players.length >= 32) return "Elenco cheio (máximo 32)";
   const seller = squadOf(world, c, offer.clubId);
   if (seller.players.length <= 18) return "O clube vendedor não negocia: elenco curto";
@@ -575,28 +578,5 @@ export function buy(world: WorldData, c: WorldCareer, offer: Offer): string | nu
 }
 
 export function sell(world: WorldData, c: WorldCareer, playerId: string): string | null {
-  if (!isTransferWindowOpen(c.date)) return "A janela de transferências está fechada";
-  const mine = squadOf(world, c, c.userClubId);
-  const p = mine.players.find((x) => x.id === playerId);
-  if (!p) return "Jogador não encontrado";
-  if (mine.players.length <= 18) return "Elenco mínimo de 18 jogadores";
-  if (p.position === "GK" && mine.players.filter((x) => x.position === "GK").length <= 2) return "Você precisa de pelo menos 2 goleiros";
-  const rng = seasonRng(c);
-  const humans = new Set(c.humanClubIds ?? [c.userClubId]);
-  const buyers = Object.keys(world.squads).filter((id) => !humans.has(id) && world.clubs[id]?.country === "BRA");
-  const buyer = buyers[Math.floor(rng() * buyers.length)];
-  const price = Math.round(playerValue(p) * 0.9 * 10) / 10;
-  c.budget = Math.round((c.budget + price) * 10) / 10;
-  const remaining = mine.players.filter((x) => x.id !== playerId);
-  const lineup = mine.lineup.includes(playerId)
-    ? rotatedSetup({ team: { ...mine, players: remaining }, tactics: mine.tactics, lineup: mine.lineup.map((x) => (x === playerId ? "" : x)) }, emptyStatus(mine)).lineup
-    : mine.lineup;
-  c.squads[c.userClubId] = { ...mine, players: remaining, lineup };
-  if (buyer) {
-    const b = squadOf(world, c, buyer);
-    c.squads[buyer] = { ...b, players: [...b.players, p] };
-    recordTransfer(c, { date: c.date, playerId: p.id, playerName: p.name, position: p.position, from: c.userClubId, to: buyer, price });
-  }
-  news(c, `${p.name} vendido ao ${world.clubs[buyer]?.name ?? "exterior"} por ${price} mi.`);
-  return null;
+  return auctionPlayer(world, c, playerId);
 }

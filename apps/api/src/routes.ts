@@ -3,7 +3,7 @@ import { Hono } from "hono";
 import { auth } from "./auth";
 import { applyAction, type Action } from "./game/actions";
 import { finishLive, getLive, heartbeatLive, liveSubstitute, liveTactics, pauseLive, pollLive, resumeLive, startLive } from "./game/live";
-import { careerHead, careerView, createCareer, deleteCareer, loadCareer, saveCareer, withCareerLock } from "./game/store";
+import { CareerConflict, careerHead, careerView, createCareer, deleteCareer, loadCareer, saveCareer, withCareerLock } from "./game/store";
 import { listCareers } from "./game/summary";
 import { GameError } from "./game/validate";
 import { assertAdminCanAdvance, createInvite, inviteInfo, joinInvite, multiplayerInfo, removeLobbyMember, selectLobbyClub, setReady, startMultiplayerCareer } from "./game/multiplayer";
@@ -64,7 +64,8 @@ gameRoutes.post("/careers/:id/multiplayer/club", async (c) => {
 });
 
 gameRoutes.delete("/careers/:id/multiplayer/members/:memberId", async (c) => {
-  await removeLobbyMember(c.get("user").id, idSchema.parse(c.req.param("id")), c.req.param("memberId"));
+  const id = idSchema.parse(c.req.param("id"));
+  await withCareerLock(id, () => removeLobbyMember(c.get("user").id, id, c.req.param("memberId")));
   return c.body(null, 204);
 });
 
@@ -88,7 +89,7 @@ gameRoutes.post("/careers/:id/actions", async (c) => {
     if (row.state.multiplayer && !row.state.multiplayer.started) {
       throw new GameError("A carreira multiplayer ainda está no lobby. Envie o convite e inicie a carreira.");
     }
-    if (row.version !== body.version) return c.json({ error: "A carreira foi alterada em outra aba. Atualize a página.", version: row.version }, 409);
+    if (row.version !== body.version) throw new CareerConflict("A carreira foi alterada. Os dados serão atualizados.");
     const action = { ...(body.action as object), type: body.type } as Action;
     if (action.type === "advance") await assertAdminCanAdvance(c.get("user").id, row);
     if (row.role !== "owner" && (action.type === "advance" || action.type === "endSeason")) {
@@ -141,6 +142,7 @@ gameRoutes.post("/live/:id/resume", async (c) => {
 gameRoutes.post("/live/:id/finish", async (c) => c.json(await finishLive(c.get("user").id, idSchema.parse(c.req.param("id")))));
 
 export function apiError(error: unknown) {
+  if (error instanceof CareerConflict) return { status: 409 as const, message: error.message };
   if (error instanceof GameError || error instanceof z.ZodError) return { status: 400 as const, message: error instanceof GameError ? error.message : "Pedido inválido" };
   return null;
 }
