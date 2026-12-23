@@ -7,6 +7,7 @@ import { sortRows } from "@seja/engine/world/competition";
 import CompetitionLogo from "./CompetitionLogo";
 import Crest from "./Crest";
 import { fmtDate } from "@seja/engine/world/dates";
+import { BRASILEIRAO_A_ZONES, leagueZone, type LeagueZone } from "./leagueZones";
 import type { CompState, Fixture, Row, WorldCareer } from "@seja/engine/world/types";
 
 interface Props {
@@ -34,24 +35,30 @@ export default function CompetitionView({ world, career, comp, onOpenFixture }: 
   const scorers = stats.filter((s) => s.goals > 0).sort((a, b) => b.goals - a.goals || b.assists - a.assists).slice(0, 10);
   const assists = stats.filter((s) => s.assists > 0).sort((a, b) => b.assists - a.assists).slice(0, 10);
 
-  const table = (rows: Row[], highlight: number) => (
-    <table className="data league-table">
-      <thead>
-        <tr><th>#</th><th>Clube</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th><th>Últimos</th></tr>
-      </thead>
-      <tbody>
-        {sortRows(rows).map((r, i) => (
-          <tr key={r.id} className={`${r.id === career.userClubId ? "mine" : ""} ${i < highlight ? "qualify" : ""}`}>
-            <td>{i + 1}</td>
-            <td><span className="club-cell"><Crest id={r.id} size="xs" />{name(r.id)}</span></td>
-            <td><b>{r.pts}</b></td>
-            <td>{r.p}</td><td>{r.w}</td><td>{r.d}</td><td>{r.l}</td><td>{r.gf}</td><td>{r.ga}</td><td>{r.gf - r.ga}</td>
-            <td>{r.form.split("").map((f, j) => <span key={j} className={`form form-${f}`}>{{ W: "V", D: "E", L: "D" }[f as "W"]}</span>)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
+  const table = (rows: Row[], zoneOf: (pos: number, total: number) => LeagueZone) => {
+    const sorted = sortRows(rows);
+    return (
+      <table className="data league-table">
+        <thead>
+          <tr><th>#</th><th>Clube</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th><th>Últimos</th></tr>
+        </thead>
+        <tbody>
+          {sorted.map((r, i) => (
+            <tr key={r.id} className={`${r.id === career.userClubId ? "mine" : ""} ${zoneOf(i + 1, sorted.length)}`}>
+              <td>{i + 1}</td>
+              <td><span className="club-cell"><Crest id={r.id} size="xs" />{name(r.id)}</span></td>
+              <td><b>{r.pts}</b></td>
+              <td>{r.p}</td><td>{r.w}</td><td>{r.d}</td><td>{r.l}</td><td>{r.gf}</td><td>{r.ga}</td><td>{r.gf - r.ga}</td>
+              <td>{r.form.split("").map((f, j) => <span key={j} className={`form form-${f}`}>{{ W: "V", D: "E", L: "D" }[f as "W"]}</span>)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    );
+  };
+  // só a Série A tem vagas de Libertadores/Sul-Americana; as demais mostram só a linha de corte simples
+  const isBrasileiraoA = comp.id === "brasileirao-a" && def.type === "league";
+  const simpleZone = (cutoff: number) => (pos: number): LeagueZone => (pos <= cutoff ? "qualify" : "");
 
   return (
     <div className="card">
@@ -69,14 +76,26 @@ export default function CompetitionView({ world, career, comp, onOpenFixture }: 
 
       {!ph.started && <p className="muted">Fase ainda não começou ({fmtDate(def.window[0], false)}).</p>}
 
-      {ph.table && table(ph.table, def.type === "league" ? def.advance ?? (comp.def.kind === "national-league" ? 6 : 0) : 0)}
+      {ph.table &&
+        table(ph.table, isBrasileiraoA ? leagueZone : simpleZone(def.type === "league" ? def.advance ?? (comp.def.kind === "national-league" ? 6 : 0) : 0))}
+
+      {isBrasileiraoA && (
+        <div className="table-legend">
+          {BRASILEIRAO_A_ZONES.map(({ zone, label, dot }) => (
+            <span key={zone} className="table-legend-item">
+              <i style={{ background: dot }} />
+              {label}
+            </span>
+          ))}
+        </div>
+      )}
 
       {ph.groups && (
         <div className="groups-grid">
           {ph.groups.map((g) => (
             <div key={g.name}>
               <h4>Grupo {g.name}</h4>
-              {table(g.table, def.type === "groups" ? def.advance : 0)}
+              {table(g.table, simpleZone(def.type === "groups" ? def.advance : 0))}
             </div>
           ))}
         </div>

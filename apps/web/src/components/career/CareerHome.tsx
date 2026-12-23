@@ -19,6 +19,7 @@ import CalendarView from "./CalendarView";
 import CareerHistory from "./CareerHistory";
 import Crest from "./Crest";
 import CompetitionLogo from "./CompetitionLogo";
+import { leagueZone } from "./leagueZones";
 import { EMPTY_FILTER, PlayerFilterBar, SortTh, usePlayerFilter, type PlayerFilterState } from "../PlayerFilter";
 import PlayerDetail from "./PlayerDetail";
 import type { CareerAction, PreparedMatch } from "@/lib/career-api";
@@ -783,7 +784,7 @@ function compFocus(comp: CompState, clubId: string): Focus | null {
     return {
       ...base,
       subtitle: national ? `${def.name} · rodada ${Math.max(0, ...sorted.map((r) => r.p))}` : def.name,
-      rows: all.length > 12 ? all.filter(({ pos }) => pos <= 6 || Math.abs(pos - mine) <= 1 || (national && pos > all.length - 2)) : all,
+      rows: all.length > 12 ? all.filter(({ pos }) => pos <= 7 || Math.abs(pos - mine) <= 1 || (national && pos > all.length - 2)) : all,
       zone: (pos: number) => (national ? leagueZone(pos, sorted.length) : pos <= adv ? "qualify" : ""),
     };
   }
@@ -1366,9 +1367,6 @@ function OtherSquads({
     </>
   );
 }
-
-/** Faixas do Brasileirão: G6 vai à Libertadores, 7º–12º à Sul-Americana, Z4 é rebaixamento. */
-const leagueZone = (pos: number, total: number) => (pos <= 6 ? "qualify" : pos <= 12 ? "sula" : pos > total - 4 ? "relegate" : "");
 
 function deltaCell(d: number) {
   if (!d) return <span className="muted">—</span>;

@@ -19,6 +19,7 @@
   --danger: #f87171;
   --warn: #fbbf24;
   --info: #60a5fa;
+  --pre: #fb923c;
   --radius: 14px;
   --radius-sm: 9px;
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.6);
@@ -278,10 +279,14 @@ th.sortable:hover { color: var(--text); }
 tr.mine td { background: rgba(16, 185, 129, 0.09); }
 tr.mine td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
 tr.qualify td:first-child { box-shadow: inset 3px 0 0 var(--info); }
+tr.preLibertadores td:first-child { box-shadow: inset 3px 0 0 var(--pre); }
 tr.sula td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
 tr.relegate td:first-child { box-shadow: inset 3px 0 0 var(--danger); }
 tr.mine.relegate td:first-child { box-shadow: inset 3px 0 0 var(--accent), inset 6px 0 0 var(--danger); }
 tr.gap-row td { text-align: center; color: var(--muted); padding: 2px; line-height: 1; }
+.table-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.table-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.table-legend-item i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 tr.starter td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
 tr.unavailable td { opacity: 0.5; }
 .sub-row td { color: var(--text-2); }
