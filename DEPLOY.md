@@ -61,3 +61,26 @@ Sem `API_URL`, continua igual:
 npm run dev:api   # API em http://localhost:4000
 npm run dev       # site em http://localhost:3000 (rewrite /api -> :4000)
 ```
+
+## Testar online com um amigo (sem Render)
+
+Cada um roda o próprio site local; o site do amigo usa a **sua** API por um
+túnel público do Cloudflare. Mesma UI, mesmo servidor de jogo e mesmo banco
+(o local da sua máquina, não o Neon).
+
+Quem hospeda (precisa do `cloudflared`: `brew install cloudflared` no macOS,
+`winget install --id Cloudflare.cloudflared` no Windows):
+
+```bash
+npm run dev:online
+```
+
+Ele sobe a API, o site e o túnel e mostra o comando para o amigo, algo como:
+
+```bash
+npm run dev:amigo -- https://xxxx.trycloudflare.com
+```
+
+Os dois abrem `http://localhost:3000`. A porta precisa ser a 3000, porque é a
+origem que a API aceita para login. A URL muda a cada `dev:online`, e Ctrl+C
+derruba tudo. Como o banco é o local de quem hospeda, cada um cria conta nele.

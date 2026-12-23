@@ -13,6 +13,8 @@
   "scripts": {
     "dev": "npm run dev -w @seja/web",
     "dev:api": "npm run dev -w @seja/api",
+    "dev:online": "node scripts/dev-online.mjs",
+    "dev:amigo": "node scripts/dev-amigo.mjs",
     "build": "npm run build -w @seja/web",
     "start": "npm run start -w @seja/web",
     "start:api": "npm run start -w @seja/api",
