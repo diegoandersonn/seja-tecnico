@@ -772,6 +772,12 @@ function normalizeSeason(year: number, prev?: { raw: RawComp[]; year: number }):
 const raw2026: RawComp[] = JSON.parse(readFileSync("raw/competitions/2026.json", "utf8")).competitions;
 const seasons: Record<number, SeasonDef> = { 2026: normalizeSeason(2026), 2027: normalizeSeason(2027, { raw: raw2026, year: 2026 }) };
 
+// Força de geração calibrada pelo overall dos elencos mais fracos da Liga Portugal.
+const GENERATED_SQUAD_STRENGTH: Record<string, number> = {
+  "liga-portugal-avs-futebol-sad": 62,
+  "liga-portugal-cd-tondela": 63,
+};
+
 // elencos dos estrangeiros (e de qualquer clube de competição que exista na EA)
 for (const meta of Object.values(clubs)) {
   if (squads[meta.id] || meta.country === "BRA") continue;
@@ -781,7 +787,7 @@ for (const meta of Object.values(clubs)) {
     const top = squads[meta.id].players.map((p) => overallAt(p)).sort((a, b) => b - a).slice(0, 14);
     meta.strength = Math.round(top.reduce((a, b) => a + b, 0) / top.length);
   } else if (["ENG", "ESP", "POR"].includes(meta.country)) {
-    // AVS e Tondela não constam na base FC 26, mas precisam de elenco para a Liga Portugal ficar jogável.
+    meta.strength = GENERATED_SQUAD_STRENGTH[meta.id] ?? meta.strength;
     squads[meta.id] = generateSquad(meta);
     unmatchedForeign.push(`${meta.id} (${meta.name}, ${meta.country}; elenco gerado)`);
   } else unmatchedForeign.push(`${meta.id} (${meta.name}, ${meta.country})`);
