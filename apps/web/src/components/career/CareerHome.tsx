@@ -42,9 +42,12 @@ export default function CareerHome({ career, onCreate, onAction, onReady, readyF
   return <Dashboard career={career} onAction={onAction} onReady={onReady} readyFixtureId={readyFixtureId} onStartLive={onStartLive} />;
 }
 
+const stripAccents = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
 function StartScreen({ onStart, creationMode = "solo" }: { onStart: (year: 2026 | 2027, clubId: string) => Promise<void>; creationMode?: "solo" | "multiplayer" }) {
   const [year, setYear] = useState<2026 | 2027>(2026);
   const [club, setClub] = useState("");
+  const [search, setSearch] = useState("");
   const byDivision = useMemo(
     () =>
       (
@@ -52,6 +55,9 @@ function StartScreen({ onStart, creationMode = "solo" }: { onStart: (year: 2026 
           ["brasileirao-a", "Série A"],
           ["brasileirao-b", "Série B"],
           ["brasileirao-c", "Série C"],
+          ["premier-league", "Premier League"],
+          ["laliga", "LaLiga"],
+          ["liga-portugal", "Liga Portugal"],
         ] as const
       ).map(([compId, label]) => ({
         compId,
@@ -63,13 +69,40 @@ function StartScreen({ onStart, creationMode = "solo" }: { onStart: (year: 2026 
     [year],
   );
 
+  const query = stripAccents(search.trim());
+  const matches = useMemo(
+    () =>
+      query
+        ? byDivision
+            .flatMap(({ clubs }) => clubs)
+            .filter(({ id }) => stripAccents(WORLD.clubs[id].name).includes(query))
+            .sort((a, b) => WORLD.clubs[a.id].name.localeCompare(WORLD.clubs[b.id].name))
+        : [],
+    [byDivision, query],
+  );
+
+  const clubCard = (id: string, strength: number) => {
+    const meta = WORLD.clubs[id];
+    return (
+      <button key={id} className={`club-card ${club === id ? "active" : ""}`} onClick={() => setClub(id)} style={{ borderTopColor: meta.colors.primary }}>
+        <div className="club-top">
+          <Crest id={id} size="small" />
+          <b>{meta.name}</b>
+          <span className="force"><span className={ovrClass(Math.round(strength))}>{strength.toFixed(1)}</span></span>
+        </div>
+        <span className="muted small">Técnico: {meta.coach ?? "—"}{meta.stadium ? ` · ${meta.stadium}` : ""}</span>
+        <span className="small" style={{ color: "var(--text-2)" }}>{competitionsOf(year, id).join(" · ")}</span>
+      </button>
+    );
+  };
+
   return (
     <div className="card start-hero">
           <h2>Comece uma carreira {creationMode === "multiplayer" ? "multiplayer" : "solo"}</h2>
       <p className="muted">
             {creationMode === "multiplayer"
               ? "Escolha seu clube. Depois de criar, convide amigos para comandarem outros clubes da mesma temporada."
-              : "Assuma um clube da Série A, B ou C e dispute todas as competições da temporada: estadual, Brasileirão, Copa do Brasil, Libertadores, Sul-Americana, Supercopa, Recopa e Intercontinental — com acesso e rebaixamento entre as divisões."}
+              : "Assuma um clube brasileiro, inglês, espanhol ou português e dispute as competições da temporada."}
       </p>
       <h4>1. Quando começar</h4>
       <div className="start-options">
@@ -83,27 +116,21 @@ function StartScreen({ onStart, creationMode = "solo" }: { onStart: (year: 2026 
         </button>
       </div>
       <h4>2. Escolha o clube</h4>
-      {byDivision.map(({ compId, label, clubs }) => (
-        <div key={compId}>
-          <h5 style={{ margin: "14px 0 8px" }}>{label}</h5>
-          <div className="club-grid">
-            {clubs.map(({ id, strength }) => {
-              const meta = WORLD.clubs[id];
-              return (
-                <button key={id} className={`club-card ${club === id ? "active" : ""}`} onClick={() => setClub(id)} style={{ borderTopColor: meta.colors.primary }}>
-                  <div className="club-top">
-                    <Crest id={id} size="small" />
-                    <b>{meta.name}</b>
-                    <span className="force"><span className={ovrClass(Math.round(strength))}>{strength.toFixed(1)}</span></span>
-                  </div>
-                  <span className="muted small">Técnico: {meta.coach ?? "—"}{meta.stadium ? ` · ${meta.stadium}` : ""}</span>
-                  <span className="small" style={{ color: "var(--text-2)" }}>{competitionsOf(year, id).join(" · ")}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      ))}
+      <input className="pf-search" placeholder="🔍 Buscar clube pelo nome" value={search} onChange={(e) => setSearch(e.target.value)} style={{ marginBottom: 12 }} />
+      {query ? (
+        matches.length > 0 ? (
+          <div className="club-grid">{matches.map(({ id, strength }) => clubCard(id, strength))}</div>
+        ) : (
+          <p className="muted small">Nenhum clube encontrado para &quot;{search}&quot;.</p>
+        )
+      ) : (
+        byDivision.map(({ compId, label, clubs }) => (
+          <details key={compId}>
+            <summary>{label} <span className="muted small">({clubs.length} clubes)</span></summary>
+            <div className="club-grid">{clubs.map(({ id, strength }) => clubCard(id, strength))}</div>
+          </details>
+        ))
+      )}
       <div className="controls">
         <button className="btn-primary" disabled={!club} onClick={() => void onStart(year, club)}>
           {club ? `Começar carreira no ${WORLD.clubs[club].name}` : "Escolha um clube"}
