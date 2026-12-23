@@ -22,6 +22,11 @@ export function brazilianLeagueClubs(year: number): string[] {
   return [...new Set(["brasileirao-a", "brasileirao-b", "brasileirao-c"].flatMap((id) => leagueClubs(year, id)))];
 }
 
+/** Clubes disponíveis para comandar em uma carreira. */
+export function playableLeagueClubs(year: number): string[] {
+  return [...new Set(["brasileirao-a", "brasileirao-b", "brasileirao-c", "premier-league", "laliga", "liga-portugal"].flatMap((id) => leagueClubs(year, id)))];
+}
+
 /** Competições em que o clube está inscrito (direto ou por vaga já definida). */
 export function competitionsOf(year: number, clubId: string): string[] {
   const season = WORLD.seasons[year];
