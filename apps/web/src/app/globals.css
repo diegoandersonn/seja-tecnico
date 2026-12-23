@@ -408,6 +408,8 @@ select.warn { border-color: var(--danger); color: var(--danger-fg); }
   padding: 22px 24px; margin-bottom: 16px; border-radius: 18px; border: 1px solid var(--border);
   background: linear-gradient(120deg, color-mix(in srgb, var(--club) 45%, #0b1120) 0%, #0f172a 55%, #0b1120 100%);
   box-shadow: var(--shadow);
+  /* fundo sempre escuro (mistura com #0b1120/#0f172a), texto fixo em branco para não sumir no tema claro */
+  color: #fff;
 }
 .career-hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%; background: color-mix(in srgb, var(--club) 30%, transparent); filter: blur(60px); opacity: 0.5; pointer-events: none; }
 .career-hero h2 { font-size: 26px; margin: 0 0 4px; }
@@ -753,6 +755,8 @@ details summary { cursor: pointer; color: var(--text-2); font-weight: 600; margi
 .tb-slot { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; z-index: 1; }
 .tb-pos { font-size: 9.5px; font-weight: 800; color: rgba(255,255,255,.85); text-shadow: 0 1px 2px rgba(0,0,0,.7); white-space: nowrap; letter-spacing: .03em; }
 .tb-card { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 74px; padding: 5px 4px 6px; border-radius: 10px; background: rgba(10, 16, 30, 0.82); border: 2px solid transparent; backdrop-filter: blur(3px); box-shadow: 0 6px 14px -6px rgba(0,0,0,.8); cursor: grab; transition: transform .1s; }
+/* fundo do card sempre escuro (sobre o gramado); texto fixo em branco para não sumir no tema claro */
+.tb-slot .tb-card { color: #fff; }
 .tb-card:hover { transform: translateY(-2px) scale(1.04); }
 .tb-card.fit-ok { border-color: rgba(52, 211, 153, .75); }
 .tb-card.fit-mid { border-color: rgba(250, 204, 21, .8); }
