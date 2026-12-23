@@ -741,7 +741,7 @@ details summary { cursor: pointer; color: var(--text-2); font-weight: 600; margi
 @media (max-width: 1100px) { .tb-grid { grid-template-columns: 1fr; } }
 .tb-pitch-card { padding: 12px; }
 .tb-pitch {
-  position: relative; width: 100%; aspect-ratio: 68 / 80; border-radius: 12px; overflow: hidden;
+  position: relative; width: 100%; aspect-ratio: 68 / 96; border-radius: 12px; overflow: hidden;
   background: repeating-linear-gradient(180deg, #1f6f3a 0 10%, #237a41 10% 20%);
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), inset 0 0 60px rgba(0, 0, 0, 0.35);
 }
