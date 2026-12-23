@@ -21,9 +21,12 @@ interface Props {
   onSimulate: () => void;
   onBack: () => void;
   onReady?: () => void;
+  /** já marcou "pronto" para esta partida: mostra o botão de desfazer */
+  ready?: boolean;
+  onUnready?: () => void;
 }
 
-export default function PreMatch({ career, fixture: f, phaseName, onChangePlan, onPlay, onSimulate, onBack, onReady }: Props) {
+export default function PreMatch({ career, fixture: f, phaseName, onChangePlan, onPlay, onSimulate, onBack, onReady, ready = false, onUnready }: Props) {
   const me = career.userClubId;
   const oppId = f.home === me ? f.away : f.home;
   const base = squadOf(WORLD, career, me);
@@ -111,7 +114,12 @@ export default function PreMatch({ career, fixture: f, phaseName, onChangePlan, 
         <button className="btn-secondary" onClick={onBack}>← Voltar</button>
         <div style={{ flex: 1 }} />
         <button className="btn-secondary" onClick={onSimulate}>⚡ Simulação rápida</button>
-        {onReady && <button className="btn-secondary" onClick={onReady}>✓ Estou pronto</button>}
+        {onReady &&
+          (ready ? (
+            <button className="btn-secondary" onClick={onUnready}>✕ Não estou mais pronto</button>
+          ) : (
+            <button className="btn-secondary" onClick={onReady}>✓ Estou pronto</button>
+          ))}
         <button className="btn-primary pm-play" onClick={onPlay}>▶ Simular apenas</button>
       </div>
     </div>

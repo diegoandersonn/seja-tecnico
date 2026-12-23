@@ -258,6 +258,8 @@ export default function TacticsBoard({ career, onAction }: Props) {
         </div>
         <div className="tb-name">{p.name.split(" ").slice(-1)[0]}</div>
         <div className="tb-meta">
+          {/* no banco não há lugar no campo dizendo a posição: mostra no cartão */}
+          {slotIdx === undefined && <span className="tb-pos">{POSITION_LABEL[p.position]}</span>}
           <span className={ovrClass(ovr)}>{ovr}</span>
           {out.has(p.id) ? <span>🚑</span> : form >= 0.5 ? <span style={{ color: "#34d399" }}>▲</span> : form <= -0.5 ? <span style={{ color: "#f87171" }}>▼</span> : null}
         </div>

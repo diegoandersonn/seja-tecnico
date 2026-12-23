@@ -707,6 +707,7 @@ details summary { cursor: pointer; color: var(--text-2); font-weight: 600; margi
 .tb-name { font-size: 11px; font-weight: 700; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tb-meta { display: flex; gap: 4px; align-items: center; font-size: 11px; }
 .tb-meta .ovr { min-width: 26px; height: 18px; font-size: 11px; border-radius: 5px; }
+.tb-pos { font-size: 10px; font-weight: 700; letter-spacing: .02em; opacity: .75; }
 .tb-cond { width: 52px; height: 4px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; }
 .tb-cond div { height: 100%; }
 .tb-cands { display: grid; gap: 5px; max-height: 360px; overflow: auto; }

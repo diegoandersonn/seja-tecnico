@@ -13,6 +13,13 @@ const isPendingClub = (clubId: string) => clubId.startsWith("__pending__");
 /** Online = heartbeat recente (polling do painel/lobby atualiza lastSeenAt a cada chamada). */
 const ONLINE_WINDOW_MS = 30_000;
 
+/** Próxima partida ainda não jogada do clube: é para ela que o "pronto" vale. */
+function nextPendingFixture(row: CareerRow, clubId: string) {
+  return row.state.fixtures
+    .filter((fixture) => !fixture.s && (fixture.home === clubId || fixture.away === clubId))
+    .reduce<CareerRow["state"]["fixtures"][number] | undefined>((first, fixture) => (!first || fixture.date < first.date ? fixture : first), undefined);
+}
+
 export async function multiplayerInfo(userId: string, careerId: string) {
   const row = await loadCareer(userId, careerId);
   const now = new Date();
@@ -31,10 +38,16 @@ export async function multiplayerInfo(userId: string, careerId: string) {
     clubId: row.clubId,
     role: row.role,
     lobby: row.state.multiplayer,
-    members: members.map((member) => ({
-      ...member,
-      online: member.lastSeenAt !== null && now.getTime() - new Date(member.lastSeenAt).getTime() < ONLINE_WINDOW_MS,
-    })),
+    members: members.map((member) => {
+      // o "pronto" de uma partida que já foi jogada não vale para a próxima
+      const ready = !!member.readyFixtureId && member.readyFixtureId === nextPendingFixture(row, member.clubId)?.id;
+      return {
+        ...member,
+        readyFixtureId: ready ? member.readyFixtureId : null,
+        ready,
+        online: member.lastSeenAt !== null && now.getTime() - new Date(member.lastSeenAt).getTime() < ONLINE_WINDOW_MS,
+      };
+    }),
     availableClubs: brazilianLeagueClubs(row.state.startYear).filter((clubId) => !taken.has(clubId)),
   };
 }
@@ -155,12 +168,11 @@ export async function assertAdminCanAdvance(userId: string, row: CareerRow) {
   // No multiplayer, todos os técnicos precisam estar prontos para o seu
   // próprio próximo jogo (contra humano OU contra a IA) antes de avançar.
   // Na carreira solo, o jogo contra a IA dispensa a confirmação.
-  const pending = row.state.fixtures.filter((fixture) => !fixture.s).sort((a, b) => a.date.localeCompare(b.date));
   const humanClubs = new Set(membersWithNames.map((member) => member.clubId));
   const multiplayer = !!row.state.multiplayer?.started;
   const notReady: string[] = [];
   for (const member of membersWithNames) {
-    const mine = pending.find((fixture) => fixture.home === member.clubId || fixture.away === member.clubId);
+    const mine = nextPendingFixture(row, member.clubId);
     if (!mine) continue;
     const bothHuman = humanClubs.has(mine.home) && humanClubs.has(mine.away);
     if ((multiplayer || bothHuman) && member.readyFixtureId !== mine.id) notReady.push(member.name);

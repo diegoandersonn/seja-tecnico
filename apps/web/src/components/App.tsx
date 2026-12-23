@@ -11,7 +11,7 @@ import CareerHome from "./career/CareerHome";
 import { authClient } from "@/lib/auth-client";
 import { careerApi, type CareerAction, type CareerListItem, type ServerCareer } from "@/lib/career-api";
 import MultiplayerLobby from "./career/MultiplayerLobby";
-import MultiplayerPanel from "./career/MultiplayerPanel";
+import MultiplayerPanel, { MULTIPLAYER_REFRESH_EVENT } from "./career/MultiplayerPanel";
 import CareerCard from "./career/CareerCard";
 
 const toSetup = (t: TeamData): MatchSetup => ({ team: t, tactics: { ...t.tactics }, lineup: [...t.lineup] });
@@ -88,6 +88,18 @@ export default function App() {
   const [showCareerPicker, setShowCareerPicker] = useState(true);
   const [creationMode, setCreationMode] = useState<"solo" | "multiplayer" | null>(null);
   const [careerError, setCareerError] = useState("");
+  /** Partida para a qual este técnico marcou "pronto" (multiplayer). */
+  const [readyFixtureId, setReadyFixtureId] = useState<string | null>(null);
+  const multiplayerStarted = !!career?.state.multiplayer?.started;
+  useEffect(() => {
+    if (!career?.id || !multiplayerStarted) return;
+    careerApi
+      .multiplayer(career.id)
+      .then((info) => setReadyFixtureId(info.members.find((member) => member.clubId === info.clubId)?.readyFixtureId ?? null))
+      .catch(() => setReadyFixtureId(null));
+  }, [career?.id, multiplayerStarted]);
+  // o "pronto" deixa de valer assim que a partida é jogada
+  const myReadyFixtureId = career?.state.fixtures.some((fixture) => fixture.id === readyFixtureId && !fixture.s) ? readyFixtureId : null;
   const { data: session, isPending: loadingSession } = authClient.useSession();
   const [homeId, setHomeId] = usePersisted("home", () => serieAClubs(2026)[0]);
   const [awayId, setAwayId] = usePersisted("away", () => serieAClubs(2026)[1]);
@@ -187,9 +199,11 @@ export default function App() {
       window.location.assign("/carreiras");
     }
   };
-  const readyForFixture = async (fixtureId: string) => {
+  const readyForFixture = async (fixtureId: string, ready = true) => {
     if (!career) throw new Error("Carreira não carregada");
-    await careerApi.setReady(career.id, fixtureId, true);
+    await careerApi.setReady(career.id, fixtureId, ready);
+    setReadyFixtureId(ready ? fixtureId : null);
+    window.dispatchEvent(new Event(MULTIPLAYER_REFRESH_EVENT));
   };
   const startLive = async (fixtureId: string) => {
     if (!career) throw new Error("Carreira não carregada");
@@ -296,7 +310,7 @@ export default function App() {
             ) : career?.state.multiplayer && (!career.state.multiplayer.started || routeLobby) ? (
               <MultiplayerLobby careerId={career.id} onStarted={() => window.location.assign(`/carreiras/${career.id}`)} />
             ) : (
-              <CareerHome career={career?.state ?? null} onCreate={createCareer} onAction={action} onReady={readyForFixture} onStartLive={startLive} creationMode={creationMode ?? "solo"} />
+              <CareerHome career={career?.state ?? null} onCreate={createCareer} onAction={action} onReady={readyForFixture} readyFixtureId={myReadyFixtureId} onStartLive={startLive} creationMode={creationMode ?? "solo"} />
             )}
           </>
         )}

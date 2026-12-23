@@ -28,16 +28,18 @@ interface Props {
   career: WorldCareer | null;
   onCreate: (year: 2026 | 2027, clubId: string) => Promise<void>;
   onAction: (action: CareerAction) => Promise<{ state: WorldCareer; version: number; result?: MatchResult; userFixtureId?: string; prepared?: PreparedMatch }>;
-  onReady: (fixtureId: string) => Promise<void>;
+  onReady: (fixtureId: string, ready?: boolean) => Promise<void>;
+  /** Partida em que este técnico já marcou "pronto" (multiplayer). */
+  readyFixtureId?: string | null;
   onStartLive?: (fixtureId: string) => Promise<{ liveId: string }>;
   creationMode?: "solo" | "multiplayer";
 }
 
 type Tab = "home" | "calendar" | "comps" | "tactics" | "squad" | "others" | "market" | "club" | "history";
 
-export default function CareerHome({ career, onCreate, onAction, onReady, onStartLive, creationMode }: Props) {
+export default function CareerHome({ career, onCreate, onAction, onReady, readyFixtureId = null, onStartLive, creationMode }: Props) {
   if (!career) return <StartScreen onStart={onCreate} creationMode={creationMode} />;
-  return <Dashboard career={career} onAction={onAction} onReady={onReady} onStartLive={onStartLive} />;
+  return <Dashboard career={career} onAction={onAction} onReady={onReady} readyFixtureId={readyFixtureId} onStartLive={onStartLive} />;
 }
 
 function StartScreen({ onStart, creationMode = "solo" }: { onStart: (year: 2026 | 2027, clubId: string) => Promise<void>; creationMode?: "solo" | "multiplayer" }) {
@@ -116,11 +118,13 @@ function Dashboard({
   career,
   onAction,
   onReady,
+  readyFixtureId,
   onStartLive,
 }: {
   career: WorldCareer;
   onAction: Props["onAction"];
   onReady: Props["onReady"];
+  readyFixtureId: string | null;
   onStartLive?: Props["onStartLive"];
 }) {
   const [tab, setTab] = useState<Tab>("home");
@@ -318,6 +322,8 @@ function Dashboard({
         onSimulate={() => quickSim(preFixture, "statistical")}
         onBack={() => setPreMatch(null)}
         onReady={career.multiplayer?.started ? () => void onReady(preFixture.id).then(() => { setMsg("Você está pronto. Aguarde os demais técnicos e o administrador."); setPreMatch(null); }) : undefined}
+        ready={readyFixtureId === preFixture.id}
+        onUnready={() => void onReady(preFixture.id, false).then(() => setMsg("Você não está mais pronto. Ajuste o time e marque de novo quando terminar."))}
       />
     );
   }
@@ -436,11 +442,16 @@ function Dashboard({
                           <button className="btn-primary" disabled={busy} onClick={goToNextMatch}>
                             {busy ? "Simulando os outros jogos…" : `⏩ Avançar até o jogo · ${fmtDate(next.date, false)}`}
                           </button>
-                          {career.multiplayer?.started && (
-                            <button className="btn-secondary" onClick={() => void onReady(next.id).then(() => setMsg("Você está pronto para o próximo jogo."))}>
-                              ✓ Estou pronto
-                            </button>
-                          )}
+                          {career.multiplayer?.started &&
+                            (readyFixtureId === next.id ? (
+                              <button className="btn-secondary" onClick={() => void onReady(next.id, false).then(() => setMsg("Você não está mais pronto para o próximo jogo."))}>
+                                ✕ Não estou mais pronto
+                              </button>
+                            ) : (
+                              <button className="btn-secondary" onClick={() => void onReady(next.id).then(() => setMsg("Você está pronto para o próximo jogo."))}>
+                                ✓ Estou pronto
+                              </button>
+                            ))}
                         </>
                       )}
                       {opp(next).coach && <span className="muted small" style={{ alignSelf: "center" }}>Técnico adversário: {opp(next).coach}</span>}

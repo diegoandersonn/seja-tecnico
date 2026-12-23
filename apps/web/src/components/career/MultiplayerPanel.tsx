@@ -5,6 +5,9 @@ import { WORLD } from "@seja/data";
 import { careerApi } from "@/lib/career-api";
 import Crest from "./Crest";
 
+/** Disparado ao marcar/desmarcar "pronto", para o painel atualizar na hora. */
+export const MULTIPLAYER_REFRESH_EVENT = "seja:multiplayer-refresh";
+
 /** Resumo multiplayer exibido na sidebar: técnicos, clubes e prontidão. */
 export default function MultiplayerPanel({ careerId, owner }: { careerId: string; owner: boolean }) {
   const [info, setInfo] = useState<Awaited<ReturnType<typeof careerApi.multiplayer>> | null>(null);
@@ -14,7 +17,11 @@ export default function MultiplayerPanel({ careerId, owner }: { careerId: string
   useEffect(() => {
     void load();
     const timer = window.setInterval(load, 10_000);
-    return () => window.clearInterval(timer);
+    window.addEventListener(MULTIPLAYER_REFRESH_EVENT, load);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener(MULTIPLAYER_REFRESH_EVENT, load);
+    };
   }, [careerId]);
   const remove = async (memberId: string, name: string) => {
     try {
@@ -53,7 +60,7 @@ export default function MultiplayerPanel({ careerId, owner }: { careerId: string
                   <b>{WORLD.clubs[member.clubId]?.name ?? member.clubId}</b>
                   <span>{member.name}</span>
                 </div>
-                <span className={`tag ${member.online && member.readyFixtureId ? "green" : ""}`}>{!member.online ? "Offline" : member.readyFixtureId ? "Pronto" : "Ajustando"}</span>
+                <span className={`tag ${member.online && member.ready ? "green" : ""}`}>{!member.online ? "Offline" : member.ready ? "Pronto" : "Ajustando"}</span>
                 {owner && member.userId !== info.ownerId && (
                   <button
                     className="btn-link small sb-mp-remove"

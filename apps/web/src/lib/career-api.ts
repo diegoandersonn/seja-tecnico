@@ -74,7 +74,7 @@ export const careerApi = {
   create: (startYear: 2026 | 2027, clubId: string | undefined, multiplayer = false) => request<ServerCareer>("/careers", { method: "POST", body: JSON.stringify({ startYear, clubId, multiplayer }) }),
   remove: (id: string) => request<void>(`/careers/${id}`, { method: "DELETE" }),
   multiplayer: (id: string) =>
-    request<{ ownerId: string; clubId: string; role: "owner" | "member"; lobby?: { inviteSent: boolean; started: boolean }; members: { userId: string; clubId: string; role: string; readyFixtureId: string | null; lastSeenAt: string | null; online: boolean; name: string }[]; availableClubs: string[] }>(`/careers/${id}/multiplayer`),
+    request<{ ownerId: string; clubId: string; role: "owner" | "member"; lobby?: { inviteSent: boolean; started: boolean }; members: { userId: string; clubId: string; role: string; readyFixtureId: string | null; ready: boolean; lastSeenAt: string | null; online: boolean; name: string }[]; availableClubs: string[] }>(`/careers/${id}/multiplayer`),
   createInvite: (id: string) => request<{ token: string }>(`/careers/${id}/invites`, { method: "POST" }),
   startMultiplayer: (id: string) => request<ServerCareer>(`/careers/${id}/multiplayer/start`, { method: "POST" }),
   selectLobbyClub: (id: string, clubId: string) => request<{ clubId: string }>(`/careers/${id}/multiplayer/club`, { method: "POST", body: JSON.stringify({ clubId }) }),
