@@ -30,6 +30,30 @@ function yearlyDecline(age: number) {
 
 const KEYS: (keyof Attributes)[] = ["pace", "shooting", "passing", "dribbling", "defending", "physical", "heading", "longShots", "vision"];
 
+const potentialHeadroom = (age: number) => (age <= 19 ? 8 : age <= 21 ? 6 : age <= 23 ? 4 : age <= 25 ? 2 : 0);
+
+/** Cria a faixa de projeção individual; o teto não é exibido como certeza ao técnico. */
+function ensurePotentialProfile(c: WorldCareer, p: Player) {
+  c.potentialProfiles ??= {};
+  const existing = c.potentialProfiles[p.id];
+  if (existing) return existing;
+  const estimate = Math.max(p.potential ?? overall(p), overall(p));
+  const hash = [...p.id].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 17);
+  const factor = 0.5 + (hash % 51) / 100;
+  return (c.potentialProfiles[p.id] = {
+    ceiling: Math.min(94, estimate + Math.round(potentialHeadroom(p.age ?? 26) * factor)),
+    months: 0,
+    minutes: 0,
+    games: 0,
+    ratingTotal: 0,
+  });
+}
+
+/** Inicializa as projeções para que a faixa de potencial já exista no começo da carreira. */
+export function initializePotentialProfiles(c: WorldCareer) {
+  for (const team of Object.values(c.squads)) for (const p of team.players) ensurePotentialProfile(c, p);
+}
+
 /** Sobe ou desce 1 ponto nos atributos que compõem o overall. Em declínio, físico e velocidade caem mais. */
 function shiftAttributes(p: Player, dir: 1 | -1): Player {
   const a = { ...p.attributes };
@@ -76,7 +100,7 @@ function monthlyDelta(c: WorldCareer, p: Player, rnd: () => number) {
   const age = p.age ?? 26;
   const stats = c.month?.[p.id];
   const share = stats ? Math.min(1, stats[0] / (90 * 4)) : 0;
-  const pot = p.potential ?? ovr;
+  const pot = Math.max(p.potential ?? ovr, ovr);
   const growth = ovr < pot ? ((pot - ovr) * growthRate(age) * (0.45 + share)) / 12 : 0;
   const decline = (yearlyDecline(age) * (p.durability ?? 1)) / 12;
   const perf = stats && stats[1] >= 2 ? Math.max(-0.35, Math.min(0.35, (stats[2] / stats[1] - 6.6) * 0.25)) : 0;
@@ -85,15 +109,40 @@ function monthlyDelta(c: WorldCareer, p: Player, rnd: () => number) {
   return ovr >= pot + 1 ? Math.min(0, delta) : delta;
 }
 
+/** Revisa a projeção semestral de jovens com minutos e desempenho consistentes. */
+function reviewPotential(c: WorldCareer, p: Player, stats: [number, number, number] | undefined, rnd: () => number) {
+  const profile = ensurePotentialProfile(c, p);
+  profile.months++;
+  if (stats) {
+    profile.minutes += stats[0];
+    profile.games += stats[1];
+    profile.ratingTotal += stats[2];
+  }
+  if (profile.months < 6) return p;
+
+  const avgRating = profile.ratingTotal / Math.max(1, profile.games);
+  const age = p.age ?? 26;
+  const estimate = Math.max(p.potential ?? overall(p), overall(p));
+  const eligible = age <= 25 && profile.minutes >= 540 && profile.games >= 6 && avgRating >= 6.9 && estimate < profile.ceiling;
+  const chance = age <= 20 ? 0.65 : age <= 23 ? 0.42 : 0.2;
+  const next = eligible && rnd() < chance ? { ...p, potential: estimate + 1 } : p;
+  profile.months = 0;
+  profile.minutes = 0;
+  profile.games = 0;
+  profile.ratingTotal = 0;
+  return next;
+}
+
 /**
  * Passagem do tempo entre duas datas: aniversários (idade) e, a cada virada de mês, a evolução dos jogadores.
  * Retorna as mudanças de overall dos jogadores do usuário para virar notícia.
  */
 export function passTime(c: WorldCareer, from: string, to: string, rnd: () => number, userClub: string) {
-  if (to <= from) return { birthdays: [] as string[], changes: [] as { name: string; from: number; to: number }[] };
+  if (to <= from) return { birthdays: [] as string[], changes: [] as { name: string; from: number; to: number }[], potentialChanges: [] as { name: string; from: number; to: number }[] };
   const monthsCrossed = (Number(to.slice(0, 4)) - Number(from.slice(0, 4))) * 12 + (Number(to.slice(5, 7)) - Number(from.slice(5, 7)));
   const birthdays: string[] = [];
   const changes: { name: string; from: number; to: number }[] = [];
+  const potentialChanges: { name: string; from: number; to: number }[] = [];
   c.progress ??= {};
 
   for (const [clubId, team] of Object.entries(c.squads)) {
@@ -110,6 +159,7 @@ export function passTime(c: WorldCareer, from: string, to: string, rnd: () => nu
       }
       for (let i = 0; i < Math.min(monthsCrossed, 12); i++) {
         const before = overall(p);
+        const potentialBefore = p.potential ?? before;
         let prog = (c.progress![p.id] ?? 0) + monthlyDelta(c, p, rnd);
         while (prog >= 1 && overall(p) < 97) {
           p = shiftAttributes(p, 1);
@@ -120,11 +170,13 @@ export function passTime(c: WorldCareer, from: string, to: string, rnd: () => nu
           prog += 1;
         }
         c.progress![p.id] = Math.round(prog * 100) / 100;
+        p = reviewPotential(c, p, i === 0 ? c.month?.[p.id] : undefined, rnd);
         const after = overall(p);
         if (after !== before) {
           changed = true;
           if (clubId === userClub) changes.push({ name: p.name, from: before, to: after });
         }
+        if (clubId === userClub && p.potential !== potentialBefore) potentialChanges.push({ name: p.name, from: potentialBefore, to: p.potential! });
         // o desempenho só conta para o primeiro mês que virou
         if (i === 0) delete c.month?.[p.id];
       }
@@ -133,7 +185,7 @@ export function passTime(c: WorldCareer, from: string, to: string, rnd: () => nu
     if (changed) c.squads[clubId] = { ...team, players };
   }
   if (monthsCrossed > 0) c.month = {};
-  return { birthdays, changes };
+  return { birthdays, changes, potentialChanges };
 }
 
 /** Aplica a forma recente nos atributos para a partida (±2,4% no máximo). */

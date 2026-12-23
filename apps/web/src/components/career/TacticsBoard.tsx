@@ -241,6 +241,7 @@ export default function TacticsBoard({ career, onAction }: Props) {
     const famClass = fam >= 1 ? "fit-ok" : fam >= 0.9 ? "fit-mid" : "fit-bad";
     const c = cond(p);
     const form = career.form?.[p.id] ?? 0;
+    const growth = overall(p) - (career.ovrBase?.[p.id] ?? overall(p));
     return (
       <div
         className={`tb-card ${famClass} ${out.has(p.id) ? "tb-out" : ""} ${selSlot === slotIdx && slotIdx !== undefined ? "tb-sel" : ""}`}
@@ -259,9 +260,10 @@ export default function TacticsBoard({ career, onAction }: Props) {
         <div className="tb-name">{p.name.split(" ").slice(-1)[0]}</div>
         <div className="tb-meta">
           {/* no banco não há lugar no campo dizendo a posição: mostra no cartão */}
-          {slotIdx === undefined && <span className="tb-pos">{POSITION_LABEL[p.position]}</span>}
-          <span className={ovrClass(ovr)}>{ovr}</span>
-          {out.has(p.id) ? <span>🚑</span> : form >= 0.5 ? <span style={{ color: "#34d399" }}>▲</span> : form <= -0.5 ? <span style={{ color: "#f87171" }}>▼</span> : null}
+           {slotIdx === undefined && <span className="tb-pos">{POSITION_LABEL[p.position]}</span>}
+           <span className={ovrClass(ovr)}>{ovr}</span>
+           {growth !== 0 && <span className={`season-delta ${growth > 0 ? "up" : "down"}`}>{growth > 0 ? `+${growth}` : growth}</span>}
+           {out.has(p.id) ? <span>🚑</span> : form >= 0.5 ? <span style={{ color: "#34d399" }}>▲</span> : form <= -0.5 ? <span style={{ color: "#f87171" }}>▼</span> : null}
         </div>
         <div className="tb-cond"><div style={{ width: `${c}%`, background: c > 80 ? "#34d399" : c > 65 ? "#facc15" : "#f87171" }} /></div>
       </div>

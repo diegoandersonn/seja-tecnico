@@ -445,6 +445,9 @@ select.warn { border-color: var(--danger); color: #fca5a5; }
 .transfer-player { display: flex; flex-direction: column; }
 .transfer-player small { color: var(--muted); font-size: 10px; }
 .transfer-price { color: #fcd34d; font-weight: 700; white-space: nowrap; }
+.season-delta { font-size: 10px; font-weight: 800; }
+.season-delta.up { color: #34d399; }
+.season-delta.down { color: #f87171; }
 .career-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0 18px; }
 .career-summary div { padding: 8px 10px; background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; }
 .career-summary span { display: block; color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
@@ -861,10 +864,10 @@ details summary { cursor: pointer; color: var(--text-2); font-weight: 600; margi
   .league-table th:nth-child(8), .league-table td:nth-child(8),
   .league-table th:nth-child(9), .league-table td:nth-child(9),
   .league-table th:nth-child(11), .league-table td:nth-child(11),
-  .squad-table th:nth-child(4), .squad-table td:nth-child(4),
-  .squad-table th:nth-child(6), .squad-table td:nth-child(6),
-  .squad-table th:nth-child(7), .squad-table td:nth-child(7),
-  .squad-table th:nth-child(8), .squad-table td:nth-child(8),
+   .squad-table th:nth-child(4), .squad-table td:nth-child(4),
+   .squad-table th:nth-child(7), .squad-table td:nth-child(7),
+   .squad-table th:nth-child(8), .squad-table td:nth-child(8),
+   .squad-table th:nth-child(9), .squad-table td:nth-child(9),
   .squad-table th:nth-child(11), .squad-table td:nth-child(11),
   .market-table th:nth-child(3), .market-table td:nth-child(3),
   .market-table th:nth-child(5), .market-table td:nth-child(5),

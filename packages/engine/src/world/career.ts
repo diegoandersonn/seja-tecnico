@@ -6,7 +6,7 @@ import type { MatchOptions, MatchResult, MatchSetup, Player, Position, TeamData 
 import { applyFixture, knockoutContext, newCompState, rescheduleAll, sortRows, startPhase } from "./competition";
 import { addDays, shiftYear } from "./dates";
 import { squadOf, type WorldData } from "./clubs";
-import { ageOn, passTime, trackPerformance, withForm } from "./development";
+import { ageOn, initializePotentialProfiles, passTime, trackPerformance, withForm } from "./development";
 import type { ClubManagerState, CompDef, CompState, EntrantRef, Fixture, SeasonDef, WorldCareer } from "./types";
 
 export const START_TODAY = "2026-12-21";
@@ -57,6 +57,7 @@ export function createWorldCareer(world: WorldData, startYear: number, userClubI
     c.squads[id] = { ...t, players: t.players.map((p) => (p.birthDate ? { ...p, age: ageOn(p.birthDate, c.date) } : p)) };
   }
   if (!c.squads[userClubId]) c.squads[userClubId] = structuredClone(user);
+  initializePotentialProfiles(c);
   c.managers![userClubId] = { clubId: userClubId, budget: c.budget };
   c.ovrBase = Object.fromEntries(c.squads[userClubId].players.map((p) => [p.id, overall(p)]));
   news(c, `Você assumiu o comando do ${world.clubs[userClubId]?.name ?? userClubId} para a temporada ${startYear}.`);
@@ -114,9 +115,10 @@ export function withManager<T>(c: WorldCareer, clubId: string, fn: () => T): T {
 function moveDate(world: WorldData, c: WorldCareer, to: string) {
   const from = c.date;
   c.date = to;
-  const { birthdays, changes } = passTime(c, from, to, seasonRng(c), c.userClubId);
+  const { birthdays, changes, potentialChanges } = passTime(c, from, to, seasonRng(c), c.userClubId);
   for (const b of birthdays) news(c, b);
   for (const ch of changes) news(c, `${ch.to > ch.from ? "📈" : "📉"} ${ch.name}: overall ${ch.from} → ${ch.to}`);
+  for (const ch of potentialChanges) news(c, `🌟 ${ch.name}: projeção de potencial ${ch.from} → ${ch.to}`);
   simulateAiMarket(world, c);
 }
 

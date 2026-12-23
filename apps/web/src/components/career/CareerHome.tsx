@@ -787,8 +787,9 @@ function SquadTable({
               {view === "squad" ? (
                 <>
                   <SortTh label="Idade" k="age" f={filter} sortBy={sortBy} />
-                  <SortTh label="OVR" k="overall" f={filter} sortBy={sortBy} />
-                  <SortTh label="POT" k="potential" f={filter} sortBy={sortBy} title="Potencial: até onde o jogador pode chegar" />
+                   <SortTh label="OVR" k="overall" f={filter} sortBy={sortBy} />
+                   <th title="Variação do overall nesta temporada">Evol.</th>
+                   <SortTh label="POT" k="potential" f={filter} sortBy={sortBy} title="Projeção de potencial: estimativa atual e teto possível" />
                   <SortTh label="Condição" k="condition" f={filter} sortBy={sortBy} />
                   <SortTh label="Valor" k="value" f={filter} sortBy={sortBy} />
                 </>
@@ -900,6 +901,8 @@ function SquadRow({
   onDetail: () => void;
 }) {
   const [goals, assists, games, ratingTotal] = season;
+  const potential = Math.max(p.potential ?? overall(p), overall(p));
+  const ceiling = career?.potentialProfiles?.[p.id]?.ceiling;
   return (
     <tr className={out.has(p.id) ? "unavailable" : starter ? "starter" : ""}>
       <td>
@@ -933,8 +936,9 @@ function SquadRow({
       {view === "squad" ? (
         <>
           <td title={p.birthDate ? `Nascido em ${p.birthDate.split("-").reverse().join("/")}` : undefined}>{p.age}</td>
-          <td><span className={ovrClass(overall(p))}>{overall(p)}</span></td>
-          <td className="muted">{p.potential && p.potential > overall(p) ? p.potential : "—"}</td>
+           <td><span className={ovrClass(overall(p))}>{overall(p)}</span></td>
+           <td>{deltaCell(overall(p) - base)}</td>
+           <td className="muted" title={ceiling && ceiling > potential ? `Projeção atual ${potential}; teto possível ${ceiling}` : "Projeção atual de potencial"}>{ceiling && ceiling > potential ? `${potential}–${ceiling}` : potential}</td>
           <td>
             <div className="energy wide" title={`${condition}%`}>
               <div style={{ width: `${condition}%`, background: condition > 80 ? "#4ade80" : condition > 65 ? "#facc15" : "#f87171" }} />

@@ -203,6 +203,8 @@ export interface WorldCareer {
   month?: Record<string, [number, number, number]>;
   /** overall de cada jogador do usuário no início da temporada (para mostrar a variação) */
   ovrBase?: Record<string, number>;
+  /** projeções de potencial: teto individual e amostra usada na próxima revisão */
+  potentialProfiles?: Record<string, { ceiling: number; months: number; minutes: number; games: number; ratingTotal: number }>;
   /** entrosamento por clube (50 a 95), calculado pela repetição da escalação */
   chem?: Record<string, number>;
   /** titulares do último jogo de cada clube */

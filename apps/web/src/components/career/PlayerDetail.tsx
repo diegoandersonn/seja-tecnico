@@ -57,6 +57,8 @@ export default function PlayerDetail({ player: p, clubId, career, status, onClos
 
   const ovr = overall(p);
   const base = career.ovrBase?.[p.id];
+  const potential = Math.max(ovr, p.potential ?? ovr);
+  const ceiling = career.potentialProfiles?.[p.id]?.ceiling;
   const club = WORLD.clubs[clubId];
   const cards = cardsOf(status, p.id);
   const compName = (id: string) => career.comps.find((x) => x.id === id)?.def.short ?? id;
@@ -101,8 +103,8 @@ export default function PlayerDetail({ player: p, clubId, career, status, onClos
             <small>OVR</small>
           </div>
           <div className="pd-ovr">
-            <span className="ovr ovr-silver" style={{ opacity: 0.85 }}>{Math.max(ovr, p.potential ?? ovr)}</span>
-            <small>POT</small>
+            <span className="ovr ovr-silver" style={{ opacity: 0.85 }}>{potential}</span>
+            <small>{ceiling && ceiling > potential ? `POT ${potential}–${ceiling}` : "POT"}</small>
           </div>
           <button className="btn-link pd-close" onClick={onClose} aria-label="Fechar">✕</button>
         </div>
@@ -126,7 +128,7 @@ export default function PlayerDetail({ player: p, clubId, career, status, onClos
               <div><span>Valor de mercado</span><b>{playerValue(p).toFixed(1)} mi</b></div>
               <div><span>Condição física</span><b>{Math.round(status?.condition[p.id] ?? 100)}%</b></div>
               <div><span>Forma</span><b>{formLabel(career.form?.[p.id])}</b></div>
-              <div><span>Na temporada</span><b>{base !== undefined && base !== ovr ? `${base} → ${ovr}` : "sem variação"}</b></div>
+              <div><span>Na temporada</span><b>{base !== undefined && base !== ovr ? `${ovr > base ? "+" : ""}${ovr - base} (${base} → ${ovr})` : "sem variação"}</b></div>
               <div><span>Lesão</span><b>{status?.injured[p.id] ? `🚑 ${status.injured[p.id]} jogo(s)` : "—"}</b></div>
               <div><span>Suspensão</span><b>{cards.suspended.length ? cards.suspended.map((x) => compName(x.comp)).join(", ") : "—"}</b></div>
               <div><span>Amarelos</span><b>{cards.yellows.length ? cards.yellows.map((x) => `${x.n} (${compName(x.comp)})`).join(", ") : "—"}</b></div>
