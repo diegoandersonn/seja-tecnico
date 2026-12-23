@@ -33,18 +33,28 @@ interface Props {
   readyFixtureId?: string | null;
   onStartLive?: (fixtureId: string) => Promise<{ liveId: string }>;
   creationMode?: "solo" | "multiplayer";
+  /** Volta para a tela inicial das carreiras (só faz sentido na criação, antes de haver uma carreira). */
+  onBack?: () => void;
 }
 
 type Tab = "home" | "calendar" | "comps" | "tactics" | "squad" | "others" | "market" | "club" | "history";
 
-export default function CareerHome({ career, onCreate, onAction, onReady, readyFixtureId = null, onStartLive, creationMode }: Props) {
-  if (!career) return <StartScreen onStart={onCreate} creationMode={creationMode} />;
+export default function CareerHome({ career, onCreate, onAction, onReady, readyFixtureId = null, onStartLive, creationMode, onBack }: Props) {
+  if (!career) return <StartScreen onStart={onCreate} creationMode={creationMode} onBack={onBack} />;
   return <Dashboard career={career} onAction={onAction} onReady={onReady} readyFixtureId={readyFixtureId} onStartLive={onStartLive} />;
 }
 
 const stripAccents = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-function StartScreen({ onStart, creationMode = "solo" }: { onStart: (year: 2026 | 2027, clubId: string) => Promise<void>; creationMode?: "solo" | "multiplayer" }) {
+function StartScreen({
+  onStart,
+  creationMode = "solo",
+  onBack,
+}: {
+  onStart: (year: 2026 | 2027, clubId: string) => Promise<void>;
+  creationMode?: "solo" | "multiplayer";
+  onBack?: () => void;
+}) {
   const [year, setYear] = useState<2026 | 2027>(2026);
   const [club, setClub] = useState("");
   const [search, setSearch] = useState("");
@@ -98,6 +108,7 @@ function StartScreen({ onStart, creationMode = "solo" }: { onStart: (year: 2026 
 
   return (
     <div className="card start-hero">
+          {onBack && <button className="btn-secondary" onClick={onBack} style={{ marginBottom: 16 }}>← Voltar para minhas carreiras</button>}
           <h2>Comece uma carreira {creationMode === "multiplayer" ? "multiplayer" : "solo"}</h2>
       <p className="muted">
             {creationMode === "multiplayer"

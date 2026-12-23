@@ -70,6 +70,22 @@ function initialSetups(): MatchSetup[] {
 
 type Tab = "career" | "match" | "teams" | "lab";
 
+const TAB_ROUTES: Record<Tab, string> = {
+  career: "/carreiras",
+  match: "/amistoso",
+  teams: "/times",
+  lab: "/laboratorio",
+};
+
+/** Cada aba da sidebar tem sua própria rota; subrotas de carreira (/carreiras/...) também contam como a aba "career". */
+function tabFromPath(path: string): Tab | null {
+  if (path.startsWith("/carreiras")) return "career";
+  if (path.startsWith("/amistoso")) return "match";
+  if (path.startsWith("/times")) return "teams";
+  if (path.startsWith("/laboratorio")) return "lab";
+  return null;
+}
+
 export default function App() {
   const pathname = typeof window === "undefined" ? "/" : window.location.pathname;
   const inviteRoute = pathname.match(/^\/convites\/([^/]+)$/)?.[1];
@@ -78,10 +94,16 @@ export default function App() {
   const careerRoute = routeNewCareer ? null : pathname.match(/^\/carreiras\/([^/]+)(?:\/(lobby))?$/);
   const routeCareerId = careerRoute?.[1];
   const routeLobby = careerRoute?.[2] === "lobby";
-  const [tab, setTab] = usePersisted<Tab>("tab3", () => "career");
-  // um link de carreira abre na carreira, não na última aba usada
+  const [tab, setTab] = usePersisted<Tab>("tab3", () => tabFromPath(pathname) ?? "career");
+  // a URL manda na aba exibida; sincroniza também com voltar/avançar do navegador
   useEffect(() => {
-    if (window.location.pathname.startsWith("/carreiras")) setTab("career");
+    const syncTab = () => {
+      const next = tabFromPath(window.location.pathname);
+      if (next) setTab(next);
+    };
+    syncTab();
+    window.addEventListener("popstate", syncTab);
+    return () => window.removeEventListener("popstate", syncTab);
   }, [setTab]);
   const [mode, setMode] = usePersisted<SimulationMode>("mode", () => "detailed");
   const [setups, setSetups] = usePersisted<MatchSetup[]>("setups", initialSetups);
@@ -218,6 +240,14 @@ export default function App() {
     setShowCareerPicker(true);
   };
 
+  // troca de aba atualiza a URL (sem recarregar a página) para cada aba ter sua própria rota
+  const navigateTab = (next: Tab) => {
+    if (next === tab) return;
+    const path = next === "career" && career ? `/carreiras/${career.id}` : TAB_ROUTES[next];
+    window.history.pushState({}, "", path);
+    setTab(next);
+  };
+
   const TABS: [Tab, string][] = [
     ["career", "Carreira"],
     ["match", "Amistoso"],
@@ -253,7 +283,7 @@ export default function App() {
           </div>
         </div>
         {TABS.map(([k, v]) => (
-          <button key={k} className={`nav-item ${tab === k ? "active" : ""}`} onClick={() => setTab(k)}>
+          <button key={k} className={`nav-item ${tab === k ? "active" : ""}`} onClick={() => navigateTab(k)}>
             <span className="ico">{ICONS[k]}</span>
             {v}
           </button>
@@ -311,7 +341,16 @@ export default function App() {
             ) : career?.state.multiplayer && (!career.state.multiplayer.started || routeLobby) ? (
               <MultiplayerLobby careerId={career.id} onStarted={() => window.location.assign(`/carreiras/${career.id}`)} />
             ) : (
-              <CareerHome career={career?.state ?? null} onCreate={createCareer} onAction={action} onReady={readyForFixture} readyFixtureId={myReadyFixtureId} onStartLive={startLive} creationMode={creationMode ?? "solo"} />
+              <CareerHome
+                career={career?.state ?? null}
+                onCreate={createCareer}
+                onAction={action}
+                onReady={readyForFixture}
+                readyFixtureId={myReadyFixtureId}
+                onStartLive={startLive}
+                creationMode={creationMode ?? "solo"}
+                onBack={() => window.location.assign("/carreiras")}
+              />
             )}
           </>
         )}
