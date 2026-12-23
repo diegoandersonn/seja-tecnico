@@ -623,15 +623,17 @@ details summary { cursor: pointer; color: var(--text-2); font-weight: 600; margi
 .modal-confirm { width: min(420px, 100%); padding: 22px 24px; }
 .modal-confirm p { margin: 0 0 18px; }
 .confirm-actions { display: flex; justify-content: flex-end; gap: 10px; }
-.pd-head { position: relative; display: flex; align-items: center; gap: 16px; padding: 20px 22px; background: linear-gradient(120deg, color-mix(in srgb, var(--club) 50%, #0b1120), #0f172a 70%); border-bottom: 1px solid var(--border); }
+/* fundo sempre escuro (independe do tema): força textos claros, em vez das variáveis de tema */
+.pd-head { position: relative; display: flex; align-items: center; gap: 16px; padding: 20px 22px; background: linear-gradient(120deg, color-mix(in srgb, var(--club) 50%, #0b1120), #0f172a 70%); border-bottom: 1px solid var(--border); color: #e8edf6; }
 .pd-number { font-size: 40px; font-weight: 800; opacity: 0.85; min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
 .pd-title { flex: 1; min-width: 0; }
-.pd-title h2 { margin: 0 0 4px; font-size: 24px; }
-.pd-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--text-2); font-size: 13px; }
+.pd-title h2 { margin: 0 0 4px; font-size: 24px; color: inherit; }
+.pd-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: #b6c2d6; font-size: 13px; }
 .pd-ovr { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .pd-ovr .ovr { min-width: 48px; height: 36px; font-size: 18px; border-radius: 9px; }
-.pd-ovr small { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: 0.06em; }
-.pd-close { position: absolute; top: 10px; right: 14px; font-size: 18px; text-decoration: none; }
+.pd-ovr small { font-size: 10px; color: #7d8aa3; font-weight: 700; letter-spacing: 0.06em; }
+.pd-close { position: absolute; top: 10px; right: 14px; font-size: 18px; text-decoration: none; color: #cbd5e1; }
+.pd-close:hover { color: #f8fafc; }
 .pd-body { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; padding: 20px 22px 24px; }
 @media (max-width: 800px) { .pd-body { grid-template-columns: 1fr; } }
 .pd-attr { display: grid; grid-template-columns: 120px 1fr 32px; gap: 10px; align-items: center; padding: 4px 0; font-size: 13px; }

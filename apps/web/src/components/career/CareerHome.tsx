@@ -57,7 +57,8 @@ function StartScreen({
   onBack?: () => void;
 }) {
   const [year, setYear] = useState<2026 | 2027>(2026);
-  const [club, setClub] = useState("");
+  /** Clube clicado: abre o modal com mais informações e o botão para começar a carreira. */
+  const [previewId, setPreviewId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   /** Divisão em foco em cada país com mais de uma (hoje só o Brasil); evita listar Série A/B/C juntas. */
   const [division, setDivision] = useState<Record<string, string>>({});
@@ -99,19 +100,20 @@ function StartScreen({
   const clubCard = (id: string, strength: number) => {
     const meta = WORLD.clubs[id];
     return (
-      <button key={id} className={`club-card ${club === id ? "active" : ""}`} onClick={() => setClub(id)} style={{ borderTopColor: meta.colors.primary }}>
+      <button key={id} className={`club-card ${previewId === id ? "active" : ""}`} onClick={() => setPreviewId(id)} style={{ borderTopColor: meta.colors.primary }}>
         <div className="club-top">
           <Crest id={id} size="small" />
           <b>{meta.name}</b>
           <span className="force"><span className={ovrClass(Math.round(strength))}>{strength.toFixed(1)}</span></span>
         </div>
         <span className="muted small">Técnico: {meta.coach ?? "—"}{meta.stadium ? ` · ${meta.stadium}` : ""}</span>
-        <span className="small" style={{ color: "var(--text-2)" }}>{competitionsOf(year, id).join(" · ")}</span>
+        <span className="small" style={{ color: "var(--text-2)" }}>{competitionsOf(year, id).map((c) => c.short).join(" · ")}</span>
       </button>
     );
   };
 
   return (
+    <>
     <div className="card start-hero">
           {onBack && <button className="btn-secondary" onClick={onBack} style={{ marginBottom: 16 }}>← Voltar para minhas carreiras</button>}
           <h2>Comece uma carreira {creationMode === "multiplayer" ? "multiplayer" : "solo"}</h2>
@@ -122,11 +124,11 @@ function StartScreen({
       </p>
       <h4>1. Quando começar</h4>
       <div className="start-options">
-        <button className={`start-card ${year === 2026 ? "active" : ""}`} onClick={() => { setYear(2026); setClub(""); }}>
+        <button className={`start-card ${year === 2026 ? "active" : ""}`} onClick={() => { setYear(2026); setPreviewId(null); }}>
           <b>📅 Temporada 2026</b>
           <span className="muted small">Começa em janeiro de 2026, com os participantes reais de cada competição de 2026.</span>
         </button>
-        <button className={`start-card ${year === 2027 ? "active" : ""}`} onClick={() => { setYear(2027); setClub(""); }}>
+        <button className={`start-card ${year === 2027 ? "active" : ""}`} onClick={() => { setYear(2027); setPreviewId(null); }}>
           <b>⏱ Data atual · {fmtDate(START_TODAY, false)}</b>
           <span className="muted small">Começa hoje, rumo à temporada 2027, com os classificados reais para 2027.</span>
         </button>
@@ -166,11 +168,98 @@ function StartScreen({
           );
         })
       )}
-      <div className="controls">
-        <button className="btn-primary" disabled={!club} onClick={() => void onStart(year, club)}>
-          {club ? `Começar carreira no ${WORLD.clubs[club].name}` : "Escolha um clube"}
-        </button>
-        <span className="muted small">Elencos de dezembro de 2026 · ratings do EA SPORTS FC 26 quando o jogador existe no jogo; demais estimados.</span>
+      <p className="muted small" style={{ marginTop: 12 }}>Elencos de dezembro de 2026 · ratings do EA SPORTS FC 26 quando o jogador existe no jogo; demais estimados.</p>
+    </div>
+    {previewId && (
+      <ClubPreviewModal
+        id={previewId}
+        year={year}
+        onClose={() => setPreviewId(null)}
+        onStart={() => void onStart(year, previewId)}
+      />
+    )}
+    </>
+  );
+}
+
+/** Modal aberto ao clicar num clube na escolha de carreira: detalhes do time e o botão para começar. */
+function ClubPreviewModal({
+  id,
+  year,
+  onClose,
+  onStart,
+}: {
+  id: string;
+  year: 2026 | 2027;
+  onClose: () => void;
+  onStart: () => void;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const meta = WORLD.clubs[id];
+  const squad = squadOf(WORLD, null, id);
+  const strength = avgStrength(squad);
+  const comps = competitionsOf(year, id);
+  const topPlayers = [...squad.players].sort((a, b) => overall(b) - overall(a)).slice(0, 8);
+  const country = COUNTRY_INFO[meta.country];
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={meta.name}>
+        <div className="pd-head" style={{ ["--club" as string]: meta.colors.primary }}>
+          <Crest id={id} size="lg" />
+          <div className="pd-title">
+            <h2>{meta.name}</h2>
+            <div className="pd-sub">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {country && <img className="country-flag" src={`/flags/${country.flag}.png`} alt="" />}
+              {country?.name ?? meta.country}
+              {meta.stadium && <> · {meta.stadium}</>}
+              {meta.coach && <> · técnico: {meta.coach}</>}
+            </div>
+          </div>
+          <div className="pd-ovr">
+            <span className={ovrClass(Math.round(strength))}>{strength.toFixed(1)}</span>
+            <small>FORÇA</small>
+          </div>
+          <button className="btn-link pd-close" onClick={onClose} aria-label="Fechar">✕</button>
+        </div>
+
+        <div className="pd-body" style={{ gridTemplateColumns: "1fr" }}>
+          <div>
+            <h4>Competições da temporada</h4>
+            <div className="chips">
+              {comps.map((c) => (
+                <span key={c.id} className="chip">
+                  <CompetitionLogo id={c.id} name={c.short} /> {c.short}
+                </span>
+              ))}
+            </div>
+
+            <h4 style={{ marginTop: 14 }}>Principais jogadores</h4>
+            <table className="data">
+              <thead><tr><th>Jogador</th><th>Pos</th><th>Idade</th><th>OVR</th></tr></thead>
+              <tbody>
+                {topPlayers.map((p) => (
+                  <tr key={p.id}>
+                    <td>{p.name}</td>
+                    <td>{POSITION_LABEL[p.position]}</td>
+                    <td>{p.age}</td>
+                    <td><span className={ovrClass(overall(p))}>{overall(p)}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            <div className="controls" style={{ marginTop: 16 }}>
+              <button className="btn-primary" onClick={onStart}>Começar carreira no {meta.name}</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

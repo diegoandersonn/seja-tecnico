@@ -28,10 +28,10 @@ export function playableLeagueClubs(year: number): string[] {
 }
 
 /** Competições em que o clube está inscrito (direto ou por vaga já definida). */
-export function competitionsOf(year: number, clubId: string): string[] {
+export function competitionsOf(year: number, clubId: string): { id: string; short: string }[] {
   const season = WORLD.seasons[year];
   if (!season) return [];
   return season.competitions
     .filter((c) => JSON.stringify(c.phases).includes(`"${clubId}"`))
-    .map((c) => c.short);
+    .map((c) => ({ id: c.id, short: c.short }));
 }
