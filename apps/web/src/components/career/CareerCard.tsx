@@ -1,11 +1,16 @@
+"use client";
+
+import { useState } from "react";
 import { WORLD } from "@seja/data";
 import { fmtDate } from "@seja/engine/world/dates";
 import type { CareerListItem } from "@/lib/career-api";
+import ConfirmDialog from "./ConfirmDialog";
 import Crest from "./Crest";
 
 const clubName = (id: string) => WORLD.clubs[id]?.name ?? id;
 
 export default function CareerCard({ item, onOpen, onDelete }: { item: CareerListItem; onOpen: () => void; onDelete: () => void }) {
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const club = WORLD.clubs[item.clubId];
   const { summary, others = [] } = item;
   return (
@@ -60,11 +65,19 @@ export default function CareerCard({ item, onOpen, onDelete }: { item: CareerLis
           {item.role === "owner" ? "Administrador" : "Participante"} · salva em {new Date(item.updatedAt).toLocaleDateString("pt-BR")}
         </span>
         {item.role === "owner" && (
-          <button className="btn-link small club-card-delete" onClick={() => confirm(`Apagar a carreira no ${clubName(item.clubId)}? Isso não pode ser desfeito.`) && onDelete()}>
+          <button className="btn-link small club-card-delete" onClick={() => setConfirmDelete(true)}>
             🗑 Apagar carreira
           </button>
         )}
       </div>
+      {confirmDelete && (
+        <ConfirmDialog
+          message={`Apagar a carreira no ${clubName(item.clubId)}? Isso não pode ser desfeito.`}
+          confirmLabel="Apagar"
+          onConfirm={onDelete}
+          onCancel={() => setConfirmDelete(false)}
+        />
+      )}
     </div>
   );
 }
