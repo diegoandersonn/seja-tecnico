@@ -301,24 +301,6 @@
       "minutes": 2216
     },
     {
-      "name": "Camilo",
-      "number": 27,
-      "position": "CDM",
-      "age": 27,
-      "birthDate": "1999-02-23",
-      "overall": 72,
-      "pace": 62,
-      "shooting": 60,
-      "passing": 70,
-      "dribbling": 68,
-      "defending": 73,
-      "physical": 74,
-      "stamina": 83,
-      "estimated": true,
-      "marketValue": 1.8,
-      "minutes": 4073
-    },
-    {
       "name": "Vinicius Balieiro",
       "number": 17,
       "position": "CDM",

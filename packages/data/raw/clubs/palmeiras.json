@@ -540,6 +540,25 @@
       "marketValue": 32,
       "minutes": 4771,
       "birthDate": "2000-12-06"
+    },
+    {
+      "name": "Lucas Barbosa",
+      "fullName": "Lucas Henrique Barbosa",
+      "number": 20,
+      "position": "RM",
+      "age": 25,
+      "birthDate": "2001-02-22",
+      "overall": 77,
+      "pace": 81,
+      "shooting": 71,
+      "passing": 76,
+      "dribbling": 78,
+      "defending": 49,
+      "physical": 69,
+      "stamina": 88,
+      "estimated": true,
+      "marketValue": 7.4,
+      "minutes": 0
     }
   ],
   "lineup": [

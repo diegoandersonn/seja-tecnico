@@ -523,25 +523,6 @@
       "minutes": 1457
     },
     {
-      "name": "Kevin Viveros",
-      "fullName": "Kevin Stiven Viveros Rodallega",
-      "number": 9,
-      "position": "ST",
-      "age": 26,
-      "birthDate": "2000-04-26",
-      "overall": 79,
-      "pace": 80,
-      "shooting": 81,
-      "passing": 67,
-      "dribbling": 76,
-      "defending": 37,
-      "physical": 79,
-      "stamina": 74,
-      "estimated": true,
-      "marketValue": 22.0,
-      "minutes": 3262
-    },
-    {
       "name": "Jorge Rivaldo",
       "fullName": "Jorge Luis Rivaldo Pinto",
       "number": 19,
@@ -609,7 +590,6 @@
     "João Cruz",
     "Lucas Esquivel",
     "Leozinho",
-    "Kevin Viveros",
     "Stiven Mendoza"
   ]
 }

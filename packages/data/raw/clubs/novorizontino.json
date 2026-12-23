@@ -182,25 +182,6 @@
       "estimated": true
     },
     {
-      "name": "Maykon Jesus",
-      "fullName": "Maykon Kesley de Jesus Ramalho",
-      "marketValue": 1.5,
-      "minutes": 2417,
-      "number": 66,
-      "position": "LB",
-      "age": 21,
-      "birthDate": "2005-12-07",
-      "overall": 71,
-      "pace": 76,
-      "shooting": 46,
-      "passing": 67,
-      "dribbling": 65,
-      "defending": 67,
-      "physical": 71,
-      "stamina": 77,
-      "estimated": true
-    },
-    {
       "name": "Sander",
       "fullName": "Sander Henrique Bortolotto",
       "marketValue": 0.05,
@@ -605,7 +586,6 @@
     "Jhilmar Lora",
     "Patrick",
     "Alexis Alvariño",
-    "Maykon Jesus",
     "Luís Oyama",
     "Léo Naldi",
     "Vinícius Paiva",

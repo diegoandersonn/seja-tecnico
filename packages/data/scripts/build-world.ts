@@ -226,6 +226,8 @@ interface RawPlayer {
   marketValue?: number | null;
   minutes?: number;
   estimated?: boolean;
+  /** Atributos pesquisados/ajustados diretamente: usa pace/shooting/etc. como estão, sem reescalar pelo valor de mercado (overall emerge só deles). */
+  attributesFixed?: boolean;
 }
 interface RawClub {
   id: string;
@@ -266,7 +268,7 @@ function sanitizeTactics(t: Tactics): Tactics {
 
 const clubs: Record<string, ClubMeta> = {};
 const squads: Record<string, TeamData> = {};
-const report = { eaMatched: 0, official: 0, estimated: 0, floored: 0, calibration: [] as [number, number, number][] };
+const report = { eaMatched: 0, official: 0, estimated: 0, floored: 0, fixed: 0, calibration: [] as [number, number, number][] };
 
 function baseAttrs(p: RawPlayer, target: number): Attributes {
   const gk = p.position === "GK";
@@ -314,7 +316,10 @@ for (const c of rawClubs) {
     const e = findEa(p.name, p.age, p.fullName);
     const off = officialOverall(c.id, p) ?? manualOverall(c.id, p.name);
     let player: Player;
-    if (off) {
+    if (p.attributesFixed) {
+      report.fixed++;
+      player = { id, name: p.name, number: p.number, position: p.position, age: p.age, attributes: baseAttrs(p, p.overall) };
+    } else if (off) {
       report.official++;
       player = e
         ? { id, name: p.name, number: p.number, position: p.position, age: p.age, attributes: attrsFromEa(e, p.position) }
@@ -786,7 +791,7 @@ mkdirSync("dist", { recursive: true });
 writeFileSync("dist/world.json", JSON.stringify({ clubs, squads, seasons }));
 const size = readFileSync("dist/world.json").length;
 console.log(`clubes: ${Object.keys(clubs).length}, elencos reais: ${Object.keys(squads).length}, tamanho ${(size / 1024).toFixed(0)} KB`);
-console.log(`oficiais FC 26 (Brasileirão): ${report.official}; na base da EA: ${report.eaMatched}, estimados: ${report.estimated} (${report.floored} com piso de titular); calibração (${report.calibration.length} pontos): base ${CAL.base.toFixed(1)}, inclinação ${CAL.slope.toFixed(2)}`);
+console.log(`oficiais FC 26 (Brasileirão): ${report.official}; na base da EA: ${report.eaMatched}, atributos fixos: ${report.fixed}, estimados: ${report.estimated} (${report.floored} com piso de titular); calibração (${report.calibration.length} pontos): base ${CAL.base.toFixed(1)}, inclinação ${CAL.slope.toFixed(2)}`);
 console.log(`estrangeiros sem elenco na EA (${unmatchedForeign.length}): ${unmatchedForeign.join("; ")}`);
 const strengthOf = (t: TeamData) => {
   const top = t.players.map((p) => overallAt(p)).sort((a, b) => b - a).slice(0, 14);

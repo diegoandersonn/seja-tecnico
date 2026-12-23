@@ -505,25 +505,6 @@
       "birthDate": "2005-06-06"
     },
     {
-      "name": "Lucas Barbosa",
-      "fullName": "Lucas Henrique Barbosa",
-      "number": 21,
-      "position": "RM",
-      "age": 25,
-      "overall": 77,
-      "pace": 81,
-      "shooting": 71,
-      "passing": 76,
-      "dribbling": 78,
-      "defending": 49,
-      "physical": 69,
-      "stamina": 88,
-      "estimated": true,
-      "marketValue": 8,
-      "minutes": 4093,
-      "birthDate": "2001-02-22"
-    },
-    {
       "name": "José Herrera",
       "fullName": "José María Herrera",
       "number": 32,
@@ -627,7 +608,6 @@
     "Juninho Capixaba",
     "Fabinho",
     "Eric Ramires",
-    "Lucas Barbosa",
     "Wallace Yan",
     "Fernando",
     "Eduardo Sasha"

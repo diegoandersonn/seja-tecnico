@@ -423,23 +423,6 @@
       "birthDate": "1994-05-31"
     },
     {
-      "name": "Ganso",
-      "number": 10,
-      "position": "CAM",
-      "age": 37,
-      "marketValue": 0.25,
-      "overall": 70,
-      "pace": 56,
-      "shooting": 66,
-      "passing": 69,
-      "dribbling": 73,
-      "defending": 40,
-      "physical": 59,
-      "stamina": 69,
-      "estimated": true,
-      "birthDate": "1989-10-12"
-    },
-    {
       "name": "Yago Ferreira",
       "number": 37,
       "position": "CAM",
@@ -642,6 +625,25 @@
       "stamina": 66,
       "estimated": true,
       "birthDate": "1988-01-02"
+    },
+    {
+      "name": "Lima",
+      "fullName": "Vinícius Moreira de Lima",
+      "number": 45,
+      "position": "CAM",
+      "age": 30,
+      "birthDate": "1996-06-11",
+      "overall": 70,
+      "pace": 69,
+      "shooting": 67,
+      "passing": 71,
+      "dribbling": 73,
+      "defending": 40,
+      "physical": 58,
+      "stamina": 85,
+      "estimated": true,
+      "marketValue": 1.5,
+      "minutes": 0
     }
   ],
   "lineup": [

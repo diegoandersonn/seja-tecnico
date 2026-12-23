@@ -265,24 +265,6 @@
       "minutes": 3379
     },
     {
-      "name": "Allan",
-      "number": 29,
-      "position": "CDM",
-      "age": 29,
-      "birthDate": "1997-03-03",
-      "overall": 70,
-      "pace": 60,
-      "shooting": 58,
-      "passing": 68,
-      "dribbling": 66,
-      "defending": 71,
-      "physical": 72,
-      "stamina": 82,
-      "estimated": true,
-      "marketValue": 1.5,
-      "minutes": 2099
-    },
-    {
       "name": "Charles",
       "number": 35,
       "position": "CDM",
@@ -513,7 +495,7 @@
       "physical": 78,
       "stamina": 74,
       "estimated": true,
-      "marketValue": 20.0,
+      "marketValue": 22.0,
       "minutes": 3061
     },
     {
@@ -551,24 +533,6 @@
       "estimated": true,
       "marketValue": 5.0,
       "minutes": 875
-    },
-    {
-      "name": "Pedro Raul",
-      "number": 18,
-      "position": "ST",
-      "age": 30,
-      "birthDate": "1996-11-05",
-      "overall": 68,
-      "pace": 69,
-      "shooting": 70,
-      "passing": 56,
-      "dribbling": 65,
-      "defending": 26,
-      "physical": 68,
-      "stamina": 69,
-      "estimated": true,
-      "marketValue": 1.2,
-      "minutes": 1013
     }
   ],
   "lineup": [

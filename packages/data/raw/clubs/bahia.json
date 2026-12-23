@@ -449,24 +449,6 @@
       "minutes": 634
     },
     {
-      "name": "Cristian Olivera",
-      "number": 99,
-      "position": "RW",
-      "age": 24,
-      "birthDate": "2002-04-17",
-      "overall": 74,
-      "pace": 80,
-      "shooting": 71,
-      "passing": 70,
-      "dribbling": 76,
-      "defending": 36,
-      "physical": 62,
-      "stamina": 78,
-      "estimated": true,
-      "marketValue": 5.0,
-      "minutes": 2415
-    },
-    {
       "name": "Michel Araújo",
       "number": 15,
       "position": "RW",
@@ -573,6 +555,44 @@
       "estimated": true,
       "marketValue": 0.3,
       "minutes": 999
+    },
+    {
+      "name": "Iago",
+      "fullName": "Iago Amaral Borduchi",
+      "number": 2,
+      "position": "LB",
+      "age": 29,
+      "birthDate": "1997-03-23",
+      "overall": 71,
+      "pace": 74,
+      "shooting": 51,
+      "passing": 65,
+      "dribbling": 67,
+      "defending": 67,
+      "physical": 68,
+      "stamina": 87,
+      "estimated": true,
+      "marketValue": 2,
+      "minutes": 0
+    },
+    {
+      "name": "Cauly",
+      "fullName": "Cauly Oliveira Souza",
+      "number": 80,
+      "position": "CAM",
+      "age": 31,
+      "birthDate": "1995-09-15",
+      "overall": 70,
+      "pace": 69,
+      "shooting": 67,
+      "passing": 71,
+      "dribbling": 73,
+      "defending": 40,
+      "physical": 58,
+      "stamina": 84,
+      "estimated": true,
+      "marketValue": 1.5,
+      "minutes": 0
     }
   ],
   "lineup": [
@@ -584,7 +604,6 @@
     "Jean Lucas",
     "Nicolás Acevedo",
     "Rodrigo Nestor",
-    "Cristian Olivera",
     "Alejo Veliz",
     "Erick Pulga"
   ]

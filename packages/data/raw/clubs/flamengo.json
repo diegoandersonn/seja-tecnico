@@ -489,6 +489,24 @@
       "stamina": 74,
       "estimated": true,
       "birthDate": "1990-12-30"
+    },
+    {
+      "name": "Allan",
+      "number": 29,
+      "position": "CDM",
+      "age": 29,
+      "birthDate": "1997-03-03",
+      "overall": 70,
+      "pace": 60,
+      "shooting": 58,
+      "passing": 68,
+      "dribbling": 66,
+      "defending": 71,
+      "physical": 72,
+      "stamina": 82,
+      "estimated": true,
+      "marketValue": 1.5,
+      "minutes": 0
     }
   ],
   "lineup": [

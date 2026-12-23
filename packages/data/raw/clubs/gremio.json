@@ -608,6 +608,42 @@
       "stamina": 72,
       "estimated": true,
       "birthDate": "1991-06-05"
+    },
+    {
+      "name": "Camilo",
+      "number": 13,
+      "position": "CDM",
+      "age": 27,
+      "birthDate": "1999-02-23",
+      "overall": 72,
+      "pace": 62,
+      "shooting": 60,
+      "passing": 70,
+      "dribbling": 68,
+      "defending": 73,
+      "physical": 74,
+      "stamina": 83,
+      "estimated": true,
+      "marketValue": 2.2,
+      "minutes": 0
+    },
+    {
+      "name": "Cristian Olivera",
+      "number": 16,
+      "position": "RW",
+      "age": 24,
+      "birthDate": "2002-04-17",
+      "overall": 74,
+      "pace": 80,
+      "shooting": 71,
+      "passing": 70,
+      "dribbling": 76,
+      "defending": 36,
+      "physical": 62,
+      "stamina": 78,
+      "estimated": true,
+      "marketValue": 5.0,
+      "minutes": 0
     }
   ],
   "lineup": [
