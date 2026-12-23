@@ -288,12 +288,6 @@ export default function App() {
             {v}
           </button>
         ))}
-        {career && (
-          <a className="nav-item" href="/carreiras">
-            <span className="ico">↩️</span>
-            Minhas carreiras
-          </a>
-        )}
         {career?.state.multiplayer?.started && <MultiplayerPanel careerId={career.id} owner={career.role === "owner"} />}
         <div className="sidebar-foot">
           <div className="account-menu">
@@ -370,6 +364,8 @@ export default function App() {
   );
 }
 
+const CAREERS_PAGE_SIZE = 2;
+
 function CareerPicker({
   careers,
   onOpen,
@@ -381,16 +377,31 @@ function CareerPicker({
   onCreate: (mode: "solo" | "multiplayer") => void;
   onDelete: (id: string) => void;
 }) {
+  const visibleCareers = careers.filter((item) => item.visible);
+  const pageCount = Math.max(1, Math.ceil(visibleCareers.length / CAREERS_PAGE_SIZE));
+  const [page, setPage] = useState(0);
+  const currentPage = Math.min(page, pageCount - 1);
+  const pageCareers = visibleCareers.slice(currentPage * CAREERS_PAGE_SIZE, currentPage * CAREERS_PAGE_SIZE + CAREERS_PAGE_SIZE);
+
   return (
     <div className="card start-hero">
       <h2>Suas carreiras</h2>
       <p className="muted">Escolha uma carreira para continuar ou comece uma nova temporada.</p>
-      {careers.filter((item) => item.visible).length ? (
-        <div className="club-grid career-grid">
-          {careers.filter((item) => item.visible).map((item) => (
-            <CareerCard key={item.id} item={item} onOpen={() => onOpen(item.id)} onDelete={() => onDelete(item.id)} />
-          ))}
-        </div>
+      {visibleCareers.length ? (
+        <>
+          <div className="club-grid career-grid">
+            {pageCareers.map((item) => (
+              <CareerCard key={item.id} item={item} onOpen={() => onOpen(item.id)} onDelete={() => onDelete(item.id)} />
+            ))}
+          </div>
+          {pageCount > 1 && (
+            <div className="chips" style={{ justifyContent: "center", alignItems: "center" }}>
+              <button className="btn-secondary" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>‹ Anterior</button>
+              <span className="muted small">Página {currentPage + 1} de {pageCount}</span>
+              <button className="btn-secondary" disabled={currentPage === pageCount - 1} onClick={() => setPage(currentPage + 1)}>Próxima ›</button>
+            </div>
+          )}
+        </>
       ) : <p className="muted">Você ainda não tem nenhuma carreira.</p>}
       <h3>Nova carreira</h3>
       <div className="start-options">

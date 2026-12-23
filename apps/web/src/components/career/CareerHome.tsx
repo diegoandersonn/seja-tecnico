@@ -42,7 +42,7 @@ type Tab = "home" | "calendar" | "comps" | "tactics" | "squad" | "others" | "mar
 
 export default function CareerHome({ career, onCreate, onAction, onReady, readyFixtureId = null, onStartLive, creationMode, onBack }: Props) {
   if (!career) return <StartScreen onStart={onCreate} creationMode={creationMode} onBack={onBack} />;
-  return <Dashboard career={career} onAction={onAction} onReady={onReady} readyFixtureId={readyFixtureId} onStartLive={onStartLive} />;
+  return <Dashboard career={career} onAction={onAction} onReady={onReady} readyFixtureId={readyFixtureId} onStartLive={onStartLive} onBack={onBack} />;
 }
 
 const stripAccents = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -182,12 +182,14 @@ function Dashboard({
   onReady,
   readyFixtureId,
   onStartLive,
+  onBack,
 }: {
   career: WorldCareer;
   onAction: Props["onAction"];
   onReady: Props["onReady"];
   readyFixtureId: string | null;
   onStartLive?: Props["onStartLive"];
+  onBack?: Props["onBack"];
 }) {
   const [tab, setTab] = useState<Tab>("home");
   const [compId, setCompId] = useState(nextUserFixture(career)?.comp ?? career.comps[0]?.id ?? "");
@@ -387,6 +389,7 @@ function Dashboard({
 
   return (
     <div>
+      {onBack && <button className="btn-secondary" onClick={onBack} style={{ marginBottom: 16 }}>← Voltar para minhas carreiras</button>}
       <div className="career-hero" style={{ ["--club" as string]: me.colors.primary }}>
         <Crest id={career.userClubId} size="lg" />
         <div className="hero-info">
