@@ -96,7 +96,7 @@ export default function MultiplayerLiveMatch({ liveId, onFinished }: { liveId: s
           <button className="btn-secondary" onClick={() => void careerApi.liveTactics(liveId, { mentality: Math.max(-2, live.manager.tactics.mentality - 1) as -2 | -1 | 0 | 1 | 2 })}>Mais defensivo</button>
           <button className="btn-secondary" onClick={() => void careerApi.liveTactics(liveId, { mentality: Math.min(2, live.manager.tactics.mentality + 1) as -2 | -1 | 0 | 1 | 2 })}>Mais ofensivo</button>
           {message && <span className="muted small">{message}</span>}
-          <SubPicker onField={starters} bench={reserves} disabled={live.manager.subsUsed >= 5} onSub={substitute} />
+          <SubPicker formation={live.manager.tactics.formation} onField={starters} bench={reserves} disabled={live.manager.subsUsed >= 5} onSub={substitute} />
         </div>
       )}
       <div className="card">

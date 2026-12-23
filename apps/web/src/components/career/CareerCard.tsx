@@ -27,12 +27,16 @@ export default function CareerCard({ item, onOpen, onDelete }: { item: CareerLis
               <div><span>Orçamento</span><b>{summary.budget.toFixed(1)} mi</b></div>
               <div><span>Títulos</span><b>{summary.titles || "—"}</b></div>
             </div>
-            {summary.next && (
-              <div className="cc-line">
-                <span className="muted">Próximo</span>
-                <Crest id={summary.next.opponent} size="xs" />
-                <span>{clubName(summary.next.opponent)} ({summary.next.home ? "casa" : "fora"})</span>
-                <span className="muted small">{fmtDate(summary.next.date, false)} · {summary.next.comp}</span>
+            {summary.upcoming.length > 0 && (
+              <div className="cc-upcoming">
+                <span className="muted small">Próximos jogos</span>
+                {summary.upcoming.map((f, i) => (
+                  <div key={i} className="cc-line">
+                    <Crest id={f.opponent} size="xs" />
+                    <span>{clubName(f.opponent)} ({f.home ? "casa" : "fora"})</span>
+                    <span className="muted small">{fmtDate(f.date, false)} · {f.comp}</span>
+                  </div>
+                ))}
               </div>
             )}
             {summary.last && (

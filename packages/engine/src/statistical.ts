@@ -1,6 +1,6 @@
 import { clamp, createRng, normal, poisson, randInt, weightedPick, type Rng } from "./rng";
 import { LINE_OF, overallAt } from "./ratings";
-import { buildReport, computeStrength, createTeamState, energyFactor, MAX_SUBS, onPitch, subOptions, type PlayerState, type TeamState } from "./state";
+import { buildReport, computeStrength, createTeamState, energyFactor, fatiguePerMinute, MAX_SUBS, onPitch, subOptions, type PlayerState, type TeamState } from "./state";
 import type { MatchEvent, MatchOptions, MatchResult, MatchSetup, Position, Side, TeamStrength } from "./types";
 
 const BASE_GOALS = 1.12;
@@ -44,6 +44,50 @@ function bestReplacement(t: TeamState, slot: Position, planned: SubEvent[]): Pla
   const options = subOptions(t).filter((b) => (slot === "GK") === (b.player.position === "GK") && !planned.some((s) => s.in === b));
   if (!options.length) return undefined;
   return options.reduce((a, b) => (overallAt(b.player, slot) * energyFactor(b.energy) > overallAt(a.player, slot) * energyFactor(a.energy) ? b : a));
+}
+
+interface ShotSummary {
+  goals: number;
+  xg: number;
+  shots: number;
+  shotsOnTarget: number;
+  shotsBlocked: number;
+  bigChances: number;
+}
+
+/**
+ * Gera as finalizações que sustentam o placar. No modo estatístico, xG, chutes
+ * e gols precisam nascer da mesma sequência para que o relatório seja coerente.
+ */
+function simulateShots(rng: Rng, lambda: number): ShotSummary {
+  const xg = Math.max(0.05, lambda * (0.85 + rng() * 0.3));
+  const shots = Math.max(1, Math.round(xg / 0.11 + normal(rng, 0, 2)));
+  const weights = Array.from({ length: shots }, () => (rng() < 0.17 ? 2.6 + rng() * 1.6 : 0.35 + rng() * 0.8));
+  const weightTotal = weights.reduce((sum, weight) => sum + weight, 0);
+  let goals = 0;
+  let shotsOnTarget = 0;
+  let shotsBlocked = 0;
+  let bigChances = 0;
+
+  for (const weight of weights) {
+    const shotXg = (xg * weight) / weightTotal;
+    if (shotXg >= 0.2) bigChances++;
+    const blocked = rng() < 0.18;
+    if (blocked) {
+      shotsBlocked++;
+      continue;
+    }
+
+    // O xG representa a probabilidade total de gol, incluindo os chutes bloqueados.
+    if (rng() < Math.min(0.95, shotXg / 0.82)) {
+      goals++;
+      shotsOnTarget++;
+    } else if (rng() < 0.35) {
+      shotsOnTarget++;
+    }
+  }
+
+  return { goals, xg, shots, shotsOnTarget, shotsBlocked, bigChances };
 }
 
 /**
@@ -123,32 +167,24 @@ export function simulateStatistical(homeSetup: MatchSetup, awaySetup: MatchSetup
     [home, lh, "home"],
     [away, la, "away"],
   ] as const) {
-    const goals = poisson(rng, lambda);
-    const xg = Math.max(0.05, lambda * (0.85 + rng() * 0.3));
-    const shots = Math.max(goals, Math.round(xg / 0.11 + normal(rng, 0, 2)));
-    const onTarget = clamp(goals + Math.round((shots - goals) * (0.28 + rng() * 0.12)), goals, shots);
+    const shotSummary = simulateShots(rng, lambda);
     const pos = side === "home" ? possession : 100 - possession;
     const passes = Math.round(pos * 9 * (t.tactics.passingStyle === "short" ? 1.15 : t.tactics.passingStyle === "direct" ? 0.82 : 1) + normal(rng, 0, 25));
     const acc = clamp(0.8 + ((side === "home" ? hs : as).midfield - 70) / 300 + (t.tactics.passingStyle === "short" ? 0.04 : t.tactics.passingStyle === "direct" ? -0.06 : 0), 0.6, 0.93);
     const press = (side === "home" ? home : away).tactics.pressing;
     Object.assign(t.stats, {
-      goals,
-      xg,
-      shots,
-      shotsOnTarget: onTarget,
-      shotsBlocked: Math.round((shots - onTarget) * 0.3),
-      bigChances: poisson(rng, xg * 0.9),
+      ...shotSummary,
       possession: pos,
       passes,
       passesCompleted: Math.round(passes * acc),
-      corners: poisson(rng, 2 + shots * 0.25),
+      corners: poisson(rng, 2 + shotSummary.shots * 0.25),
       fouls: poisson(rng, 11 * (1 + (press - 3) * 0.15)),
       offsides: poisson(rng, 1.8),
       tackles: poisson(rng, 16),
       interceptions: poisson(rng, 9),
       dribbles: poisson(rng, 6),
     });
-    for (let i = 0; i < goals; i++) goalsList.push({ minute: randInt(rng, 1, 93), side });
+    for (let i = 0; i < shotSummary.goals; i++) goalsList.push({ minute: randInt(rng, 1, 93), side });
   }
   home.stats.saves = Math.max(0, away.stats.shotsOnTarget - away.stats.goals);
   away.stats.saves = Math.max(0, home.stats.shotsOnTarget - home.stats.goals);
@@ -180,6 +216,18 @@ export function simulateStatistical(homeSetup: MatchSetup, awaySetup: MatchSetup
   }
 
   applySubsUpTo(999); // garante que as trocas sem gol depois já estejam valendo pra cartões e notas
+  for (const t of [home, away]) {
+    for (const p of t.players) {
+      if (p.minuteIn < 0) continue;
+      const minuteOut = p.minuteOut ?? 90;
+      const minutesPlayed = Math.max(0, minuteOut - p.minuteIn);
+      const intervalRecovery = p.minuteIn < 45 && minuteOut > 45 ? 4 : 0;
+      p.energy = Math.max(
+        5,
+        p.energy - fatiguePerMinute(p, t.tactics, options.weather ?? "clear", options.heavyPitch ?? false) * minutesPlayed + intervalRecovery,
+      );
+    }
+  }
 
   for (const t of [home, away]) {
     const cards = poisson(rng, 1.9 * (1 + (t.tactics.pressing - 3) * 0.12));
@@ -213,7 +261,6 @@ export function simulateStatistical(homeSetup: MatchSetup, awaySetup: MatchSetup
         r += t.stats.saves * 0.2 - gc * 0.3;
       }
       p.rating = r;
-      p.energy = Math.max(30, 100 - (1.5 - p.player.attributes.stamina / 100) * 43);
     }
   }
 

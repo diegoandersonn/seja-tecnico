@@ -158,6 +158,57 @@ export function energyFactor(energy: number): number {
   return clamp(0.9475 - (65 - energy) * 0.006, 0.6, 1);
 }
 
+/** Veteranos perdem energia mais rápido; stamina continua sendo o fator predominante. */
+export function ageFatigueFactor(age?: number): number {
+  if (!age || age <= 28) return 1;
+  if (age <= 32) return 1 + (age - 28) * 0.015;
+  if (age <= 36) return 1.06 + (age - 32) * 0.025;
+  return 1.16 + (age - 36) * 0.035;
+}
+
+/** Carga de corrida aproximada por posição e função tática. */
+export function runningLoad(p: PlayerState, tactics: Tactics): number {
+  const byPosition: Record<Position, number> = {
+    GK: 0.3,
+    CB: 0.88,
+    LB: 1.08,
+    RB: 1.08,
+    CDM: 0.98,
+    CM: 1.1,
+    CAM: 1.08,
+    LM: 1.14,
+    RM: 1.14,
+    LW: 1.1,
+    RW: 1.1,
+    ST: 0.94,
+  };
+  const byRole: Partial<Record<NonNullable<Tactics["roles"]>[number], number>> = {
+    "fullback-attack": 1.12,
+    "fullback-defend": 0.9,
+    "winger-wide": 1.1,
+    "winger-inside": 1.07,
+    "dm-destroyer": 1.08,
+    "dm-builder": 0.98,
+    "cm-playmaker": 1.05,
+    "cm-runner": 1.12,
+    "st-target": 0.92,
+    "st-pace": 1.08,
+    "cb-stopper": 1.05,
+    "cb-builder": 0.96,
+  };
+  const role = p.slotIndex >= 0 ? tactics.roles?.[p.slotIndex] : undefined;
+  return byPosition[p.slot] * (role ? byRole[role] ?? 1 : 1);
+}
+
+/** Desgaste por minuto para o motor lance a lance e a aproximação estatística. */
+export function fatiguePerMinute(p: PlayerState, tactics: Tactics, weather: "clear" | "rain" | "heat" | "cold" = "clear", heavyPitch = false): number {
+  const tactical =
+    (1 + (tactics.tempo - 3) * 0.08 + (tactics.pressing - 3) * 0.1 + (tactics.style === "gegenpress" ? 0.1 : 0)) *
+    (weather === "heat" ? 1.25 : weather === "cold" ? 0.95 : 1) *
+    (heavyPitch ? 1.1 : 1);
+  return 0.58 * (1.5 - p.player.attributes.stamina / 100) * tactical * ageFatigueFactor(p.player.age) * runningLoad(p, tactics);
+}
+
 /** Atributo efetivo: considera posição improvisada e cansaço. */
 export function eff(p: PlayerState, attr: AttributeKey): number {
   const fam = attr === "goalkeeping" ? 1 : 0.5 + 0.5 * familiarity(p.player.position, p.slot);

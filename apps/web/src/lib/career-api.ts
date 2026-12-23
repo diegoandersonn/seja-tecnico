@@ -38,7 +38,7 @@ export interface CareerListItem {
     titles: number;
     played: number;
     league: { name: string; position: number; points: number; played: number } | null;
-    next: CareerMatch | null;
+    upcoming: CareerMatch[];
     last: (CareerMatch & { goals: number; against: number; outcome: "V" | "E" | "D" }) | null;
   };
   others?: { name: string; clubId: string }[];
@@ -88,7 +88,7 @@ export const careerApi = {
   live: (id: string) =>
     request<{
       id: string; state: "lobby" | "live" | "paused" | "finished"; step: number; snapshot: MatchResult; pausedByUserId: string | null; canResume: boolean;
-      manager: { tactics: Tactics; subsUsed: number; players: { id: string; name: string; position: Position; slot: Position; onPitch: boolean; available: boolean; energy: number; ovr: number }[] };
+      manager: { tactics: Tactics; subsUsed: number; players: { id: string; name: string; position: Position; slot: Position; slotIndex: number; onPitch: boolean; available: boolean; energy: number; ovr: number }[] };
       presence: Record<string, { lastSeenAt: string; disconnectedAt?: string }>;
     }>(`/live/${id}`),
   pollLive: (id: string, from: number, minutes = 1) =>

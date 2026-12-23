@@ -40,6 +40,8 @@ export default function ManagerPanel({ engine, minute }: { engine: DetailedMatch
     name: p.player.name,
     position: p.player.position,
     slot: p.slot,
+    slotIndex: p.slotIndex,
+    number: p.player.number,
     energy: p.energy,
     ovr: (slot: typeof p.slot) => overallAt(p.player, slot),
   });
@@ -93,7 +95,7 @@ export default function ManagerPanel({ engine, minute }: { engine: DetailedMatch
           </select>
         </label>
       </div>
-      <SubPicker key={side} onField={onField.map(toSubPlayer)} bench={benchPlayers.map(toSubPlayer)} disabled={t.subsUsed >= 5} onSub={sub} />
+      <SubPicker key={side} formation={tactics.formation} onField={onField.map(toSubPlayer)} bench={benchPlayers.map(toSubPlayer)} disabled={t.subsUsed >= 5} onSub={sub} />
       {msg && <span className="muted small">{msg}</span>}
       <p className="muted small">As mudanças valem a partir do próximo lance simulado.</p>
     </div>

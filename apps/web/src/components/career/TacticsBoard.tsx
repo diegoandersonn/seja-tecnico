@@ -471,7 +471,7 @@ export default function TacticsBoard({ career, onAction }: Props) {
           {panel === "roles" && (
             <div className="card">
               <p className="muted small">A função muda de quais lances o jogador participa: quem cruza, quem finaliza, quem desarma.</p>
-              <table className="data">
+              <table className="data tb-roles">
                 <tbody>
                   {slots.map((pos, i) => {
                     const opts = rolesFor(pos);

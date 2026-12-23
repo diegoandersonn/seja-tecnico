@@ -60,6 +60,21 @@ describe("motor de partida", () => {
     expect(wins).toBeGreaterThan(losses * 3);
   });
 
+  it("modo estatístico deriva o placar das finalizações", () => {
+    let goals = 0;
+    let xg = 0;
+    for (let seed = 1; seed <= 1_000; seed++) {
+      const r = simulateMatch(setups[0], setups[1], "statistical", seed);
+      for (const stats of [r.home.stats, r.away.stats]) {
+        expect(stats.goals).toBeLessThanOrEqual(stats.shotsOnTarget);
+        expect(stats.shotsOnTarget + stats.shotsBlocked).toBeLessThanOrEqual(stats.shots);
+        goals += stats.goals;
+        xg += stats.xg;
+      }
+    }
+    expect(Math.abs(goals - xg) / xg).toBeLessThan(0.1);
+  });
+
   it.each(["detailed", "statistical"] as const)("mata-mata sempre tem vencedor (%s)", (mode) => {
     for (let s = 1; s <= 60; s++) {
       const r = simulateMatch(setups[2], setups[3], mode, s, { knockout: true });

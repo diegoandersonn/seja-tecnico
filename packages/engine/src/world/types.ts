@@ -1,4 +1,4 @@
-import type { MatchResult, TeamData } from "../types";
+import type { MatchResult, Position, TeamData } from "../types";
 import type { SquadStatus } from "../season";
 
 /** Clube do "mundo" da carreira. Os que não têm elenco real recebem um elenco gerado pela força. */
@@ -145,6 +145,25 @@ export interface Fixture {
   r?: MatchResult;
 }
 
+export interface SeasonHistory {
+  year: number;
+  titles: string[];
+  leaguePos: number;
+  competitions?: { id: string; name: string; campaign: string }[];
+  squad?: {
+    id: string;
+    name: string;
+    number: number;
+    position: Position;
+    overall: number;
+    age?: number;
+    goals: number;
+    assists: number;
+    appearances: number;
+    rating: number;
+  }[];
+}
+
 export interface WorldCareer {
   version: 3;
   startYear: number;
@@ -169,9 +188,11 @@ export interface WorldCareer {
   status: Record<string, SquadStatus>;
   /** elencos alterados (transferências, evolução, tática do usuário) */
   squads: Record<string, TeamData>;
-  history: { year: number; titles: string[]; leaguePos: number }[];
+  history: SeasonHistory[];
   trophies: { year: number; comp: string }[];
   news: { date: string; text: string }[];
+  /** transferências registradas para o feed de mercado (IA-IA e do técnico humano) */
+  transfers?: { date: string; playerId: string; playerName: string; position: Position; from: string; to: string; price: number }[];
   /** jogos do usuário em temporadas anteriores (sem o relatório completo) */
   archive?: (Fixture & { year: number; compName: string; phaseName: string })[];
   /** evolução: progresso fracionário de overall por jogador (soma até virar ±1) */

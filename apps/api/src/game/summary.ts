@@ -20,7 +20,7 @@ function summarize(state: Parts, clubId: string, today: string) {
     league = { name: comp.def.short, position, points: row.pts, played: row.p };
   }
 
-  const next = mine.find((f) => !f.s && f.date >= today);
+  const upcoming = mine.filter((f) => !f.s && f.date >= today).slice(0, 3);
   const last = [...mine].reverse().find((f) => f.s);
   let lastResult = null;
   if (last?.s) {
@@ -37,7 +37,7 @@ function summarize(state: Parts, clubId: string, today: string) {
     titles: state.trophies.length,
     played: mine.filter((f) => f.s).length,
     league,
-    next: next ? match(next) : null,
+    upcoming: upcoming.map(match),
     last: lastResult,
   };
 }

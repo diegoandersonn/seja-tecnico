@@ -139,7 +139,7 @@ export default function MatchReport({
             ) : (
               <>
                 🔴 Ao vivo · {fmtMinute(live.minute)} ·{" "}
-                <button className="btn-link" onClick={reveal}>ver resultado final</button>
+                <button className="btn-skip-result" onClick={reveal}>⏭ Pular para o resultado final</button>
               </>
             )}
           </div>

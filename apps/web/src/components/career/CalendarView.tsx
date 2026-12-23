@@ -3,7 +3,9 @@
 import { useMemo, useState } from "react";
 import type { WorldData } from "@seja/engine/world/clubs";
 import { addDays, fmtDate, weekday } from "@seja/engine/world/dates";
+import { isTransferWindowOpen } from "@seja/engine/world/career";
 import type { Fixture, WorldCareer } from "@seja/engine/world/types";
+import CompetitionLogo from "./CompetitionLogo";
 import Crest from "./Crest";
 
 interface Props {
@@ -28,6 +30,7 @@ export default function CalendarView({ world, career, onOpenFixture }: Props) {
   const mine = (f: Fixture) => f.home === user || f.away === user;
   const name = (id: string) => world.clubs[id]?.name ?? id;
   const short = (id: string) => world.clubs[id]?.shortName ?? id;
+  const venue = (f: Fixture) => (f.home === user ? "Casa" : "Fora");
 
   const items: Item[] = useMemo(() => {
     const current = career.fixtures.map((f) => {
@@ -67,7 +70,8 @@ export default function CalendarView({ world, career, onOpenFixture }: Props) {
       <button key={`${f.year}-${f.id}`} className={`cal-row wide ${o} ${mine(f) ? "is-mine" : ""} ${f.date === career.date && !f.s ? "today" : ""}`} onClick={() => f.r && onOpenFixture(f)} disabled={!f.r}>
         <span className="muted small">{fmtDate(f.date)}</span>
         <span className="small">
-          <b>{f.compName}</b> · {f.phaseName}
+          <CompetitionLogo id={f.comp} name={f.compName} size="xs" />
+          <b>{f.compName}</b> · {f.phaseName}{mine(f) && ` · ${venue(f)}`}
         </span>
         <span className="cal-match">
           <span className="cal-team"><Crest id={f.home} size="xs" />{name(f.home)}</span>
@@ -100,6 +104,9 @@ export default function CalendarView({ world, career, onOpenFixture }: Props) {
     <div className="card">
       <div className="setup-head">
         <h3>Calendário</h3>
+        <span className={`tag ${isTransferWindowOpen(career.date) ? "green" : ""}`}>
+          Janela de transferências {isTransferWindowOpen(career.date) ? "aberta" : "fechada"}
+        </span>
         <div className="controls">
           <button className={`btn-secondary ${mode === "month" ? "active" : ""}`} onClick={() => setMode("month")}>📅 Mês</button>
           <button className={`btn-secondary ${mode === "list" ? "active" : ""}`} onClick={() => setMode("list")}>☰ Lista</button>
@@ -146,21 +153,27 @@ export default function CalendarView({ world, career, onOpenFixture }: Props) {
                   <span className="cal-num">{Number(d.slice(8))}</span>
                   {list.slice(0, 4).map((f) => (
                     <span key={f.id} className={`cal-chip ${outcome(f)} ${mine(f) ? "is-mine" : ""}`} title={`${f.compName}: ${name(f.home)} x ${name(f.away)}`}>
-                      {mine(f) ? (
-                        <>
-                          <Crest id={f.home === user ? f.away : f.home} size="xs" />
-                          <span>{short(f.home === user ? f.away : f.home)}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Crest id={f.home} size="xs" />
-                          <span>{short(f.home)}</span>
-                          <span className="muted">x</span>
-                          <Crest id={f.away} size="xs" />
-                          <span>{short(f.away)}</span>
-                        </>
-                      )}
-                      {f.s ? <span>{f.s.h}-{f.s.a}</span> : null}
+                      <span className="cal-chip-meta">
+                        <CompetitionLogo id={f.comp} name={f.compName} size="xs" />
+                        {f.compName}{mine(f) && ` · ${venue(f)}`}
+                      </span>
+                      <span className="cal-chip-match">
+                        {mine(f) ? (
+                          <>
+                           <Crest id={f.home === user ? f.away : f.home} size="xs" />
+                           <span>{short(f.home === user ? f.away : f.home)}</span>
+                          </>
+                        ) : (
+                          <>
+                           <Crest id={f.home} size="xs" />
+                           <span>{short(f.home)}</span>
+                           <span className="muted">x</span>
+                           <Crest id={f.away} size="xs" />
+                           <span>{short(f.away)}</span>
+                          </>
+                        )}
+                        {f.s ? <span>{f.s.h}-{f.s.a}</span> : null}
+                      </span>
                     </span>
                   ))}
                   {list.length > 4 && <span className="muted small">+{list.length - 4}</span>}

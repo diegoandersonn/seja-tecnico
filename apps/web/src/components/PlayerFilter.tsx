@@ -152,6 +152,7 @@ export function PlayerFilterBar({
   valueLabel = "Valor (mi)",
   extra,
   showPotential,
+  hidePosition = false,
 }: {
   f: PlayerFilterState;
   set: (f: PlayerFilterState) => void;
@@ -160,6 +161,8 @@ export function PlayerFilterBar({
   valueLabel?: string;
   extra?: React.ReactNode;
   showPotential?: boolean;
+  /** A tela pode manter este filtro visível em uma barra própria. */
+  hidePosition?: boolean;
 }) {
   const field = (k: keyof PlayerFilterState) => ({
     value: f[k],
@@ -168,19 +171,23 @@ export function PlayerFilterBar({
   const active = Object.entries(EMPTY_FILTER).some(([k, v]) => k !== "sort" && k !== "dir" && f[k as keyof PlayerFilterState] !== v);
   return (
     <div className="pf-bar">
-      <div className="pf-lines">
-        <button className={`chip ${f.position === "" ? "active" : ""}`} onClick={() => set({ ...f, position: "" })}>Todos</button>
-        {LINES.map(([k, v]) => (
-          <button key={k} className={`chip ${f.position === k ? "active" : ""}`} onClick={() => set({ ...f, position: f.position === k ? "" : k })}>{v}</button>
-        ))}
-      </div>
+      {!hidePosition && (
+        <div className="pf-lines">
+          <button className={`chip ${f.position === "" ? "active" : ""}`} onClick={() => set({ ...f, position: "" })}>Todos</button>
+          {LINES.map(([k, v]) => (
+            <button key={k} className={`chip ${f.position === k ? "active" : ""}`} onClick={() => set({ ...f, position: f.position === k ? "" : k })}>{v}</button>
+          ))}
+        </div>
+      )}
       <div className="pf-fields">
         <input placeholder="🔍 Nome" {...field("search")} className="pf-search" />
-        <select {...field("position")}>
-          <option value="">Posição</option>
-          {LINES.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          {POS_ORDER.map((p) => <option key={p} value={p}>{POSITION_LABEL[p]}</option>)}
-        </select>
+        {!hidePosition && (
+          <select {...field("position")}>
+            <option value="">Posição</option>
+            {LINES.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            {POS_ORDER.map((p) => <option key={p} value={p}>{POSITION_LABEL[p]}</option>)}
+          </select>
+        )}
         <input type="number" placeholder="Nº" min={1} max={99} {...field("number")} className="pf-num" />
         <span className="pf-range">
           Idade <input type="number" placeholder="mín" {...field("ageMin")} /> – <input type="number" placeholder="máx" {...field("ageMax")} />

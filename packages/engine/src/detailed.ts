@@ -9,6 +9,7 @@ import {
   createTeamState,
   eff,
   energyFactor,
+  fatiguePerMinute,
   onPitch,
   subOptions,
   type PlayerState,
@@ -130,7 +131,7 @@ export class DetailedMatch {
       this.minute = 45;
       this.log({ minute: 45, type: "halftime", text: `Intervalo: ${this.scoreText()}`, score: this.score() });
       this.rec("halftime", "home");
-      this.recover(8);
+      this.recover(4);
       this.startPeriod(2, "away");
     } else if (this.period === 2 && this.opts.knockout && tied && this.opts.extraTime === false) {
       this.penaltyShootout();
@@ -842,13 +843,9 @@ export class DetailedMatch {
   // ---------- físico, lesões, substituições, ajustes ----------
 
   private applyFatigue(t: TeamState) {
-    const tactical =
-      (1 + (t.tactics.tempo - 3) * 0.08 + (t.tactics.pressing - 3) * 0.1 + (styleOf(t) === "gegenpress" ? 0.1 : 0)) *
-      (this.opts.weather === "heat" ? 1.25 : this.opts.weather === "cold" ? 0.95 : 1) *
-      (this.opts.heavyPitch ? 1.1 : 1);
     for (const p of onPitch(t)) {
-      const base = 0.48 * (1.5 - p.player.attributes.stamina / 100) * tactical;
-      p.energy = Math.max(5, p.energy - base * (p.slot === "GK" ? 0.3 : 1) * (0.8 + this.rng() * 0.4));
+      const base = fatiguePerMinute(p, t.tactics, this.opts.weather, this.opts.heavyPitch);
+      p.energy = Math.max(5, p.energy - base * (0.8 + this.rng() * 0.4));
     }
   }
 

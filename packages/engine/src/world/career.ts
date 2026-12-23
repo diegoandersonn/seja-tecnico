@@ -1,8 +1,8 @@
 import { simulateMatch } from "../index";
-import { autoLineup, isValidLineup, overall } from "../ratings";
+import { autoLineup, isValidLineup, overall, POSITION_LABEL } from "../ratings";
 import { emptyStatus, matchOptionsFor, rotatedSetup, seasonRng, serveAndApply, stripPlays } from "../season";
 import { playerValue, youthPlayer } from "../career";
-import type { MatchOptions, MatchResult, MatchSetup, Player, TeamData } from "../types";
+import type { MatchOptions, MatchResult, MatchSetup, Player, Position, TeamData } from "../types";
 import { applyFixture, knockoutContext, newCompState, rescheduleAll, sortRows, startPhase } from "./competition";
 import { addDays, shiftYear } from "./dates";
 import { squadOf, type WorldData } from "./clubs";
@@ -110,18 +110,25 @@ export function withManager<T>(c: WorldCareer, clubId: string, fn: () => T): T {
   }
 }
 
-/** Avança a data aplicando aniversários e a evolução mensal dos jogadores. */
-function moveDate(c: WorldCareer, to: string) {
+/** Avança a data aplicando aniversários, a evolução mensal dos jogadores e o mercado dos times só de IA. */
+function moveDate(world: WorldData, c: WorldCareer, to: string) {
   const from = c.date;
   c.date = to;
   const { birthdays, changes } = passTime(c, from, to, seasonRng(c), c.userClubId);
   for (const b of birthdays) news(c, b);
   for (const ch of changes) news(c, `${ch.to > ch.from ? "📈" : "📉"} ${ch.name}: overall ${ch.from} → ${ch.to}`);
+  simulateAiMarket(world, c);
 }
 
 function news(c: WorldCareer, text: string) {
   c.news.unshift({ date: c.date, text });
   if (c.news.length > 200) c.news.length = 200;
+}
+
+function recordTransfer(c: WorldCareer, transfer: NonNullable<WorldCareer["transfers"]>[number]) {
+  c.transfers ??= [];
+  c.transfers.unshift(transfer);
+  if (c.transfers.length > 100) c.transfers.length = 100;
 }
 
 function statusOf(world: WorldData, c: WorldCareer, id: string) {
@@ -268,7 +275,7 @@ export function advance(world: WorldData, c: WorldCareer, opts: { untilDate?: st
       c.date = opts.untilDate;
       return {};
     }
-    if (day > c.date) moveDate(c, day);
+    if (day > c.date) moveDate(world, c, day);
     const today = pending.filter((f) => f.date === day);
     const user = today.find((f) => isUserFixture(c, f));
     for (const f of today) if (!isUserFixture(c, f)) autoPlay(world, c, f);
@@ -375,7 +382,44 @@ export function endSeason(world: WorldData, c: WorldCareer, templateSeason: Seas
   const table = league?.phases.map((p) => p.table).find((t) => t?.some((r) => r.id === c.userClubId));
   const pos = table ? sortRows(table).findIndex((r) => r.id === c.userClubId) + 1 : 0;
   const titles = c.comps.filter((x) => x.champion === c.userClubId).map((x) => x.def.name);
-  c.history.unshift({ year: c.year, titles, leaguePos: pos });
+  const userSquad = squadOf(world, c, c.userClubId);
+  const competitions = c.comps
+    .filter((comp) => comp.phases.some((phase) => phase.clubs.includes(c.userClubId)))
+    .map((comp) => {
+      const tablePhase = comp.phases.find((phase) => phase.table?.some((row) => row.id === c.userClubId));
+      const group = comp.phases.flatMap((phase) => phase.groups ?? []).find((entry) => entry.clubs.includes(c.userClubId));
+      const lastPhase = [...comp.phases.keys()].reverse().find((index) => comp.phases[index].clubs.includes(c.userClubId));
+      const campaign = comp.champion === c.userClubId
+        ? "Campeão"
+        : tablePhase?.table
+          ? `${sortRows(tablePhase.table).findIndex((row) => row.id === c.userClubId) + 1}º lugar`
+          : group
+            ? `Grupo ${group.name}: ${sortRows(group.table).findIndex((row) => row.id === c.userClubId) + 1}º lugar`
+            : lastPhase === undefined ? "—" : comp.def.phases[lastPhase].name;
+      return { id: comp.id, name: comp.def.short, campaign };
+    });
+  const squad = userSquad.players.map((player) => {
+    const stats = c.comps.reduce(
+      (total, comp) => {
+        const current = comp.stats[player.id] ?? [0, 0, 0, 0];
+        return [total[0] + current[0], total[1] + current[1], total[2] + current[2], total[3] + current[3]] as [number, number, number, number];
+      },
+      [0, 0, 0, 0] as [number, number, number, number],
+    );
+    return {
+      id: player.id,
+      name: player.name,
+      number: player.number,
+      position: player.position,
+      overall: overall(player),
+      age: player.age,
+      goals: stats[0],
+      assists: stats[1],
+      appearances: stats[2],
+      rating: stats[2] ? stats[3] / stats[2] : 0,
+    };
+  });
+  c.history.unshift({ year: c.year, titles, leaguePos: pos, competitions, squad });
   const prizeFactor = league?.def.id === "brasileirao-b" ? 0.4 : league?.def.id === "brasileirao-c" ? 0.2 : 1;
   const prize = pos ? Math.max(1, (40 - pos * 1.8) * prizeFactor) : 5 * prizeFactor;
   c.budget = Math.round((c.budget + prize) * 10) / 10;
@@ -410,7 +454,7 @@ export function endSeason(world: WorldData, c: WorldCareer, templateSeason: Seas
   const nextYear = c.year + 1;
   const def = deriveSeason(world, c, templateSeason, nextYear);
   c.year = nextYear;
-  moveDate(c, `${nextYear}-01-05`);
+  moveDate(world, c, `${nextYear}-01-05`);
   c.ovrBase = Object.fromEntries(squadOf(world, c, c.userClubId).players.map((p) => [p.id, overall(p)]));
   c.comps = def.competitions.map((d) => newCompState(d, nextYear));
   c.fixtures = [];
@@ -424,6 +468,57 @@ export interface Offer {
   player: Player;
   clubId: string;
   price: number;
+}
+
+/**
+ * Times só de IA também mexem no elenco durante a janela: um clube com pouca gente numa posição
+ * "compra" de outro clube com sobra ali. Sem orçamento controlado (como na venda aleatória do
+ * usuário) — só move o jogador e registra o negócio, pro preço aparecer no feed de transferências.
+ */
+function simulateAiMarket(world: WorldData, c: WorldCareer) {
+  if (!isTransferWindowOpen(c.date)) return;
+  const humans = new Set(c.humanClubIds ?? [c.userClubId]);
+  const ids = [...new Set([...Object.keys(world.squads), ...Object.keys(c.squads)])].filter(
+    (id) => !humans.has(id) && world.clubs[id]?.country === "BRA",
+  );
+  if (ids.length < 2) return;
+  const rng = seasonRng(c);
+  const positions = Object.keys(POSITION_LABEL) as Position[];
+  // Avanços de calendário pulam vários dias de uma vez; duas tentativas por avanço
+  // mantêm o mercado vivo sem lotar o feed.
+  const attempts = Math.max(2, Math.round(ids.length * 0.04));
+  for (let i = 0; i < attempts; i++) {
+    if (rng() > 0.55) continue; // nem todo dia tem negócio
+    const buyerId = ids[Math.floor(rng() * ids.length)];
+    const sellerId = ids[Math.floor(rng() * ids.length)];
+    if (sellerId === buyerId) continue;
+    const buyer = squadOf(world, c, buyerId);
+    if (buyer.players.length >= 30) continue;
+    const counts = new Map<Position, number>();
+    for (const p of buyer.players) counts.set(p.position, (counts.get(p.position) ?? 0) + 1);
+    const need = positions.map((pos) => ({ pos, n: counts.get(pos) ?? 0 })).sort((a, b) => a.n - b.n)[0].pos;
+    const seller = squadOf(world, c, sellerId);
+    const surplus = seller.players.filter((p) => p.position === need);
+    if (surplus.length <= 2 || seller.players.length <= 20) continue; // não desfalca quem vende
+    const player = surplus[Math.floor(rng() * surplus.length)];
+    const price = Math.round(playerValue(player) * (0.8 + rng() * 0.3) * 10) / 10;
+
+    const remaining = seller.players.filter((p) => p.id !== player.id);
+    const lineup = seller.lineup.includes(player.id)
+      ? rotatedSetup(
+          { team: { ...seller, players: remaining }, tactics: seller.tactics, lineup: seller.lineup.map((x) => (x === player.id ? "" : x)) },
+          emptyStatus(seller),
+        ).lineup
+      : seller.lineup;
+    c.squads[sellerId] = { ...seller, players: remaining, lineup };
+    const used = new Set(buyer.players.map((p) => p.number));
+    let number = player.number;
+    while (used.has(number)) number++;
+    c.squads[buyerId] = { ...buyer, players: [...buyer.players, { ...player, number }] };
+
+    recordTransfer(c, { date: c.date, playerId: player.id, playerName: player.name, position: player.position, from: sellerId, to: buyerId, price });
+    news(c, `${player.name} (${POSITION_LABEL[player.position]}) vai do ${world.clubs[sellerId]?.shortName} para o ${world.clubs[buyerId]?.shortName} por ${price} mi.`);
+  }
 }
 
 /** Janelas de transferência (simplificado, estilo Brasil): 1º jan–31 mar e 1º jul–31 ago. */
@@ -471,6 +566,7 @@ export function buy(world: WorldData, c: WorldCareer, offer: Offer): string | nu
   let number = offer.player.number;
   while (used.has(number)) number++;
   c.squads[c.userClubId] = { ...mine, players: [...mine.players, { ...offer.player, number }] };
+  recordTransfer(c, { date: c.date, playerId: offer.player.id, playerName: offer.player.name, position: offer.player.position, from: offer.clubId, to: c.userClubId, price: offer.price });
   news(c, `Contratado: ${offer.player.name} (${world.clubs[offer.clubId]?.name}) por ${offer.price} mi.`);
   return null;
 }
@@ -496,6 +592,7 @@ export function sell(world: WorldData, c: WorldCareer, playerId: string): string
   if (buyer) {
     const b = squadOf(world, c, buyer);
     c.squads[buyer] = { ...b, players: [...b.players, p] };
+    recordTransfer(c, { date: c.date, playerId: p.id, playerName: p.name, position: p.position, from: c.userClubId, to: buyer, price });
   }
   news(c, `${p.name} vendido ao ${world.clubs[buyer]?.name ?? "exterior"} por ${price} mi.`);
   return null;

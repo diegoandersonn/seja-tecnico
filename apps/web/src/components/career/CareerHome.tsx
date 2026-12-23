@@ -16,6 +16,7 @@ import CompetitionView from "./CompetitionView";
 import PreMatch from "./PreMatch";
 import TacticsBoard from "./TacticsBoard";
 import CalendarView from "./CalendarView";
+import CareerHistory from "./CareerHistory";
 import Crest from "./Crest";
 import { EMPTY_FILTER, PlayerFilterBar, SortTh, usePlayerFilter, type PlayerFilterState } from "../PlayerFilter";
 import PlayerDetail from "./PlayerDetail";
@@ -32,7 +33,7 @@ interface Props {
   creationMode?: "solo" | "multiplayer";
 }
 
-type Tab = "home" | "calendar" | "comps" | "tactics" | "squad" | "others" | "market" | "club";
+type Tab = "home" | "calendar" | "comps" | "tactics" | "squad" | "others" | "market" | "club" | "history";
 
 export default function CareerHome({ career, onCreate, onAction, onReady, onStartLive, creationMode }: Props) {
   if (!career) return <StartScreen onStart={onCreate} creationMode={creationMode} />;
@@ -218,6 +219,22 @@ function Dashboard({
   const userFixtures = career.fixtures.filter((f) => f.home === career.userClubId || f.away === career.userClubId).sort((a, b) => a.date.localeCompare(b.date));
   const played = userFixtures.filter((f) => f.s);
   const upcoming = userFixtures.filter((f) => !f.s);
+  const recordFor = (fixtures: typeof played) =>
+    fixtures.reduce(
+      (record, fixture) => {
+        const scored = fixture.home === career.userClubId ? fixture.s!.h : fixture.s!.a;
+        const conceded = fixture.home === career.userClubId ? fixture.s!.a : fixture.s!.h;
+        record.played += 1;
+        record.goalsFor += scored;
+        record.goalsAgainst += conceded;
+        if (scored > conceded) record.wins += 1;
+        else if (scored === conceded) record.draws += 1;
+        else record.losses += 1;
+        return record;
+      },
+      { played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0 },
+    );
+  const careerRecord = recordFor([...(career.archive ?? []), ...played]);
   const shortComp = (id: string) => career.comps.find((x) => x.id === id)?.def.short ?? id;
 
   // tabela da competição do jogo atual (o próximo; sem próximo, o último disputado)
@@ -356,6 +373,7 @@ function Dashboard({
             <div className="hero-stat"><span>Força do elenco</span><b>{avgStrength(squad).toFixed(1)}</b></div>
             {focusPosition && focus && <div className="hero-stat"><span>{focus.title}</span><b>{focusPosition}º lugar</b></div>}
             <div className="hero-stat"><span>Títulos</span><b>{career.trophies.length ? `🏆 ${career.trophies.length}` : "—"}</b></div>
+            <div className="hero-stat"><span>Mercado</span><b className={isTransferWindowOpen(career.date) ? "open" : "muted"}>{isTransferWindowOpen(career.date) ? "Aberto" : "Fechado"}</b></div>
           </div>
         </div>
       </div>
@@ -372,6 +390,7 @@ function Dashboard({
             ["others", "🔎 Outros elencos"],
             ["market", "💰 Mercado"],
             ["club", "🏟️ Clube"],
+            ["history", "📚 Histórico"],
           ] as const
         ).map(([k, v]) => (
           <button key={k} className={tab === k ? "active" : ""} onClick={() => setTab(k)}>{v}</button>
@@ -559,6 +578,8 @@ function Dashboard({
                 </div>
               </div>
 
+              <TransferFeed career={career} singleColumn />
+
               <div className="card">
                 <h3>Notícias</h3>
                 <ul className="news">
@@ -619,21 +640,18 @@ function Dashboard({
             <p className="muted">
               {me.stadium ? `Estádio: ${me.stadium} · ` : ""}técnico: você (antes: {me.coach ?? "—"})
             </p>
+            <div className="career-summary" aria-label="Resumo da carreira">
+              <div><span>Jogos</span><b>{careerRecord.played}</b></div>
+              <div><span>Campanha</span><b>{careerRecord.wins}V · {careerRecord.draws}E · {careerRecord.losses}D</b></div>
+              <div><span>Gols</span><b>{careerRecord.goalsFor}–{careerRecord.goalsAgainst}</b></div>
+              <div><span>Aproveitamento</span><b>{careerRecord.played ? `${Math.round(((careerRecord.wins * 3 + careerRecord.draws) / (careerRecord.played * 3)) * 100)}%` : "—"}</b></div>
+            </div>
             <h4>Títulos na carreira</h4>
             {career.trophies.length ? (
               <ul className="news">{career.trophies.map((t, i) => <li key={i}>🏆 {t.comp} {t.year}</li>)}</ul>
             ) : (
               <p className="muted">Nenhum ainda.</p>
             )}
-            <h4>Temporadas</h4>
-            <table className="data">
-              <thead><tr><th>Ano</th><th>Brasileirão</th><th>Títulos</th></tr></thead>
-              <tbody>
-                {career.history.map((h) => (
-                  <tr key={h.year}><td>{h.year}</td><td>{h.leaguePos ? `${h.leaguePos}º` : "—"}</td><td>{h.titles.join(", ") || "—"}</td></tr>
-                ))}
-              </tbody>
-            </table>
           </div>
           <div className="card">
             <h3>Adversários e técnicos</h3>
@@ -653,6 +671,8 @@ function Dashboard({
           </div>
         </div>
       )}
+
+      {tab === "history" && <CareerHistory career={career} />}
     </div>
   );
 }
@@ -686,9 +706,21 @@ function SquadTable({
 }) {
   const cond = useCallback((p: Player) => Math.round(status?.condition[p.id] ?? 100), [status]);
   const getters = useMemo(() => ({ condition: cond }), [cond]);
-  const { filter, setFilter, list, sortBy } = usePlayerFilter(squad.players, identity, getters);
+  const { filter, setFilter, list, sortBy } = usePlayerFilter(squad.players, identity, getters, { sort: "position", dir: "asc" });
+  const [view, setView] = useState<"squad" | "season">("squad");
   const [detailId, setDetailId] = useState<string | null>(null);
   const detail = detailId ? squad.players.find((p) => p.id === detailId) : undefined;
+  const seasonStats = useCallback(
+    (playerId: string): [number, number, number, number] =>
+      career?.comps.reduce(
+        (total, comp) => {
+          const stats = comp.stats[playerId];
+          return stats ? [total[0] + stats[0], total[1] + stats[1], total[2] + stats[2], total[3] + stats[3]] : total;
+        },
+        [0, 0, 0, 0] as [number, number, number, number],
+      ) ?? [0, 0, 0, 0],
+    [career],
+  );
   const situation = (p: Player) =>
     status?.injured[p.id]
       ? `🚑 lesionado (${status.injured[p.id]} jogo(s))`
@@ -701,70 +733,75 @@ function SquadTable({
     <div className="card">
       <h3>{title}</h3>
       {onNumber && <p className="muted small">Clique no número para trocar. Se outro jogador já usa o número, os dois trocam entre si.</p>}
-      <PlayerFilterBar f={filter} set={setFilter} total={squad.players.length} shown={list.length} />
+      <div className="controls squad-table-toolbar">
+        <label>
+          Posição
+          <select value={filter.position} onChange={(e) => setFilter({ ...filter, position: e.target.value })}>
+            <option value="">Todas</option>
+            <option value="GK">Goleiros</option>
+            <option value="DEF">Defensores</option>
+            <option value="MID">Meio-campistas</option>
+            <option value="ATT">Atacantes</option>
+            {Object.entries(POSITION_LABEL).map(([position, label]) => <option key={position} value={position}>{label}</option>)}
+          </select>
+        </label>
+        <div className="segmented squad-view-switch" role="tablist" aria-label="Informações exibidas">
+          <button className={view === "squad" ? "active" : ""} onClick={() => setView("squad")} role="tab" aria-selected={view === "squad"}>Elenco</button>
+          <button className={view === "season" ? "active" : ""} onClick={() => setView("season")} role="tab" aria-selected={view === "season"}>Temporada</button>
+        </div>
+      </div>
+      <PlayerFilterBar f={filter} set={setFilter} total={squad.players.length} shown={list.length} hidePosition />
       <div className="table-wrap">
-        <table className="data squad-table">
+        <table className={`data squad-table ${view === "season" ? "squad-table-season" : ""}`}>
           <thead>
             <tr>
               <SortTh label="Nº" k="number" f={filter} sortBy={sortBy} />
               <SortTh label="Jogador" k="name" f={filter} sortBy={sortBy} />
               <SortTh label="Pos" k="position" f={filter} sortBy={sortBy} />
-              <SortTh label="Idade" k="age" f={filter} sortBy={sortBy} />
-              <SortTh label="OVR" k="overall" f={filter} sortBy={sortBy} />
-              <SortTh label="POT" k="potential" f={filter} sortBy={sortBy} title="Potencial: até onde o jogador pode chegar" />
-              <th title="Variação do overall nesta temporada">Temp.</th>
-              <th title="Forma recente (média das últimas atuações)">Forma</th>
-              <SortTh label="Condição" k="condition" f={filter} sortBy={sortBy} />
-              <SortTh label="Valor" k="value" f={filter} sortBy={sortBy} />
+              {view === "squad" ? (
+                <>
+                  <SortTh label="Idade" k="age" f={filter} sortBy={sortBy} />
+                  <SortTh label="OVR" k="overall" f={filter} sortBy={sortBy} />
+                  <SortTh label="POT" k="potential" f={filter} sortBy={sortBy} title="Potencial: até onde o jogador pode chegar" />
+                  <SortTh label="Condição" k="condition" f={filter} sortBy={sortBy} />
+                  <SortTh label="Valor" k="value" f={filter} sortBy={sortBy} />
+                </>
+              ) : (
+                <>
+                  <th title="Jogos disputados nesta temporada">J</th>
+                  <th>G</th>
+                  <th>A</th>
+                  <th title="Média das notas nesta temporada">Nota</th>
+                  <th title="Variação do overall nesta temporada">Temp.</th>
+                  <th title="Forma recente (média das últimas atuações)">Forma</th>
+                </>
+              )}
               <th>Situação</th>
               <th />
             </tr>
           </thead>
           <tbody>
             {list.map((p) => (
-              <tr key={p.id} className={out.has(p.id) ? "unavailable" : squad.lineup.includes(p.id) ? "starter" : ""}>
-                <td>
-                  {onNumber ? (
-                    <input
-                      key={p.number}
-                      className="editor-num"
-                      type="number"
-                      min={1}
-                      max={99}
-                      defaultValue={p.number}
-                      aria-label={`Número de ${p.name}`}
-                      onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
-                      onBlur={(e) => {
-                        const n = Number(e.currentTarget.value);
-                        if (Number.isInteger(n) && n >= 1 && n <= 99 && n !== p.number) onNumber(p, n);
-                        else e.currentTarget.value = String(p.number);
-                      }}
-                    />
-                  ) : (
-                    p.number
-                  )}
-                </td>
-                <td>
-                  {career && clubId ? <button className="player-link" onClick={() => setDetailId(p.id)}>{p.name}</button> : p.name}
-                  {cardsOf(status, p.id).yellows.filter((y) => isActiveComp(y.comp)).map((y) => (
-                    <span key={y.comp} className="muted small" title={compShort(y.comp)}> 🟨{y.n}</span>
-                  ))}
-                </td>
-                <td>{POSITION_LABEL[p.position]}</td>
-                <td title={p.birthDate ? `Nascido em ${p.birthDate.split("-").reverse().join("/")}` : undefined}>{p.age}</td>
-                <td><span className={ovrClass(overall(p))}>{overall(p)}</span></td>
-                <td className="muted">{p.potential && p.potential > overall(p) ? p.potential : "—"}</td>
-                <td>{deltaCell(overall(p) - (base[p.id] ?? overall(p)))}</td>
-                <td>{formCell(form[p.id])}</td>
-                <td>
-                  <div className="energy wide" title={`${cond(p)}%`}>
-                    <div style={{ width: `${cond(p)}%`, background: cond(p) > 80 ? "#4ade80" : cond(p) > 65 ? "#facc15" : "#f87171" }} />
-                  </div>
-                </td>
-                <td>{playerValue(p).toFixed(1)} mi</td>
-                <td className="small">{situation(p)}</td>
-                <td>{onSell && <button className="btn-link" onClick={() => onSell(p)}>vender</button>}</td>
-              </tr>
+              <SquadRow
+                key={p.id}
+                player={p}
+                view={view}
+                season={seasonStats(p.id)}
+                out={out}
+                starter={squad.lineup.includes(p.id)}
+                onNumber={onNumber}
+                onSell={onSell}
+                career={career}
+                clubId={clubId}
+                status={status}
+                compShort={compShort}
+                isActiveComp={isActiveComp}
+                situation={situation(p)}
+                condition={cond(p)}
+                form={form[p.id]}
+                base={base[p.id] ?? overall(p)}
+                onDetail={() => setDetailId(p.id)}
+              />
             ))}
           </tbody>
         </table>
@@ -780,6 +817,102 @@ function SquadTable({
         />
       )}
     </div>
+  );
+}
+
+function SquadRow({
+  player: p,
+  view,
+  season,
+  out,
+  starter,
+  onNumber,
+  onSell,
+  career,
+  clubId,
+  status,
+  compShort,
+  isActiveComp,
+  situation,
+  condition,
+  form,
+  base,
+  onDetail,
+}: {
+  player: Player;
+  view: "squad" | "season";
+  season: [number, number, number, number];
+  out: Set<string>;
+  starter: boolean;
+  onNumber?: (p: Player, n: number) => void;
+  onSell?: (p: Player) => void;
+  career?: WorldCareer;
+  clubId?: string;
+  status?: SquadStatus;
+  compShort: (id: string) => string;
+  isActiveComp: (id: string) => boolean;
+  situation: string;
+  condition: number;
+  form?: number;
+  base: number;
+  onDetail: () => void;
+}) {
+  const [goals, assists, games, ratingTotal] = season;
+  return (
+    <tr className={out.has(p.id) ? "unavailable" : starter ? "starter" : ""}>
+      <td>
+        {onNumber ? (
+          <input
+            key={p.number}
+            className="editor-num"
+            type="number"
+            min={1}
+            max={99}
+            defaultValue={p.number}
+            aria-label={`Número de ${p.name}`}
+            onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+            onBlur={(e) => {
+              const n = Number(e.currentTarget.value);
+              if (Number.isInteger(n) && n >= 1 && n <= 99 && n !== p.number) onNumber(p, n);
+              else e.currentTarget.value = String(p.number);
+            }}
+          />
+        ) : (
+          p.number
+        )}
+      </td>
+      <td>
+        {career && clubId ? <button className="player-link" onClick={onDetail}>{p.name}</button> : p.name}
+        {cardsOf(status, p.id).yellows.filter((y) => isActiveComp(y.comp)).map((y) => (
+          <span key={y.comp} className="muted small" title={compShort(y.comp)}> 🟨{y.n}</span>
+        ))}
+      </td>
+      <td>{POSITION_LABEL[p.position]}</td>
+      {view === "squad" ? (
+        <>
+          <td title={p.birthDate ? `Nascido em ${p.birthDate.split("-").reverse().join("/")}` : undefined}>{p.age}</td>
+          <td><span className={ovrClass(overall(p))}>{overall(p)}</span></td>
+          <td className="muted">{p.potential && p.potential > overall(p) ? p.potential : "—"}</td>
+          <td>
+            <div className="energy wide" title={`${condition}%`}>
+              <div style={{ width: `${condition}%`, background: condition > 80 ? "#4ade80" : condition > 65 ? "#facc15" : "#f87171" }} />
+            </div>
+          </td>
+          <td>{playerValue(p).toFixed(1)} mi</td>
+        </>
+      ) : (
+        <>
+          <td>{games}</td>
+          <td>{goals}</td>
+          <td>{assists}</td>
+          <td>{games ? (ratingTotal / games).toFixed(2) : "—"}</td>
+          <td>{deltaCell(overall(p) - base)}</td>
+          <td>{formCell(form)}</td>
+        </>
+      )}
+      <td className="small">{situation}</td>
+      <td>{onSell && <button className="btn-link" onClick={() => onSell(p)}>vender</button>}</td>
+    </tr>
   );
 }
 
@@ -855,6 +988,41 @@ const PRESETS: { id: string; label: string; apply: Partial<PlayerFilterState> }[
   { id: "vets", label: "🧓 Veteranos baratos", apply: { ageMin: "31", ovrMin: "72", sort: "price", dir: "asc" } },
 ];
 
+function TransferFeed({ career, compact = false, singleColumn = false }: { career: WorldCareer; compact?: boolean; singleColumn?: boolean }) {
+  const transfers = career.transfers ?? [];
+  const recent = transfers.slice(0, compact ? 4 : 5);
+  const expensive = [...transfers].sort((a, b) => b.price - a.price).slice(0, compact ? 4 : 5);
+  const line = (t: (typeof transfers)[number]) => (
+    <div key={`${t.date}-${t.playerId}-${t.to}`} className="transfer-row">
+      <Crest id={t.from} size="xs" />
+      <span className="transfer-player"><b>{t.playerName}</b><small>{POSITION_LABEL[t.position]}</small></span>
+      <span className="muted">→</span>
+      <Crest id={t.to} size="xs" />
+      <span className="transfer-club">{WORLD.clubs[t.to]?.shortName ?? t.to}</span>
+      <span className="transfer-price">{t.price.toFixed(1)} mi</span>
+    </div>
+  );
+  return (
+    <div className={compact ? "" : "card"}>
+      {!compact && <h3>Transferências</h3>}
+      {!transfers.length ? (
+        <p className="muted">Nenhuma transferência registrada nesta temporada ainda.</p>
+      ) : (
+        <div className={`transfer-feed${singleColumn ? " transfer-feed-single-column" : ""}`}>
+          <div>
+            <h4>Mais recentes</h4>
+            {recent.map(line)}
+          </div>
+          <div>
+            <h4>Mais caras</h4>
+            {expensive.map(line)}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Market({ career, onBuy }: { career: WorldCareer; onBuy: (offer: Offer) => void }) {
   const [onlyAffordable, setOnlyAffordable] = useState(true);
   const [scope, setScope] = useState<Scope>("all");
@@ -898,7 +1066,7 @@ function Market({ career, onBuy }: { career: WorldCareer; onBuy: (offer: Offer) 
 
   return (
     <div className="card">
-      <div className="card-title">
+      <div className="card-title nowrap">
         <h3>Mercado de transferências</h3>
         <span className={`tag ${windowOpen ? "green" : ""}`}>Janela de transferências {windowOpen ? "aberta" : "fechada"}</span>
         <span className="tag gold">Orçamento: {career.budget.toFixed(1)} mi</span>
@@ -907,6 +1075,9 @@ function Market({ career, onBuy }: { career: WorldCareer; onBuy: (offer: Offer) 
         {PRESETS.map((p) => (
           <button key={p.id} className={`chip ${preset === p.id ? "active" : ""}`} onClick={() => applyPreset(p.id)}>{p.label}</button>
         ))}
+      </div>
+      <div className="market-transfers">
+        <TransferFeed career={career} compact />
       </div>
       <PlayerFilterBar
         f={filter}

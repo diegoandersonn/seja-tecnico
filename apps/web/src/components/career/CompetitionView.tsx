@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { WorldData } from "@seja/engine/world/clubs";
 import { squadOf } from "@seja/engine/world/clubs";
 import { sortRows } from "@seja/engine/world/competition";
+import CompetitionLogo from "./CompetitionLogo";
 import Crest from "./Crest";
 import { fmtDate } from "@seja/engine/world/dates";
 import type { CompState, Fixture, Row, WorldCareer } from "@seja/engine/world/types";
@@ -55,7 +56,7 @@ export default function CompetitionView({ world, career, comp, onOpenFixture }: 
   return (
     <div className="card">
       <div className="setup-head">
-        <h3>{comp.def.name} {comp.year}</h3>
+        <h3 className="competition-title"><CompetitionLogo id={comp.id} name={comp.def.name} size="lg" />{comp.def.name} {comp.year}</h3>
         {comp.champion && <span>🏆 <b>{name(comp.champion)}</b></span>}
       </div>
       <div className="chips">
