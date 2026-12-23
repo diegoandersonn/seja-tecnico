@@ -73,7 +73,9 @@ type Tab = "career" | "match" | "teams" | "lab";
 export default function App() {
   const pathname = typeof window === "undefined" ? "/" : window.location.pathname;
   const inviteRoute = pathname.match(/^\/convites\/([^/]+)$/)?.[1];
-  const careerRoute = pathname.match(/^\/carreiras\/([^/]+)(?:\/(lobby))?$/);
+  // "nova" é a tela de criação (escolha de ano/clube), não um id de carreira
+  const routeNewCareer = pathname === "/carreiras/nova";
+  const careerRoute = routeNewCareer ? null : pathname.match(/^\/carreiras\/([^/]+)(?:\/(lobby))?$/);
   const routeCareerId = careerRoute?.[1];
   const routeLobby = careerRoute?.[2] === "lobby";
   const [tab, setTab] = usePersisted<Tab>("tab3", () => "career");
@@ -85,8 +87,8 @@ export default function App() {
   const [setups, setSetups] = usePersisted<MatchSetup[]>("setups", initialSetups);
   const [career, setCareer] = useState<ServerCareer | null>(null);
   const [careers, setCareers] = useState<CareerListItem[]>([]);
-  const [showCareerPicker, setShowCareerPicker] = useState(true);
-  const [creationMode, setCreationMode] = useState<"solo" | "multiplayer" | null>(null);
+  const [showCareerPicker, setShowCareerPicker] = useState(!routeNewCareer);
+  const [creationMode, setCreationMode] = useState<"solo" | "multiplayer" | null>(routeNewCareer ? "solo" : null);
   const [careerError, setCareerError] = useState("");
   /** Partida para a qual este técnico marcou "pronto" (multiplayer). */
   const [readyFixtureId, setReadyFixtureId] = useState<string | null>(null);
@@ -143,9 +145,9 @@ export default function App() {
       .list()
       .then(async ({ careers }) => {
         setCareers(careers);
-        // A lista de carreiras é uma rota explícita: não redirecionar de volta.
-        if (pathname === "/carreiras") {
-          setShowCareerPicker(true);
+        // A lista de carreiras e a tela de nova carreira são rotas explícitas: não redirecionar de volta.
+        if (pathname === "/carreiras" || routeNewCareer) {
+          setShowCareerPicker(pathname === "/carreiras");
           return;
         }
         const visible = careers.filter((item) => item.visible);
@@ -302,9 +304,8 @@ export default function App() {
                     void createCareer(2026, "", mode);
                     return;
                   }
-                  setCreationMode(mode);
-                  setCareer(null);
-                  setShowCareerPicker(false);
+                  // rota própria: um alt-tab ou reload durante a escolha do clube não volta para a lista
+                  window.location.assign("/carreiras/nova");
                 }}
               />
             ) : career?.state.multiplayer && (!career.state.multiplayer.started || routeLobby) ? (
