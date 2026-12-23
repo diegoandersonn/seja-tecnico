@@ -1,6 +1,13 @@
 # Dados brutos de clubes e competições (pesquisa)
 
-Arquivos escritos à mão/pesquisa. O script `scripts/build-world.ts` converte tudo para `src/data/world/`.
+O script `scripts/build-world.ts` gera `dist/world.json` a partir da pesquisa e dos snapshots em `raw/ea/`.
+
+## EA SPORTS FC 27
+
+- `ea/fc27.json`: elencos, overall, potencial e números de camisa do [FC Career Manager](https://fccareermanager.app/fc27/teams), atualização de **15/12/2026**. Cada elenco registra o link da página de origem.
+- Para os atributos detalhados, o snapshot usa a [exportação das notas públicas da EA de 12/09/2026](https://www.kaggle.com/datasets/mikedpad/ea-sports-fc27-player-ratings), cruzada por ID do atleta. Quem entrou depois dessa exportação usa os atributos da própria atualização de dezembro.
+- Os clubes brasileiros mantêm os elencos pesquisados. As equipes brasileiras genéricas das competições da CONMEBOL têm jogadores fictícios; [Bahia](https://fccareermanager.app/fc27/teams/1598/bahia) e [Botafogo](https://fccareermanager.app/fc27/teams/517/botafogo) têm atletas reais no snapshot. A seção `ratings` complementa a pesquisa com notas do FC 27 para os atletas identificados por nome e nascimento (ou idade).
+- Os arquivos do FC 26 são usados como referência histórica quando falta cobertura no FC 27. Clubes sem dados de elenco continuam usando a geração do simulador.
 
 ## Clube: `data-src/clubs/<id>.json`
 
@@ -23,10 +30,10 @@ Arquivos escritos à mão/pesquisa. O script `scripts/build-world.ts` converte t
   "sources": ["https://..."],      // de onde veio elenco/ratings/técnico
   "players": [
     // position: GK, CB, LB, RB, CDM, CM, CAM, LM, RM, LW, RW, ST
-    // overall: rating EA SPORTS FC 26 (sofifa/futbin/fifaindex). Atributos = as 6 notas de face do FC (PAC, SHO, PAS, DRI, DEF, PHY).
+    // overall: rating do EA SPORTS FC quando disponível. Atributos = as 6 notas de face do FC (PAC, SHO, PAS, DRI, DEF, PHY).
     // Goleiros: coloque os atributos de face de linha como 0; o overall vira a nota de goleiro.
     // stamina: atributo "Stamina" do FC se achar; senão estime (60–90).
-    // estimated: true quando o jogador não está no FC 26 e a nota foi estimada (pela média do elenco, idade e valor de mercado).
+    // estimated: true quando a nota foi estimada (pela média do elenco, idade e valor de mercado).
     { "name": "Agustín Rossi", "number": 1, "position": "GK", "age": 30, "overall": 80, "pace": 0, "shooting": 0, "passing": 0, "dribbling": 0, "defending": 0, "physical": 0, "stamina": 70 }
   ],
   // 11 nomes, EXATAMENTE como em players, na ordem dos slots da formação:

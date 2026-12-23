@@ -3,6 +3,7 @@ import { WORLD, leagueClubs, serieAClubs } from "@seja/data";
 import { advance, createWorldCareer, endSeason, simulateUserFixture } from "@seja/engine/world/career";
 import { squadOf } from "@seja/engine/world/clubs";
 import { overallAt, simulateMatch } from "@seja/engine";
+import fc27 from "../raw/ea/fc27.json";
 
 function playSeason(c: ReturnType<typeof createWorldCareer>) {
   for (let i = 0; i < 3000; i++) {
@@ -58,9 +59,40 @@ describe("mundo real", () => {
     }
   });
 
-  it("usa os overalls oficiais do FC 26 quando existem", () => {
+  it("mantém a referência do FC 26 para jogadores sem nota no FC 27", () => {
     const fla = WORLD.squads.flamengo.players.find((p) => p.name.includes("Arrascaeta"))!;
     expect(overallAt(fla)).toBe(83);
+  });
+
+  it("aplica as notas do FC 27 aos elencos brasileiros pesquisados", () => {
+    const jeanLucas = WORLD.squads.bahia.players.find((p) => p.name === "Jean Lucas")!;
+    expect(overallAt(jeanLucas)).toBe(76);
+  });
+
+  it("inicia novas carreiras com as transferências e notas do FC 27", () => {
+    const career = createWorldCareer(WORLD, 2027, "laliga-fc-barcelona", 1);
+    const rodri = career.squads["laliga-fc-barcelona"].players.find((p) => p.id.endsWith("-ea231866"))!;
+    expect(overallAt(rodri)).toBe(90);
+    expect(rodri.potential).toBe(91);
+    expect(career.squads["premier-league-manchester-city"].players.some((p) => p.id.endsWith("-ea231866"))).toBe(false);
+  });
+
+  it("mantém os jogadores, overalls e potenciais de cada elenco do snapshot FC 27", () => {
+    for (const [clubId, source] of Object.entries(fc27.squads)) {
+      const team = WORLD.squads[clubId];
+      const imported = new Map(team.players
+        .filter((player) => player.id.startsWith(`${clubId}-ea`))
+        .map((player) => [player.id, player]));
+      expect(imported.size, clubId).toBe(source.players.length);
+      for (const sourcePlayer of source.players) {
+        const id = `${clubId}-ea${sourcePlayer.id}`;
+        const player = imported.get(id);
+        expect(player, id).toBeDefined();
+        expect(player!.name, id).toBe(sourcePlayer.name);
+        expect(overallAt(player!), id).toBe(sourcePlayer.ovr);
+        expect(player!.potential, id).toBe(sourcePlayer.potential);
+      }
+    }
   });
 
   it("a idade avança no aniversário e os overalls mudam ao longo da temporada", () => {

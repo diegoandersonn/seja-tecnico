@@ -1,4 +1,4 @@
-// Monta dist/world.json a partir de raw/ (pesquisa) e da base oficial de ratings da EA (raw/ea/fc26.json).
+// Monta dist/world.json a partir dos elencos pesquisados e das bases do EA SPORTS FC em raw/.
 // Uso: npm run build-world
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { FORMATIONS, autoLineup, overallAt } from "@seja/engine/ratings";
@@ -57,16 +57,16 @@ function durabilityOf(id: string, ovr: number, age: number) {
 }
 
 /** Completa nascimento, potencial e durabilidade de um jogador já com overall definido. */
-function finishPlayer(p: Player, value?: number | null, birth?: string) {
+function finishPlayer(p: Player, value?: number | null, birth?: string, potential?: number) {
   const ovr = overallAt(p);
   const age = p.age ?? 26;
   p.birthDate = birth ?? fallbackBirth(p.id, age);
-  p.potential = potentialOf(p.id, ovr, age, value);
+  p.potential = potential ?? potentialOf(p.id, ovr, age, value);
   p.durability = durabilityOf(p.id, ovr, age);
 }
 
 /** Escala os atributos que compõem o overall da posição até bater o alvo. */
-function fitOverall(p: Player, target: number) {
+function fitOverall(p: Player, target: number, exact = false) {
   const keys = (Object.keys(p.attributes) as (keyof Attributes)[]).filter(
     (k) => !["stamina", "weakFoot", "leadership", "aggression"].includes(k) && (p.position === "GK" ? k === "goalkeeping" || k === "passing" || k === "physical" : k !== "goalkeeping"),
   );
@@ -75,7 +75,21 @@ function fitOverall(p: Player, target: number) {
     if (cur === target) return;
     const k = target / Math.max(1, cur);
     for (const key of keys) p.attributes[key] = clampAttr((p.attributes[key] ?? 50) * k);
-    if (Math.abs(overallAt(p) - target) <= 0) return;
+  }
+  if (!exact) return;
+  // O arredondamento dos atributos pode deixar a escala proporcional parada a um ponto do alvo.
+  const step = Math.sign(target - overallAt(p));
+  while (overallAt(p) !== target) {
+    let adjusted = false;
+    for (const key of keys) {
+      const current = p.attributes[key] ?? 50;
+      const next = clampAttr(current + step);
+      if (next === current) continue;
+      p.attributes[key] = next;
+      adjusted = true;
+      if (overallAt(p) === target) return;
+    }
+    if (!adjusted) throw new Error(`Overall ${target} inalcançável para ${p.name}`);
   }
 }
 
@@ -95,6 +109,21 @@ interface EaPlayer {
   wf: number;
   stats: Record<string, number>;
 }
+
+interface Fc27Player extends Pick<EaPlayer, "id" | "birth" | "ovr" | "pos" | "wf" | "stats"> {
+  name: string;
+  age: number;
+  number?: number;
+  potential?: number;
+}
+
+interface Fc27Snapshot {
+  squads: Partial<Record<string, { source: string; players: Fc27Player[] }>>;
+  ratings: Record<string, Partial<Record<string, Fc27Player>>>;
+}
+
+const fc27: Fc27Snapshot = JSON.parse(readFileSync("raw/ea/fc27.json", "utf8"));
+const fc27SquadIds = new Set(Object.values(fc27.squads).flatMap((squad) => squad?.players.map((p) => p.id) ?? []));
 
 const WOMEN = new Set(["NWSL", "Barclays WSL", "Liga F Moeve", "Arkema PL", "GPFBL", "Calcio A Femminile", "Google Pixel Frauen-Bundesliga"]);
 const ea: EaPlayer[] = (JSON.parse(readFileSync("raw/ea/fc26.json", "utf8")) as EaPlayer[]).filter((p) => !WOMEN.has(p.league ?? ""));
@@ -153,7 +182,7 @@ function officialOverall(clubId: string, p: { name: string; fullName?: string })
 
 const EA_POS: Record<string, Position> = { GK: "GK", CB: "CB", LB: "LB", RB: "RB", LWB: "LB", RWB: "RB", CDM: "CDM", CM: "CM", CAM: "CAM", LM: "LM", RM: "RM", LW: "LW", RW: "RW", ST: "ST", CF: "ST" };
 
-function attrsFromEa(e: EaPlayer, pos: Position): Attributes {
+function attrsFromEa(e: Pick<EaPlayer, "stats" | "wf">, pos: Position): Attributes {
   const s = e.stats;
   const gk = pos === "GK";
   const avg = (...k: string[]) => Math.round(k.reduce((a, x) => a + (s[x] ?? 50), 0) / k.length);
@@ -268,7 +297,7 @@ function sanitizeTactics(t: Tactics): Tactics {
 
 const clubs: Record<string, ClubMeta> = {};
 const squads: Record<string, TeamData> = {};
-const report = { eaMatched: 0, official: 0, estimated: 0, floored: 0, fixed: 0, calibration: [] as [number, number, number][] };
+const report = { fc27Matched: 0, eaMatched: 0, official: 0, estimated: 0, floored: 0, fixed: 0, calibration: [] as [number, number, number][] };
 
 function baseAttrs(p: RawPlayer, target: number): Attributes {
   const gk = p.position === "GK";
@@ -313,12 +342,17 @@ for (const c of rawClubs) {
   for (const p of c.players) {
     const id = `${c.id}-${p.number}`;
     nameToId.set(p.name, id);
-    const e = findEa(p.name, p.age, p.fullName);
+    const current = fc27.ratings[c.id]?.[p.name];
+    const e = current ?? findEa(p.name, p.age, p.fullName);
     const off = officialOverall(c.id, p) ?? manualOverall(c.id, p.name);
     let player: Player;
     if (p.attributesFixed) {
       report.fixed++;
       player = { id, name: p.name, number: p.number, position: p.position, age: p.age, attributes: baseAttrs(p, p.overall) };
+    } else if (current) {
+      report.fc27Matched++;
+      player = { id, name: p.name, number: p.number, position: p.position, age: p.age, attributes: attrsFromEa(current, p.position) };
+      fitOverall(player, current.ovr, true);
     } else if (off) {
       report.official++;
       player = e
@@ -338,7 +372,7 @@ for (const c of rawClubs) {
       player = { id, name: p.name, number: p.number, position: p.position, age: p.age, attributes: baseAttrs(p, target) };
       fitOverall(player, target);
     }
-    finishPlayer(player, p.marketValue, p.birthDate ?? (e ? eaBirthIso(e.birth) : undefined));
+    finishPlayer(player, p.marketValue, p.birthDate ?? (e ? eaBirthIso(e.birth) : undefined), p.attributesFixed ? undefined : current?.potential);
     players.push(player);
   }
   const formation = FORMATIONS[c.formation] ? c.formation : "4-3-3";
@@ -502,35 +536,46 @@ function pickFormation(team: TeamData) {
   return best;
 }
 
-function eaSquad(meta: ClubMeta, teamLabel: string): TeamData {
-  const roster = (eaTeams.get(teamLabel) ?? []).sort((a, b) => b.ovr - a.ovr).slice(0, 26);
+function eaSquad(meta: ClubMeta, roster: readonly (EaPlayer | Fc27Player)[]): TeamData {
+  const sorted = [...roster].sort((a, b) => b.ovr - a.ovr);
+  // Reserve as camisas publicadas antes de preencher números vazios ou repetidos.
+  const reserved = new Set(sorted.flatMap((p) => "name" in p && p.number ? [p.number] : []));
   const used = new Set<number>();
-  const players: Player[] = roster.map((e, i) => {
+  const players: Player[] = sorted.map((e) => {
     const position = EA_POS[e.pos] ?? "CM";
-    let number = (i % 30) + 1;
-    while (used.has(number)) number++;
+    const current = "name" in e ? e : undefined;
+    let number = current?.number ?? 0;
+    if (!number || used.has(number)) {
+      number = 1;
+      while (used.has(number) || reserved.has(number)) number++;
+    }
     used.add(number);
-    const name = e.common ?? `${e.first ?? ""} ${e.last ?? ""}`.trim();
+    const name = "name" in e ? e.name : e.common ?? `${e.first ?? ""} ${e.last ?? ""}`.trim();
     const birth = eaBirthIso(e.birth);
-    const p: Player = { id: `${meta.id}-ea${e.id}`, name, number, position, age: birth ? Number(REF_DATE.slice(0, 4)) - Number(birth.slice(0, 4)) - (birth.slice(5) > REF_DATE.slice(5) ? 1 : 0) : 2026 - eaBirthYear(e), attributes: attrsFromEa(e, position) };
-    fitOverall(p, e.ovr);
-    finishPlayer(p, undefined, birth);
+    const age = birth ? Number(REF_DATE.slice(0, 4)) - Number(birth.slice(0, 4)) - (birth.slice(5) > REF_DATE.slice(5) ? 1 : 0)
+      : "name" in e ? e.age : 2026 - eaBirthYear(e);
+    const p: Player = { id: `${meta.id}-ea${e.id}`, name, number, position, age, attributes: attrsFromEa(e, position) };
+    fitOverall(p, e.ovr, Boolean(current));
+    finishPlayer(p, undefined, birth, current?.potential);
     return p;
   });
-  if (players.length < 20) {
+  let goalkeepers = players.filter((p) => p.position === "GK").length;
+  if (players.length < 20 || goalkeepers < 2) {
     // completa elencos curtos da EA com jogadores gerados no nível do time
     const avg = Math.round(players.reduce((a, p) => a + overallAt(p), 0) / players.length);
     const filler = generateSquad({ ...meta, strength: avg - 3 }).players;
     for (const f of filler) {
-      if (players.length >= 20) break;
+      if (players.length >= 20 && goalkeepers >= 2) break;
+      if (players.length >= 20 && f.position !== "GK") continue;
       const have = players.filter((p) => p.position === f.position).length;
-      if (have >= (f.position === "GK" ? 2 : 2)) continue;
+      if (have >= 2) continue;
       let number = 30;
       while (used.has(number)) number++;
       used.add(number);
       const fp = { ...f, number };
       finishPlayer(fp);
       players.push(fp);
+      if (f.position === "GK") goalkeepers++;
     }
   }
   const team: TeamData = { id: meta.id, name: meta.name, shortName: meta.shortName, colors: meta.colors, tactics: { ...DEFAULT_TACTICS }, lineup: [], players };
@@ -811,12 +856,14 @@ const GENERATED_SQUAD_STRENGTH: Record<string, number> = {
   "liga-portugal-cd-tondela": 63,
 };
 
-// elencos dos estrangeiros (e de qualquer clube de competição que exista na EA)
+// Elencos publicados no FC 27; FC 26 e geração ainda cobrem clubes ausentes da edição nova.
 for (const meta of Object.values(clubs)) {
   if (squads[meta.id] || meta.country === "BRA") continue;
-  const label = eaTeamFor(meta);
-  if (label && (eaTeams.get(label)?.length ?? 0) >= 10) {
-    squads[meta.id] = eaSquad(meta, label);
+  const current = fc27.squads[meta.id];
+  const label = current ? undefined : eaTeamFor(meta);
+  const historical = (label ? eaTeams.get(label) ?? [] : []).filter((p) => !fc27SquadIds.has(p.id));
+  if (current || historical.length >= 10) {
+    squads[meta.id] = eaSquad(meta, current?.players ?? historical.sort((a, b) => b.ovr - a.ovr).slice(0, 26));
     const top = squads[meta.id].players.map((p) => overallAt(p)).sort((a, b) => b - a).slice(0, 14);
     meta.strength = Math.round(top.reduce((a, b) => a + b, 0) / top.length);
   } else if (["ENG", "ESP", "POR"].includes(meta.country)) {
@@ -830,7 +877,7 @@ mkdirSync("dist", { recursive: true });
 writeFileSync("dist/world.json", JSON.stringify({ clubs, squads, seasons }));
 const size = readFileSync("dist/world.json").length;
 console.log(`clubes: ${Object.keys(clubs).length}, elencos reais: ${Object.keys(squads).length}, tamanho ${(size / 1024).toFixed(0)} KB`);
-console.log(`oficiais FC 26 (Brasileirão): ${report.official}; na base da EA: ${report.eaMatched}, atributos fixos: ${report.fixed}, estimados: ${report.estimated} (${report.floored} com piso de titular); calibração (${report.calibration.length} pontos): base ${CAL.base.toFixed(1)}, inclinação ${CAL.slope.toFixed(2)}`);
+console.log(`elencos FC 27: ${Object.keys(fc27.squads).length}; Brasileirão: ${report.fc27Matched} notas do FC 27, ${report.official} referências e ajustes, ${report.eaMatched} notas do FC 26, ${report.fixed} atributos fixos, ${report.estimated} estimados (${report.floored} com piso de titular); calibração (${report.calibration.length} pontos): base ${CAL.base.toFixed(1)}, inclinação ${CAL.slope.toFixed(2)}`);
 console.log(`estrangeiros sem elenco na EA (${unmatchedForeign.length}): ${unmatchedForeign.join("; ")}`);
 const strengthOf = (t: TeamData) => {
   const top = t.players.map((p) => overallAt(p)).sort((a, b) => b - a).slice(0, 14);

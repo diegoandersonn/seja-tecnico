@@ -169,7 +169,7 @@ function StartScreen({
           );
         })
       )}
-      <p className="muted small" style={{ marginTop: 12 }}>Elencos de dezembro de 2026 · ratings do EA SPORTS FC 26 quando o jogador existe no jogo; demais estimados.</p>
+      <p className="muted small" style={{ marginTop: 12 }}>Elencos e notas do EA SPORTS FC 27 (dezembro de 2026) quando disponíveis. Os demais usam pesquisa, dados anteriores ou estimativas.</p>
     </div>
     {previewId && (
       <ClubPreviewModal
