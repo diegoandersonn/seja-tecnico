@@ -1567,7 +1567,7 @@ function Market({ career, onBuy }: { career: WorldCareer; onBuy: (offer: Offer) 
 }
 
 const COMP_GROUPS: [string, string, string[]][] = [
-  ["national", "🇧🇷 Nacionais", ["national-league", "national-cup", "super"]],
+  ["national", "Nacionais", ["national-league", "national-cup", "super"]],
   ["continental", "🌎 Continentais", ["continental"]],
   ["world", "🌍 Mundial", ["world"]],
   ["state", "📍 Estaduais", ["state"]],
@@ -1601,6 +1601,7 @@ function userCompStatus(career: WorldCareer, comp: WorldCareer["comps"][number])
 
 function CompetitionPicker({ career, selected, onSelect }: { career: WorldCareer; selected: string; onSelect: (id: string) => void }) {
   const [showAll, setShowAll] = useState(false);
+  const myCountry = COUNTRY_INFO[WORLD.clubs[career.userClubId]?.country ?? ""];
   return (
     <div className="card comp-bar">
       {COMP_GROUPS.map(([key, label, kinds]) => {
@@ -1612,7 +1613,11 @@ function CompetitionPicker({ career, selected, onSelect }: { career: WorldCareer
         if (!comps.length) return null;
         return (
           <div key={key} className="comp-row">
-            <span className="comp-row-label">{label}</span>
+            <span className="comp-row-label">
+              {/* bandeira do país do clube da carreira, não emoji fixo (quebra em fontes sem flags compostas) */}
+              {key === "national" && myCountry && <img className="country-flag" src={`/flags/${myCountry.flag}.png`} alt="" />}
+              <span>{label}</span>
+            </span>
             {comps.map(({ c, st }) => (
               <button
                 key={c.id}
