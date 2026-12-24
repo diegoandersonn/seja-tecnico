@@ -1,9 +1,14 @@
 {
-  "_info": "Ajustes manuais de overall (prioridade sobre a estimativa pelo valor de mercado). Use para jogadores que não estão no EA FC 26 e cuja estimativa ficou fora da realidade — em geral veteranos, cujo valor de mercado é baixo. Depois de editar, rode `npm run build-world`.",
+  "_info": "Ajustes manuais de overall. Por padrão, têm prioridade sobre estimativas, mas preservam as notas oficiais. Use overrideFc27 para substituir também a nota da base e recalibrar os atributos até o overall exato. Depois de editar, rode `npm run build-world`.",
   "players": [
     { "club": "sao-paulo", "name": "Rafael", "overall": 77 },
     { "club": "sao-paulo", "name": "Jonathan Calleri", "overall": 76 },
     { "club": "sao-paulo", "name": "Robert Arboleda", "overall": 75 },
+    { "club": "sao-paulo", "name": "Lucas Ramon", "overall": 73, "overrideFc27": true },
+    { "club": "sao-paulo", "name": "Cédric Soares", "overall": 70, "overrideFc27": true },
+    { "club": "sao-paulo", "name": "Aurélio Buta", "overall": 71, "overrideFc27": true },
+    { "club": "sao-paulo", "name": "Pedro Lima", "overall": 72, "overrideFc27": true },
+    { "club": "sao-paulo", "name": "Rafael Tolói", "overall": 73, "overrideFc27": true },
     { "club": "fluminense", "name": "Thiago Silva", "overall": 76 },
     { "club": "fluminense", "name": "Fábio", "overall": 74 },
     { "club": "fluminense", "name": "Hulk", "overall": 75 },

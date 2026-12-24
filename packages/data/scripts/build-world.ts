@@ -164,10 +164,13 @@ interface Official {
   name: string;
   overall: number;
 }
+interface ManualRating extends Official {
+  overrideFc27?: boolean;
+}
 const official: Official[] = JSON.parse(readFileSync("raw/ea/brasileirao-fc26.json", "utf8")).players;
-const overrides: Official[] = JSON.parse(readFileSync("raw/ratings-overrides.json", "utf8")).players;
+const overrides: ManualRating[] = JSON.parse(readFileSync("raw/ratings-overrides.json", "utf8")).players;
 /** Ajuste manual (raw/ratings-overrides.json): nome exato no clube. */
-const manualOverall = (clubId: string, name: string) => overrides.find((o) => o.club === clubId && norm(o.name) === norm(name))?.overall;
+const manualRating = (clubId: string, name: string) => overrides.find((o) => o.club === clubId && norm(o.name) === norm(name));
 
 /** Overall oficial do FC 26 para jogadores do Brasileirão (atualização da Copa). */
 function officialOverall(clubId: string, p: { name: string; fullName?: string }): number | undefined {
@@ -344,7 +347,8 @@ for (const c of rawClubs) {
     nameToId.set(p.name, id);
     const current = fc27.ratings[c.id]?.[p.name];
     const e = current ?? findEa(p.name, p.age, p.fullName);
-    const off = officialOverall(c.id, p) ?? manualOverall(c.id, p.name);
+    const manual = manualRating(c.id, p.name);
+    const off = manual?.overrideFc27 ? manual.overall : officialOverall(c.id, p) ?? manual?.overall;
     let player: Player;
     if (p.attributesFixed) {
       report.fixed++;
@@ -352,13 +356,13 @@ for (const c of rawClubs) {
     } else if (current) {
       report.fc27Matched++;
       player = { id, name: p.name, number: p.number, position: p.position, age: p.age, attributes: attrsFromEa(current, p.position) };
-      fitOverall(player, current.ovr, true);
+      fitOverall(player, manual?.overrideFc27 ? manual.overall : current.ovr, true);
     } else if (off) {
       report.official++;
       player = e
         ? { id, name: p.name, number: p.number, position: p.position, age: p.age, attributes: attrsFromEa(e, p.position) }
         : { id, name: p.name, number: p.number, position: p.position, age: p.age, attributes: baseAttrs(p, off) };
-      fitOverall(player, off);
+      fitOverall(player, off, manual?.overrideFc27);
     } else if (e) {
       report.eaMatched++;
       player = { id, name: p.name, number: p.number, position: p.position, age: p.age, attributes: attrsFromEa(e, p.position) };

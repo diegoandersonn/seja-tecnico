@@ -27,7 +27,11 @@
     "https://www.transfermarkt.com.br/x/spielplandatum/verein/585/saison_id/2025",
     "https://www.transfermarkt.com.br/x/kader/verein/585/saison_id/2025/plus/1",
     "https://www.transfermarkt.com.br/x/mitarbeiter/verein/585",
-    "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/16/rafael-guanaes-assina-contrato-com-o-sao-paulo.ghtml"
+    "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/16/rafael-guanaes-assina-contrato-com-o-sao-paulo.ghtml",
+    "https://www.saopaulofc.net/sao-paulo-contrata-o-lateral-direito-lucas-ramon/",
+    "https://www.transfermarkt.co.uk/lucas-ramon/profil/spieler/378189",
+    "https://www.fotmob.com/players/650009/lucas-ramon",
+    "https://cmtracker.net/tools/compare/players/229550"
   ],
   "players": [
     {
@@ -237,6 +241,24 @@
       "marketValue": 0.9,
       "minutes": 1962,
       "birthDate": "1993-07-20"
+    },
+    {
+      "name": "Lucas Ramon",
+      "fullName": "Lucas Ramon Batista Silva",
+      "number": 19,
+      "position": "RB",
+      "age": 32,
+      "overall": 67,
+      "pace": 73,
+      "shooting": 54,
+      "passing": 56,
+      "dribbling": 65,
+      "defending": 64,
+      "physical": 59,
+      "stamina": 69,
+      "marketValue": 0.6,
+      "minutes": 1579,
+      "birthDate": "1994-03-07"
     },
     {
       "name": "Pedro Lima",
